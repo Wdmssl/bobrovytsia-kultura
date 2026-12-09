@@ -13,6 +13,7 @@ on:
     paths:
       - "index.html"
       - "uploads/**"
+      - "content/**"
       - ".github/workflows/photos.yml"
   workflow_dispatch:
 
@@ -46,37 +47,37 @@ jobs:
           import hashlib, os, re, shutil, tempfile, urllib.parse, urllib.request
           from PIL import Image, ImageOps
 
-          SITE, DIR = "index.html", "uploads/photos"
+          SITES, DIR = ["index.html", "content/news.json"], "uploads/photos"
           MAX_SIDE, QUALITY = 1600, 82
           os.makedirs(DIR, exist_ok=True)
 
           def human(n):
               return f"{n/1024/1024:.2f} МБ" if n >= 1024*1024 else f"{n/1024:.0f} КБ"
 
-          # 1) скачати зовнішні фото
-          html = open(SITE, encoding="utf-8").read()
-          urls = sorted(set(re.findall(
-              r'https://(?:rada\.info|upload\.wikimedia\.org)/[^"\')\s]+?\.(?:jpe?g|png|webp)',
-              html, flags=re.I)))
-          for url in urls:
-              base = urllib.parse.unquote(url.rsplit("/", 1)[1])
-              ext = os.path.splitext(base)[1].lower()
-              if "wikimedia" in url:
-                  name = "wiki-" + hashlib.md5(url.encode()).hexdigest()[:10] + ext
-              else:
-                  name = base
-              local = f"{DIR}/{name}"
-              if not os.path.exists(local):
-                  try:
-                      req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (site photo sync)"})
-                      with urllib.request.urlopen(req, timeout=60) as r, open(local, "wb") as f:
-                          shutil.copyfileobj(r, f)
-                      print(f"  скачано {local}")
-                  except Exception as e:
-                      print(f"  НЕ скачано {url}: {e}")
-                      continue
-              html = html.replace(url, local)
-          open(SITE, "w", encoding="utf-8").write(html)
+          # 1) скачати зовнішні фото (зі сторінки і з новин)
+          for SITE in SITES:
+              if not os.path.exists(SITE):
+                  continue
+              html = open(SITE, encoding="utf-8").read()
+              urls = sorted(set(re.findall(
+                  r'https://(?:rada\.info|upload\.wikimedia\.org)/[^"\')\s]+?\.(?:jpe?g|png|webp)',
+                  html, flags=re.I)))
+              for url in urls:
+                  base = urllib.parse.unquote(url.rsplit("/", 1)[1])
+                  ext = os.path.splitext(base)[1].lower()
+                  name = ("wiki-" + hashlib.md5(url.encode()).hexdigest()[:10] + ext) if "wikimedia" in url else base
+                  local = f"{DIR}/{name}"
+                  if not os.path.exists(local):
+                      try:
+                          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (site photo sync)"})
+                          with urllib.request.urlopen(req, timeout=60) as r, open(local, "wb") as f:
+                              shutil.copyfileobj(r, f)
+                          print(f"  скачано {local}")
+                      except Exception as e:
+                          print(f"  НЕ скачано {url}: {e}")
+                          continue
+                  html = html.replace(url, local)
+              open(SITE, "w", encoding="utf-8").write(html)
 
           # 2) стиснути
           saved = 0
@@ -121,7 +122,7 @@ jobs:
         run: |
           git config user.name "Автооновлення сайту"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A index.html uploads
+          git add -A index.html content uploads
           if git diff --cached --quiet; then
             echo "Змін немає."
           else

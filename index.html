@@ -146,6 +146,12 @@
   @media (max-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
 
+  .filters{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+  .filters input{max-width:420px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid #cfc8b6;background:#fff;border-radius:20px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+  .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+  .news .src{font-size:13px;color:var(--green);font-weight:600;margin-top:10px;display:block}
   /* large-text mode */
   body.big{font-size:20px}
   body.big .card p,body.big nav.main a{font-size:18px}
@@ -172,7 +178,7 @@
 
 <div class="topbar">
   <div class="wrap">
-    <span>м. Бобровиця, вул. Незалежності, 44 · <a href="#contacts">Контакти</a> · <a href="https://www.facebook.com/share/1A1Vm8GEGu/">Facebook</a></span>
+    <span>м. Бобровиця, вул. Незалежності, 44 · <a href="#contacts">Контакти</a> · <a href="https://www.facebook.com/kultury.bobrovytsya/">Facebook</a></span>
     <button class="a11y-btn" id="a11y" aria-pressed="false">Великий шрифт</button>
   </div>
 </div>
@@ -191,6 +197,7 @@
         <li><a href="#about">Про відділ</a></li>
         <li><a href="#institutions">Заклади</a></li>
         <li><a href="#events">Новини</a></li>
+        <li><a href="#archive">Архів</a></li>
         <li><a href="#tourism">Туризм</a></li>
         <li><a href="#gallery">Фото</a></li>
         <li><a href="#docs">Документи</a></li>
@@ -325,46 +332,25 @@
   <div class="wrap">
     <p class="eyebrow">Новини</p>
     <h2>Культурне життя громади</h2>
-    <p class="lead">Останні події у закладах культури Бобровиччини. Фото: сайт Бобровицької міської ради.</p>
-    <div class="grid g3">
-      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1796736224/">
-        <div class="thumb"><img src="uploads/photos/f41a72b036e1e753ca652ba9a1c92b9d.jpg" alt="День української хустки" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="meta">8 грудня</span><h3 style="margin-top:4px">День української хустки</h3><p>Бібліотеки громади провели тематичні заходи про історію, символіку й традиції хустки.</p></div>
-      </a>
-      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1796634048/">
-        <div class="thumb"><img src="uploads/photos/d4a70f55ed1d6a32c5c77eeffb49e3ae.jpg" alt="PEN Ukraine у публічній бібліотеці" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="meta">7 грудня</span><h3 style="margin-top:4px">PEN Ukraine у публічній бібліотеці</h3><p>Команда PEN Ukraine завітала до Бобровиці в межах проєкту «Незламні бібліотеки» та подарувала книги.</p></div>
-      </a>
-      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1796219295/">
-        <div class="thumb"><img src="uploads/photos/40f5f0c1436b3f3d51f229597666846c.jpg" alt="Разом — заради захисників і захисниць" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="meta">1 грудня</span><h3 style="margin-top:4px">Разом — заради захисників і захисниць</h3><p>Подяка працівникам культури за підтримку спільної справи.</p></div>
-      </a>
-      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1795697541/">
-        <div class="thumb"><img src="uploads/photos/2746af442c2a0c452afee5456ec5f301.jpg" alt="«Ярмарок нескорених»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="meta">26 листопада</span><h3 style="margin-top:4px">«Ярмарок нескорених»</h3><p>Відділ культури та туризму зібрав 43 500 гривень на потреби захисників.</p></div>
-      </a>
-      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1795610686/">
-        <div class="thumb"><img src="uploads/photos/676d593444c3e2b63dd9c36259c6f600.jpg" alt="Гран-прі для «Золотих струн»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="meta">25 листопада</span><h3 style="margin-top:4px">Гран-прі для «Золотих струн»</h3><p>Ансамбль школи мистецтв переміг на міжнародному конкурсі талантів «Мистецька олімпіада».</p></div>
-      </a>
-      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1795178608/">
-        <div class="thumb"><img src="uploads/photos/cc6add2330080d2231770ece24f3f1a5.jpg" alt="До Дня Гідності та Свободи" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="meta">20 листопада</span><h3 style="margin-top:4px">До Дня Гідності та Свободи</h3><p>У публічній бібліотеці відкрили тематичну книжкову виставку.</p></div>
-      </a>
-      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1795094420/">
-        <div class="thumb"><img src="uploads/photos/719fa8117eb501c905496c6cbdc108fc.png" alt="Щаснівський будинок культури: 2026 рік" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="meta">19 листопада</span><h3 style="margin-top:4px">Щаснівський будинок культури: 2026 рік</h3><p>Сільський будинок культури підбив підсумки виступів і заходів року.</p></div>
-      </a>
-      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1795077297/">
-        <div class="thumb"><img src="uploads/photos/906fb66c06a7ff008d0e67bd2096d12b.jpg" alt="Бібліотека у всеукраїнському культурному діалозі" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="meta">19 листопада</span><h3 style="margin-top:4px">Бібліотека у всеукраїнському культурному діалозі</h3><p>Директорка бібліотеки взяла участь в онлайн-зустрічі про креативну економіку громад.</p></div>
-      </a>
-      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1795076259/">
-        <div class="thumb"><img src="uploads/photos/228941e959c38e2b23a7543d7e2af67a.jpg" alt="Народна пісня — найцінніше гроно мистецтва" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="meta">Традиції</span><h3 style="margin-top:4px">Народна пісня — найцінніше гроно мистецтва</h3><p>Про збереження пісенних традицій Бобровиччини.</p></div>
-      </a>
+    <p class="lead">Останні події у закладах культури Бобровиччини.</p>
+    <div class="grid g3" id="latest"></div>
+    <p style="margin-top:22px"><a class="btn primary" href="#archive">Усі новини →</a></p>
+  </div>
+</section>
+
+<!-- АРХІВ НОВИН -->
+<section id="archive" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Архів</p>
+    <h2>Усі новини культури</h2>
+    <p class="lead" id="archiveLead">Новини відділу культури та туризму, перенесені з сайту Бобровицької міської ради.</p>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Пошук за назвою або селом…" aria-label="Пошук новин">
+      <div class="chips" id="chips"></div>
     </div>
-    <p style="margin-top:22px"><a href="https://bobrovycka-gromada.gov.ua/novini-09-25-27-16-04-2026/">Усі новини культури на сайті громади →</a></p>
+    <div class="grid g3" id="archiveGrid"></div>
+    <p id="empty" class="note" hidden>Нічого не знайдено.</p>
+    <p style="text-align:center;margin-top:26px"><button class="send" id="more">Показати ще</button></p>
   </div>
 </section>
 
@@ -477,7 +463,7 @@
         <dt>Телефон відділу</dt><dd><span class="todo">(04632) __-__-__</span></dd>
         <dt>Email відділу</dt><dd><a href="mailto:kyltyrabobrovica@gmail.com">kyltyrabobrovica@gmail.com</a></dd>
         <dt>Графік роботи</dt><dd>Пн–Пт 8:00–17:00</dd>
-        <dt>Facebook</dt><dd><a href="https://www.facebook.com/share/1A1Vm8GEGu/">Сторінка відділу у Facebook</a></dd>
+        <dt>Facebook</dt><dd><a href="https://www.facebook.com/kultury.bobrovytsya/">Сторінка відділу у Facebook</a></dd>
         <dt>Приймальня міської ради</dt><dd>вул. Незалежності, 46 · <a href="tel:0463225594">04632-25594</a></dd>
       </dl>
     </div>
@@ -512,7 +498,7 @@
     </div>
     <div>
       <h4>Корисні посилання</h4>
-      <ul><li><a href="https://bobrovycka-gromada.gov.ua/">Бобровицька міська рада</a></li><li><a href="https://www.facebook.com/share/1A1Vm8GEGu/">Ми у Facebook</a></li><li><a href="https://bobrovycka-gromada.gov.ua/photo/">Фотогалерея громади</a></li><li><a href="#">Мінкультури України</a></li></ul>
+      <ul><li><a href="https://bobrovycka-gromada.gov.ua/">Бобровицька міська рада</a></li><li><a href="https://www.facebook.com/kultury.bobrovytsya/">Ми у Facebook</a></li><li><a href="https://bobrovycka-gromada.gov.ua/photo/">Фотогалерея громади</a></li><li><a href="#">Мінкультури України</a></li></ul>
     </div>
     <div class="copy">© 2026 Відділ культури та туризму Бобровицької міської ради</div>
   </div>
@@ -533,6 +519,33 @@
   document.getElementById('gal').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();lbi.src=a.href;lbi.alt=a.title;lb.classList.add('open')});
   lb.addEventListener('click',()=>lb.classList.remove('open'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+  // ---- новини з content/news.json ----
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const MON=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+  const fmt=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${MON[m-1]} ${y}`};
+  const card=n=>`<a class="card news" href="${esc(n.link)}" target="_blank" rel="noopener">
+      <div class="thumb">${n.image?`<img src="${esc(n.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>
+      <div class="body"><span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h3 style="margin-top:4px">${esc(n.title)}</h3><p>${esc(n.summary)}</p><span class="src">Читати повністю →</span></div></a>`;
+  let ALL=[],cat='Усі',shown=12;
+  function renderArchive(){
+    const q=document.getElementById('q').value.trim().toLowerCase();
+    const list=ALL.filter(n=>(cat==='Усі'||n.category===cat)&&(!q||(n.title+' '+n.summary).toLowerCase().includes(q)));
+    document.getElementById('archiveGrid').innerHTML=list.slice(0,shown).map(card).join('');
+    document.getElementById('empty').hidden=list.length>0;
+    document.getElementById('more').hidden=list.length<=shown;
+  }
+  fetch('content/news.json').then(r=>r.json()).then(d=>{
+    ALL=(d.items||d).filter(n=>!n.hidden).sort((a,b)=>b.date.localeCompare(a.date));
+    document.getElementById('latest').innerHTML=ALL.slice(0,6).map(card).join('');
+    document.getElementById('archiveLead').textContent=`${ALL.length} новин відділу культури та туризму. Повний текст кожної — на сайті Бобровицької міської ради.`;
+    const cats=['Усі',...new Set(ALL.map(n=>n.category))];
+    const chips=document.getElementById('chips');
+    chips.innerHTML=cats.map(c=>`<button class="chip${c==='Усі'?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+    chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;shown=12;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));renderArchive()});
+    renderArchive();
+  }).catch(()=>{document.getElementById('latest').innerHTML='<p class="note">Не вдалося завантажити новини.</p>'});
+  document.getElementById('q').addEventListener('input',()=>{shown=12;renderArchive()});
+  document.getElementById('more').addEventListener('click',()=>{shown+=12;renderArchive()});
 </script>
 </body>
 </html>
