@@ -183,6 +183,12 @@
   .nm-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
   .nm-gal img{margin:0;aspect-ratio:4/3;object-fit:cover}
   .nm-x{position:sticky;top:8px;float:right;margin:8px 8px 0 0;border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .tbl{width:100%;border-collapse:collapse}
+  .tbl td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl td:last-child{text-align:right;padding-left:16px;color:var(--muted);white-space:nowrap}
+  .clubs .chip{cursor:default}
+  @media (max-width:600px){.tbl td:last-child{white-space:normal}}
   /* large-text mode */
   body.big{font-size:20px}
   body.big .card p,body.big nav.main a{font-size:18px}
@@ -227,6 +233,7 @@
       <ul>
         <li><a href="#about">Про відділ</a></li>
         <li><a href="#institutions">Заклади</a></li>
+        <li><a href="#festivals">Фестивалі</a></li>
         <li><a href="#events">Новини</a></li>
         <li><a href="#tourism">Туризм</a></li>
         <li><a href="#gallery">Фото</a></li>
@@ -287,13 +294,12 @@
     <div class="card">
       <h3>Керівництво</h3>
       <div class="head-card">
-        <div class="avatar">ПІБ</div>
+        <div class="avatar">ЛЛ</div>
         <div>
-          <b><span class="todo">Прізвище Ім'я По батькові</span></b><br>
+          <b>Людмила Луценко</b><br>
           <span class="note">Начальник відділу культури та туризму</span>
         </div>
       </div>
-      <p style="margin-top:18px" class="note">Особистий прийом громадян: <span class="todo">день тижня, години</span></p>
       <p class="note" style="margin-top:10px">Код ЄДРПОУ: 43989827</p>
     </div>
   </div>
@@ -320,7 +326,7 @@
       </article>
       <article class="card place">
         <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/bb3c39408aa318eefe0dbf99afbe5615.jpg" alt="Бобровицька публічна бібліотека" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Бібліотека</span><h3>Бобровицька публічна бібліотека</h3><p>Центральна бібліотека та бібліотеки в селах. Учасниця проєкту PEN Ukraine «Незламні бібліотеки», переможниця всеукраїнського фахового конкурсу.</p></div>
+        <div class="body"><span class="tag">Бібліотека</span><h3>Бобровицька публічна бібліотека</h3><p>Центральна бібліотека та бібліотеки в селах. Перша премія всеукраїнського фахового конкурсу, учасниця проєкту PEN Ukraine «Незламні бібліотеки». Директорка — Леся Циба.</p></div>
       </article>
       <article class="card place">
         <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/2eb2b8f1d3a0319c2e8d3ffc911ce6bb.jpg" alt="Бобровицька школа мистецтв" loading="lazy" onerror="this.remove()"></div>
@@ -328,7 +334,7 @@
       </article>
       <article class="card place">
         <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/e822b0a37d9dc4b68b028eb08d31a6a4.png" alt="Будинки культури" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Клубні заклади</span><h3>Будинки культури</h3><p>Міський будинок культури в Бобровиці та сільські будинки культури й клуби — від Кобижчі до Щаснівки.</p></div>
+        <div class="body"><span class="tag">Клубні заклади</span><h3>Будинки культури</h3><p>Бобровицький міський будинок культури, кінотеатр «Прогрес» та понад півтора десятка сільських будинків культури й клубів.</p></div>
       </article>
     </div>
 
@@ -336,29 +342,72 @@
     <div class="grid g3">
       <article class="card place">
         <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/346f85472ccad115ec598d9bbbc17eac.jpg" alt="Хореографічний колектив «Ярославна»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний</span><h3>Хореографічний колектив «Ярославна»</h3><p>Гран-прі XXV Міжнародного фестивалю-конкурсу «Мистецькі барви – 2026» у Прилуках.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/676d593444c3e2b63dd9c36259c6f600.jpg" alt="Ансамбль «Золоті струни»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Школа мистецтв</span><h3>Ансамбль «Золоті струни»</h3><p>Ансамбль народних інструментів, Гран-прі конкурсу талантів «Мистецька олімпіада» у листопаді 2026 року.</p></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Хореографічний колектив «Ярославна»</h3><p>Гран-прі фестивалю «Мистецькі барви – 2026», виступи в Болгарії. Керівник — Оксана Терещенко.</p></div>
       </article>
       <article class="card place">
         <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/5c3844fd9b0586a83660ff32f271d66b.jpg" alt="Хореографічний колектив «Спалах»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Зразковий</span><h3>Хореографічний колектив «Спалах»</h3><p>Колектив Бобровицької школи мистецтв, переможець «Kyiv Art Fest» та всеукраїнських фестивалів.</p></div>
+        <div class="body"><span class="tag">Зразковий · Школа мистецтв</span><h3>Хореографічний колектив «Спалах»</h3><p>Переможець «Kyiv Art Fest» і всеукраїнських фестивалів. Керівники — Людмила Моцак та Олександра Величко.</p></div>
+      </article>
+      <article class="card place">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/676d593444c3e2b63dd9c36259c6f600.jpg" alt="Ансамбль народних інструментів «Золоті струни»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Школа мистецтв</span><h3>Ансамбль народних інструментів «Золоті струни»</h3><p>Гран-прі конкурсу «Мистецька олімпіада». Керівник — Олена Назаренко.</p></div>
       </article>
       <article class="card place">
         <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/c143fb2bc85d7e5ac628a143c159e9bd.jpg" alt="Молодіжний вокальний ансамбль «Заграва»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний</span><h3>Молодіжний вокальний ансамбль «Заграва»</h3><p>Ансамбль міського будинку культури, Гран-прі «Grand Music Fest» — Київ 2026.</p></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Молодіжний вокальний ансамбль «Заграва»</h3><p>Гран-прі «Grand Music Fest — Київ 2026», перші премії HIT THE TALENTS. Керівник — Інга Рудько.</p></div>
       </article>
       <article class="card place">
         <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/c124dfa9c39a4246943f5cb9980750e9.jpg" alt="Хоровий колектив «Сяйво»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний</span><h3>Хоровий колектив «Сяйво»</h3><p>Хор міського будинку культури, Диплом І ступеня фестивалю «Пісенні крила Чураївни».</p></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Хоровий колектив «Сяйво»</h3><p>Диплом І ступеня фестивалю «Пісенні крила Чураївни». Керівник — Заслужений працівник культури України Катерина Калініченко.</p></div>
       </article>
       <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b);display:grid;place-items:center"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M12 3c1.5 2 1.5 4 0 6-1.5-2-1.5-4 0-6zM12 9c2-1.5 4-1.5 6 0-2 1.5-4 1.5-6 0zM12 9c-2-1.5-4-1.5-6 0 2 1.5 4 1.5 6 0zM12 9v12M9 21h6"/></svg></div>
-        <div class="body"><span class="tag">Народний</span><h3>Вокальний ансамбль «Купальська квітка»</h3><p>Жіночий ансамбль міського будинку культури. У серпні 2026 року отримав Гран-прі міжнародного фестивалю-конкурсу.</p></div>
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/9dcf2ee2dc06e83db9b436d86cdacc16.jpg" alt="Музичний гурт «Барви»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Музичний гурт «Барви»</h3><p>Звання «народний аматорський» отримав у березні 2026 року. Керівник — Віталій Ємець.</p></div>
+      </article>
+      <article class="card place">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/fb/104678358326628-1486108180220186.jpg" alt="Фольклорний ансамбль «Вербиченька»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · Рудьківка</span><h3>Фольклорний ансамбль «Вербиченька»</h3><p>У 2026 році відзначив 45 років, виступив на шоу «Україна має талант». Керівник — Віра Облакевич.</p></div>
+      </article>
+      <article class="card place">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/fb/104678358326628-1270483201782686.jpg" alt="Фольклорний автентичний ансамбль «Злагода»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · Мирне</span><h3>Фольклорний автентичний ансамбль «Злагода»</h3><p>Три «так» на сцені шоу «Україна має талант». Керівник — Олена Ковальчук.</p></div>
       </article>
     </div>
+    <div class="card" style="margin-top:20px;padding:6px 24px">
+      <table class="tbl">
+        <tr><td><b>Вокальний ансамбль «Купальська квітка»</b><br><span class="note">народний, міський будинок культури</span></td><td>Катерина Калініченко</td></tr>
+        <tr><td><b>Ансамбль української пісні «Калинове гроно»</b><br><span class="note">народний, міський будинок культури</span></td><td>Катерина Калініченко</td></tr>
+        <tr><td><b>Ансамбль української пісні «Кралечки»</b><br><span class="note">народний, міський будинок культури</span></td><td>Тетяна Пасєчник</td></tr>
+        <tr><td><b>Жіночий вокальний ансамбль «Журавка»</b><br><span class="note">народний, Свидовецький СБК</span></td><td>Катерина Левченко</td></tr>
+        <tr><td><b>Ансамбль української пісні «Калина»</b><br><span class="note">народний, Макарівський міський клуб</span></td><td>Віра Семененко</td></tr>
+        <tr><td><b>Фольклорний ансамбль «Ярославни з Ярославки»</b><br><span class="note">Ярославський СБК</span></td><td>Ангеліна Зарубіна</td></tr>
+        <tr><td><b>Вокальний ансамбль працівників культури «Гомін»</b><br><span class="note">відділ культури та туризму</span></td><td>Тетяна Пасєчник</td></tr>
+      </table>
+    </div>
+
+    <h3 style="margin:44px 0 16px;font-size:22px">Клубні заклади громади</h3>
+    <div class="chips clubs">
+      <span class="chip">Бобровицький міський будинок культури</span>
+      <span class="chip">Кінотеатр «Прогрес»</span>
+      <span class="chip">Центр культури та дозвілля с. Кобижча</span>
+      <span class="chip">Будинок фольклору с. Козацьке</span>
+      <span class="chip">Браницький СБК</span>
+      <span class="chip">Бригинцівський СБК</span>
+      <span class="chip">Марківецький СБК</span>
+      <span class="chip">Олександрівський СБК</span>
+      <span class="chip">Озерянський СБК</span>
+      <span class="chip">Петрівський СБК</span>
+      <span class="chip">Пісківський СБК</span>
+      <span class="chip">Рудьківський СБК</span>
+      <span class="chip">Свидовецький СБК</span>
+      <span class="chip">Старобасанський СБК</span>
+      <span class="chip">Щаснівський СБК</span>
+      <span class="chip">Ярославський СБК</span>
+      <span class="chip">Макарівський міський клуб</span>
+      <span class="chip">Горбачівський сільський клуб</span>
+      <span class="chip">Наумівський сільський клуб</span>
+    </div>
+    <p class="note" style="margin-top:10px">МБК — міський будинок культури, СБК — сільський будинок культури.</p>
 
     <h3 style="margin:44px 0 16px;font-size:22px">Поезія наших земляків</h3>
     <div class="grid g2">
@@ -374,8 +423,35 @@
   </div>
 </section>
 
+<!-- ФЕСТИВАЛІ -->
+<section id="festivals">
+  <div class="wrap">
+    <p class="eyebrow">Фестивалі та традиції</p>
+    <h2>Головні події року</h2>
+    <p class="lead">Фестивалі, конкурси й благодійні заходи, які відділ культури та туризму проводить разом із закладами та колективами громади.</p>
+    <div class="grid g2">
+      <article class="card place">
+        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/c703c4f46632242072a232546c5b1072.jpg" alt="«Петрівські переспіви»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Червень · палац Катериничів</span><h3>«Петрівські переспіви»</h3><p>Всеукраїнський фольклорний етнофестиваль до свята апостолів Петра і Павла. У 2026 році відбувся вчетверте і вперше — у палаці родини Катериничів.</p></div>
+      </article>
+      <article class="card place">
+        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/c65ad84a84835b254a749f987527d1c4.jpg" alt="«Культурний андеграунд»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Жовтень · палац Катериничів</span><h3>«Культурний андеграунд»</h3><p>Відкритий регіональний фестиваль дитячої творчості. Організатори — ГО «Культурний андеграунд» (голова Інга Рудько) та відділ культури та туризму.</p></div>
+      </article>
+      <article class="card place">
+        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/e3a4bd2a7d2e623bb4003b379e387e62.jpg" alt="«Добридень тобі, Україно моя!»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Вересень · Піски</span><h3>«Добридень тобі, Україно моя!»</h3><p>Щорічний всеукраїнський літературно-мистецький конкурс імені Павла Тичини на батьківщині поета.</p></div>
+      </article>
+      <article class="card place">
+        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/fb/104678358326628-1370130965151242.jpg" alt="Благодійні ярмарки й концерти" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Протягом року</span><h3>Благодійні ярмарки й концерти</h3><p>Масляна, Покрова, «Ярмарок нескорених»: працівники культури громади збирають кошти для захисників — лише новорічно-різдвяні свята на початку 2026 року принесли 152 000 гривень.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- АФІША -->
-<section id="events">
+<section id="events" class="alt">
   <div class="wrap">
     <p class="eyebrow">Новини</p>
     <h2>Культурне життя громади</h2>
@@ -390,7 +466,7 @@
 </section>
 
 <!-- ТУРИЗМ -->
-<section id="tourism" class="alt">
+<section id="tourism">
   <div class="wrap">
     <p class="eyebrow">Туризм</p>
     <h2>Що подивитися на Бобровиччині</h2>
@@ -437,7 +513,6 @@
         <figure style="margin:0 0 16px"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%97_%D0%91%D0%BE%D0%B1%D1%80%D0%BE%D0%B2%D0%B8%D1%86%D1%8F.jpg/640px-%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%97_%D0%91%D0%BE%D0%B1%D1%80%D0%BE%D0%B2%D0%B8%D1%86%D1%8F.jpg" alt="Вокзал станції Бобровиця" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px" onerror="this.parentNode.remove()"><figcaption class="credit">Вокзал станції Бобровиця. Фото: <a href="https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%97_%D0%91%D0%BE%D0%B1%D1%80%D0%BE%D0%B2%D0%B8%D1%86%D1%8F.jpg">Вікісховище</a></figcaption></figure>
         <h3>Як дістатися</h3>
         <p style="margin-bottom:12px">Автомобілем з Києва — близько 100 км. У місті є залізнична станція Бобровиця.</p>
-        <p style="margin-bottom:12px"><b style="color:var(--ink)">Де зупинитися:</b> <span class="todo">перелік садиб, готелів</span></p>
         <p><b style="color:var(--ink)">Екскурсії:</b> замовити екскурсію для групи можна через форму на сторінці або за телефоном відділу.</p>
       </div>
     </div>
@@ -445,7 +520,7 @@
 </section>
 
 <!-- ФОТОГАЛЕРЕЯ -->
-<section id="gallery">
+<section id="gallery" class="alt">
   <div class="wrap">
     <p class="eyebrow">Фотогалерея</p>
     <h2>Бобровиччина у світлинах</h2>
@@ -472,7 +547,7 @@
 </section>
 
 <!-- ДОКУМЕНТИ -->
-<section id="docs" class="alt">
+<section id="docs">
   <div class="wrap">
     <p class="eyebrow">Публічна інформація</p>
     <h2>Документи</h2>
@@ -488,14 +563,13 @@
 </section>
 
 <!-- КОНТАКТИ -->
-<section id="contacts">
+<section id="contacts" class="alt">
   <div class="wrap contacts">
     <div>
       <p class="eyebrow">Контакти</p>
       <h2>Зв'яжіться з нами</h2>
       <dl>
         <dt>Адреса</dt><dd>17400, Чернігівська обл., Ніжинський р-н, м. Бобровиця, вул. Незалежності, 44</dd>
-        <dt>Телефон відділу</dt><dd><span class="todo">(04632) __-__-__</span></dd>
         <dt>Email відділу</dt><dd><a href="mailto:kyltyrabobrovica@gmail.com">kyltyrabobrovica@gmail.com</a></dd>
         <dt>Графік роботи</dt><dd>Пн–Пт 8:00–17:00</dd>
         <dt>Facebook</dt><dd><a href="https://www.facebook.com/kultury.bobrovytsya/">Сторінка відділу у Facebook</a></dd>
