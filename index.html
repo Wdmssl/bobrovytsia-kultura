@@ -189,8 +189,9 @@
   .tbl td:last-child{text-align:right;padding-left:16px;color:var(--muted);white-space:nowrap}
   .clubs .chip{cursor:default}
   @media (max-width:600px){.tbl td:last-child{white-space:normal}}
-  .avatar.photo{width:112px;height:112px;overflow:hidden;background:#dfe7e1}
-  .avatar.photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .head-photo{margin:16px 0 0}
+  .head-photo img{display:block;width:100%;max-width:360px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#dfe7e1}
+  .head-photo figcaption{margin-top:12px;line-height:1.4}
   /* large-text mode */
   body.big{font-size:20px}
   body.big .card p,body.big nav.main a{font-size:18px}
@@ -295,13 +296,10 @@
     </div>
     <div class="card">
       <h3>Керівництво</h3>
-      <div class="head-card">
-        <div class="avatar photo"><img src="uploads/team/lutsenko.jpg" alt="Людмила Луценко, начальниця відділу культури та туризму"></div>
-        <div>
-          <b>Людмила Луценко</b><br>
-          <span class="note">Начальник відділу культури та туризму</span>
-        </div>
-      </div>
+      <figure class="head-photo">
+        <img src="uploads/team/lutsenko.jpg" alt="Луценко Людмила Андріївна, начальник відділу культури та туризму" loading="lazy">
+        <figcaption><b>Луценко Людмила Андріївна</b><br><span class="note">Начальник відділу культури та туризму</span></figcaption>
+      </figure>
       <p class="note" style="margin-top:10px">Код ЄДРПОУ: 43989827</p>
     </div>
   </div>
