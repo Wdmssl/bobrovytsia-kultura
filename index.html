@@ -38,14 +38,23 @@
   .burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
 
   /* hero */
-  .hero{background:
-      linear-gradient(115deg,rgba(33,67,47,.95) 0%,rgba(47,93,70,.86) 50%,rgba(47,93,70,.45) 100%),
-      url("uploads/photos/0c243cc83c890e0a3fddbf8202658e34.jpg") center/cover no-repeat,
-      #2f5d46;
+  .hero{background:#2f5d46;
     color:#fff;padding:84px 0 92px;position:relative;overflow:hidden}
   .hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.12;margin:0 0 16px;max-width:760px;font-weight:700}
   .hero p{font-size:19px;max-width:620px;margin:0 0 28px;color:#e5ede7}
-  .hero .ornament{position:absolute;right:-40px;bottom:-40px;opacity:.16;width:420px}
+  .hero .slides{position:absolute;inset:0;z-index:0}
+  .hero .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
+  .hero .slide.on{opacity:1;animation:kb 8s ease-out forwards}
+  @keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.1)}}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(25,52,36,.9) 0%,rgba(33,67,47,.7) 40%,rgba(33,67,47,.15) 75%,rgba(33,67,47,0) 100%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero .cap{position:absolute;z-index:2;right:20px;bottom:58px;font-size:13px;color:#fff;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:6px;max-width:60%}
+  .hero .dots{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:60px;display:flex;gap:8px}
+  .hero .dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0}
+  .hero .dots button.on{background:#f0c56a}
+  @media (prefers-reduced-motion:reduce){.hero .slide{transition:none}.hero .slide.on{animation:none}}
+  @media (max-width:600px){.hero .cap{display:none}}
+  .hero .ornament{z-index:1;position:absolute;right:-40px;bottom:-40px;opacity:.16;width:420px}
   .btns{display:flex;gap:12px;flex-wrap:wrap}
   .btn{display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:16px}
   .btn.primary{background:var(--ochre);color:#1f1a10}
@@ -213,6 +222,16 @@
 
 <main id="main">
 <div id="top" class="hero">
+  <div class="slides" aria-hidden="true">
+    <div class="slide on" data-cap="Палац родини Катериничів, 1895 рік" style="background-image:url('uploads/photos/0c243cc83c890e0a3fddbf8202658e34.jpg')"></div>
+    <div class="slide" data-cap="Музей-садиба Павла Тичини, с. Піски" style="background-image:url('uploads/photos/4ecb1ec40df891c908e0c530d40f7e53.jpg')"></div>
+    <div class="slide" data-cap="Бобровицький історико-краєзнавчий музей" style="background-image:url('uploads/photos/5f5b04163cd14cfbb8b06f37af143465.jpg')"></div>
+    <div class="slide" data-cap="Палац родини Катериничів" style="background-image:url('uploads/photos/319c661e023f9fc7aa04ebb507a0bab7.jpg')"></div>
+    <div class="slide" data-cap="Піски — батьківщина Павла Тичини" style="background-image:url('uploads/photos/e60ba2ce9c0996efa8190d9837e2b3bd.jpg')"></div>
+    <div class="slide" data-cap="Бобровицький історичний музей" style="background-image:url('uploads/photos/f07b1da4c7662c9a680df3db446fb171.jpg')"></div>
+  </div>
+  <div class="cap" id="heroCap">Палац родини Катериничів, 1895 рік</div>
+  <div class="dots" id="heroDots" role="tablist" aria-label="Фото визначних місць"></div>
   <div class="wrap">
     <p class="eyebrow" style="color:#f0c56a">Бобровицька міська територіальна громада</p>
     <h1>Культура, історія та відпочинок Бобровиччини</h1>
@@ -547,6 +566,18 @@
   }).catch(()=>{document.getElementById('archiveGrid').innerHTML='<p class="note">Не вдалося завантажити новини.</p>'});
   document.getElementById('q').addEventListener('input',()=>{shown=9;renderArchive()});
   document.getElementById('more').addEventListener('click',()=>{shown+=9;renderArchive()});
+  // ---- зміна фото в банері ----
+  (function(){
+    const sl=[...document.querySelectorAll('.hero .slide')],cap=document.getElementById('heroCap'),dots=document.getElementById('heroDots');
+    if(sl.length<2)return;
+    let i=0,t;
+    dots.innerHTML=sl.map((s,k)=>`<button aria-label="${s.dataset.cap}"${k?'':' class="on"'}></button>`).join('');
+    const db=[...dots.children];
+    function go(n){sl[i].classList.remove('on');db[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');db[i].classList.add('on');cap.textContent=sl[i].dataset.cap}
+    function start(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),6000)}
+    db.forEach((b,k)=>b.addEventListener('click',()=>{go(k);start()}));
+    start();
+  })();
 </script>
 </body>
 </html>
