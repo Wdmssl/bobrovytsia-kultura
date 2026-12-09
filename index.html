@@ -197,7 +197,6 @@
         <li><a href="#about">Про відділ</a></li>
         <li><a href="#institutions">Заклади</a></li>
         <li><a href="#events">Новини</a></li>
-        <li><a href="#archive">Архів</a></li>
         <li><a href="#tourism">Туризм</a></li>
         <li><a href="#gallery">Фото</a></li>
         <li><a href="#docs">Документи</a></li>
@@ -332,18 +331,7 @@
   <div class="wrap">
     <p class="eyebrow">Новини</p>
     <h2>Культурне життя громади</h2>
-    <p class="lead">Останні події у закладах культури Бобровиччини.</p>
-    <div class="grid g3" id="latest"></div>
-    <p style="margin-top:22px"><a class="btn primary" href="#archive">Усі новини →</a></p>
-  </div>
-</section>
-
-<!-- АРХІВ НОВИН -->
-<section id="archive" class="alt">
-  <div class="wrap">
-    <p class="eyebrow">Архів</p>
-    <h2>Усі новини культури</h2>
-    <p class="lead" id="archiveLead">Новини відділу культури та туризму, перенесені з сайту Бобровицької міської ради.</p>
+    <p class="lead" id="archiveLead">Новини відділу культури та туризму Бобровицької міської ради.</p>
     <div class="filters">
       <input type="search" id="q" placeholder="Пошук за назвою або селом…" aria-label="Пошук новин">
       <div class="chips" id="chips"></div>
@@ -526,7 +514,7 @@
   const card=n=>`<a class="card news" href="${esc(n.link)}" target="_blank" rel="noopener">
       <div class="thumb">${n.image?`<img src="${esc(n.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>
       <div class="body"><span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h3 style="margin-top:4px">${esc(n.title)}</h3><p>${esc(n.summary)}</p><span class="src">Читати повністю →</span></div></a>`;
-  let ALL=[],cat='Усі',shown=12;
+  let ALL=[],cat='Усі',shown=9;
   function renderArchive(){
     const q=document.getElementById('q').value.trim().toLowerCase();
     const list=ALL.filter(n=>(cat==='Усі'||n.category===cat)&&(!q||(n.title+' '+n.summary).toLowerCase().includes(q)));
@@ -536,16 +524,15 @@
   }
   fetch('content/news.json').then(r=>r.json()).then(d=>{
     ALL=(d.items||d).filter(n=>!n.hidden).sort((a,b)=>b.date.localeCompare(a.date));
-    document.getElementById('latest').innerHTML=ALL.slice(0,6).map(card).join('');
     document.getElementById('archiveLead').textContent=`${ALL.length} новин відділу культури та туризму. Повний текст кожної — на сайті Бобровицької міської ради.`;
     const cats=['Усі',...new Set(ALL.map(n=>n.category))];
     const chips=document.getElementById('chips');
     chips.innerHTML=cats.map(c=>`<button class="chip${c==='Усі'?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-    chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;shown=12;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));renderArchive()});
+    chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;shown=9;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));renderArchive()});
     renderArchive();
-  }).catch(()=>{document.getElementById('latest').innerHTML='<p class="note">Не вдалося завантажити новини.</p>'});
-  document.getElementById('q').addEventListener('input',()=>{shown=12;renderArchive()});
-  document.getElementById('more').addEventListener('click',()=>{shown+=12;renderArchive()});
+  }).catch(()=>{document.getElementById('archiveGrid').innerHTML='<p class="note">Не вдалося завантажити новини.</p>'});
+  document.getElementById('q').addEventListener('input',()=>{shown=9;renderArchive()});
+  document.getElementById('more').addEventListener('click',()=>{shown+=9;renderArchive()});
 </script>
 </body>
 </html>
