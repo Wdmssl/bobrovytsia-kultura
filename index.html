@@ -166,6 +166,16 @@
   .poet .ava img{width:100%;height:100%;object-fit:cover}
   .poet .src{font-size:13px;color:var(--green);font-weight:600;margin-top:6px;display:block}
   .poet:hover{border-color:var(--green)}
+  .vbadge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px}
+  .nm{border:0;border-radius:16px;padding:0;max-width:720px;width:calc(100% - 24px);max-height:90vh}
+  .nm::backdrop{background:rgba(10,15,12,.7)}
+  .nm-body{padding:24px 26px 28px}
+  .nm-body img{width:100%;border-radius:10px;margin-bottom:14px}
+  .nm-body h2{font-size:24px;margin:6px 0 14px}
+  .nm-body .meta{font-size:13px;font-weight:700;color:var(--ochre);text-transform:uppercase;letter-spacing:.06em}
+  .nm-body p{margin:0 0 12px}
+  .nm-body .btn{margin-top:10px}
+  .nm-x{position:sticky;top:8px;float:right;margin:8px 8px 0 0;border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
   /* large-text mode */
   body.big{font-size:20px}
   body.big .card p,body.big nav.main a{font-size:18px}
@@ -505,6 +515,7 @@
 </section>
 </main>
 
+<dialog class="nm" id="nm" aria-label="Новина"><button class="nm-x" aria-label="Закрити">✕</button><div class="nm-body"></div></dialog>
 <div class="lightbox" id="lb" role="dialog" aria-label="Перегляд фото"><img alt=""></div>
 
 <footer>
@@ -544,14 +555,16 @@
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const MON=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
   const fmt=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${MON[m-1]} ${y}`};
-  const card=n=>`<a class="card news" href="${esc(n.link)}" target="_blank" rel="noopener">
-      <div class="thumb">${n.image?`<img src="${esc(n.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>
-      <div class="body"><span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h3 style="margin-top:4px">${esc(n.title)}</h3><p>${esc(n.summary)}</p><span class="src">Читати повністю →</span></div></a>`;
+  const card=(n,k)=>{
+    const inner=`<div class="thumb">${n.image?`<img src="${esc(n.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}${n.video?'<span class="vbadge">▶ Відео</span>':''}</div>
+      <div class="body"><span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h3 style="margin-top:4px">${esc(n.title)}</h3><p>${esc(n.summary)}</p><span class="src">${n.body?'Читати →':'Читати повністю →'}</span></div>`;
+    return n.body?`<a class="card news" href="#" data-k="${k}">${inner}</a>`:`<a class="card news" href="${esc(n.link)}" target="_blank" rel="noopener">${inner}</a>`;
+  };
   let ALL=[],cat='Усі',shown=9;
   function renderArchive(){
     const q=document.getElementById('q').value.trim().toLowerCase();
     const list=ALL.filter(n=>(cat==='Усі'||n.category===cat)&&(!q||(n.title+' '+n.summary).toLowerCase().includes(q)));
-    document.getElementById('archiveGrid').innerHTML=list.slice(0,shown).map(card).join('');
+    document.getElementById('archiveGrid').innerHTML=list.slice(0,shown).map(n=>card(n,ALL.indexOf(n))).join('');
     document.getElementById('empty').hidden=list.length>0;
     document.getElementById('more').hidden=list.length<=shown;
   }
@@ -578,6 +591,17 @@
     db.forEach((b,k)=>b.addEventListener('click',()=>{go(k);start()}));
     start();
   })();
+  // ---- повний текст новини у вікні ----
+  const nm=document.getElementById('nm');
+  document.getElementById('archiveGrid').addEventListener('click',e=>{
+    const a=e.target.closest('a[data-k]'); if(!a)return; e.preventDefault();
+    const n=ALL[+a.dataset.k];
+    nm.querySelector('.nm-body').innerHTML=`${n.image?`<img src="${esc(n.image)}" alt="">`:''}
+      <span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h2>${esc(n.title)}</h2>${n.body}
+      <a class="btn primary" href="${esc(n.link)}" target="_blank" rel="noopener">${n.video?'Дивитися відео й усі фото у Facebook':(n.media>1?`Усі фото (${n.media}) у Facebook`:'Допис у Facebook')} →</a>`;
+    nm.showModal();
+  });
+  nm.addEventListener('click',e=>{if(e.target===nm||e.target.closest('.nm-x'))nm.close()});
 </script>
 </body>
 </html>

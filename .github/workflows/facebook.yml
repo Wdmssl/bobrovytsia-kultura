@@ -1,0 +1,59 @@
+# Новини з Facebook: щогодини забирає нові дописи сторінки «Відділ культури»
+# і додає їх у новини сайту (текст + одне фото-обкладинка; галереї й відео — у Facebook).
+# Потрібні секрети репозиторію: FB_PAGE_ID і FB_PAGE_TOKEN
+# (Settings → Secrets and variables → Actions). Без них просто нічого не робить.
+# Запустити вручну: Actions → «Новини з Facebook» → Run workflow.
+name: Новини з Facebook
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Скільки сторінок по 25 дописів переглянути (для першого імпорту — більше)"
+        default: "4"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: photos
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Встановити інструменти
+        run: pip install --quiet pillow
+
+      - name: Забрати нові дописи
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_MAX_PAGES: ${{ github.event.inputs.pages || '4' }}
+        run: python .github/scripts/facebook_import.py
+
+      - name: Зберегти й опублікувати
+        run: |
+          git config user.name "Автооновлення сайту"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A content uploads/fb
+          if git diff --cached --quiet; then
+            echo "Нових дописів немає."
+          else
+            git commit -q -m "Новини з Facebook"
+            for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+          fi
