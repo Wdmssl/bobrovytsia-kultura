@@ -149,6 +149,7 @@ def clean(el, title):
     # прибираємо заголовок, якщо він продубльований на початку
     t = html.escape(title)
     s = re.sub(r"^\s*(<p>)?\s*(<strong>)?\s*" + re.escape(t) + r"\s*(</strong>)?\s*(</p>|<br>)?", "", s)
+    s = re.sub(r"(<p>\s*)?(<a [^>]*>)?\s*«?\s*повернутися до розділу[^<]*(</a>)?\s*(</p>|<br>)?", "", s, flags=re.I)
     s = re.sub(r"^(\s*<br>)+|(<br>\s*)+$", "", s).strip()
     return s
 
