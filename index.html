@@ -228,6 +228,11 @@
   .nm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
   .nm-actions .btn{margin-top:0}
   .btn.ghost-dark{border:1.5px solid var(--green);color:var(--green);background:#fff;cursor:pointer;font:inherit;font-weight:600}
+  .share-box{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#faf7f0}
+  .share-box input{font-size:14px;margin-bottom:10px}
+  .share-row{display:flex;flex-wrap:wrap;gap:8px}
+  .share-row .sh{border:1px solid #cfc8b6;background:#fff;border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;color:var(--ink);text-decoration:none;cursor:pointer}
+  .share-ok{display:block;margin-top:8px;font-size:14px;color:var(--green);font-weight:600}
   /* large-text mode */
   body.big{font-size:20px}
   body.big .card p,body.big nav.main a{font-size:18px}
@@ -777,12 +782,30 @@
         ?`<a class="btn primary" href="${esc(n.link)}" target="_blank" rel="noopener">${n.video?'Дивитися відео й усі фото у Facebook':(n.media>1?`Усі фото (${n.media}) у Facebook`:'Допис у Facebook')} →</a>`
         :(n.fb_link?`<a class="btn primary" href="${esc(n.fb_link)}" target="_blank" rel="noopener">${n.video?'Відео й усі фото у Facebook':'Усі фото у Facebook'} →</a>`
           :((n.photos_total||0)>(n.gallery||[]).length?`<a class="btn primary" href="${esc(n.link)}" target="_blank" rel="noopener">Усі фото (${n.photos_total}) на сайті громади →</a>`:''))}
-      <button class="btn ghost-dark" id="nmShare">🔗 Поділитися</button></div>`;
+      <button type="button" class="btn ghost-dark" id="nmShare">🔗 Поділитися</button></div><div class="share-box" id="nmShareBox" hidden></div>`;
     const url=location.href.split('#')[0]+'#novyna-'+n.id;
     history.replaceState(null,'','#novyna-'+n.id);
-    document.getElementById('nmShare').onclick=async e=>{
-      try{ if(navigator.share){await navigator.share({title:n.title,url});return} await navigator.clipboard.writeText(url); e.target.textContent='✓ Посилання скопійовано' }
-      catch(_){ prompt('Скопіюйте посилання:',url) }
+    document.getElementById('nmShare').onclick=()=>{
+      const box=document.getElementById('nmShareBox'); box.hidden=!box.hidden; if(box.hidden)return;
+      const u=encodeURIComponent(url), t=encodeURIComponent(n.title);
+      box.innerHTML=`<input type="text" readonly value="${esc(url)}" aria-label="Посилання на новину">
+        <div class="share-row">
+          <button type="button" class="sh" data-act="copy">📋 Копіювати</button>
+          <a class="sh" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a>
+          <a class="sh" target="_blank" rel="noopener" href="viber://forward?text=${t}%20${u}">Viber</a>
+          <a class="sh" target="_blank" rel="noopener" href="https://t.me/share/url?url=${u}&text=${t}">Telegram</a>
+          ${navigator.share?'<button type="button" class="sh" data-act="native">Інше…</button>':''}
+        </div><span class="share-ok" role="status"></span>`;
+      const inp=box.querySelector('input'), ok=box.querySelector('.share-ok');
+      inp.addEventListener('focus',()=>inp.select());
+      box.querySelector('[data-act="copy"]').onclick=async()=>{
+        let done=false;
+        try{ await navigator.clipboard.writeText(url); done=true }catch(_){}
+        if(!done){ inp.focus(); inp.select(); inp.setSelectionRange(0,url.length); try{ done=document.execCommand('copy') }catch(_){} }
+        ok.textContent=done?'✓ Посилання скопійовано':'Виділіть посилання вище й скопіюйте його';
+      };
+      const nat=box.querySelector('[data-act="native"]');
+      if(nat) nat.onclick=()=>navigator.share({title:n.title,url}).catch(()=>{});
     };
     if(!nm.open) nm.showModal();
     nm.scrollTop=0;
