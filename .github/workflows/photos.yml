@@ -1,0 +1,131 @@
+# Фото сайту: як на сайті лікарні.
+#  1) скачує в папку uploads/photos/ усі фото, на які сайт посилається з інших сайтів,
+#     і замінює в index.html посилання на свої копії;
+#  2) стискає фото в uploads/: до 1600 px по довшій стороні, JPEG якість 82,
+#     правильна орієнтація, без метаданих (зокрема GPS).
+# Запускається сам після кожного завантаження фото або зміни index.html,
+# а також вручну: Actions → «Фото сайту» → Run workflow.
+name: Фото сайту
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "uploads/**"
+      - ".github/workflows/photos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: photos
+  cancel-in-progress: false
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Встановити інструменти
+        run: pip install --quiet pillow
+
+      - name: Скачати фото з інших сайтів і стиснути
+        shell: python
+        run: |
+          import hashlib, os, re, shutil, tempfile, urllib.parse, urllib.request
+          from PIL import Image, ImageOps
+
+          SITE, DIR = "index.html", "uploads/photos"
+          MAX_SIDE, QUALITY = 1600, 82
+          os.makedirs(DIR, exist_ok=True)
+
+          def human(n):
+              return f"{n/1024/1024:.2f} МБ" if n >= 1024*1024 else f"{n/1024:.0f} КБ"
+
+          # 1) скачати зовнішні фото
+          html = open(SITE, encoding="utf-8").read()
+          urls = sorted(set(re.findall(
+              r'https://(?:rada\.info|upload\.wikimedia\.org)/[^"\')\s]+?\.(?:jpe?g|png|webp)',
+              html, flags=re.I)))
+          for url in urls:
+              base = urllib.parse.unquote(url.rsplit("/", 1)[1])
+              ext = os.path.splitext(base)[1].lower()
+              if "wikimedia" in url:
+                  name = "wiki-" + hashlib.md5(url.encode()).hexdigest()[:10] + ext
+              else:
+                  name = base
+              local = f"{DIR}/{name}"
+              if not os.path.exists(local):
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (site photo sync)"})
+                      with urllib.request.urlopen(req, timeout=60) as r, open(local, "wb") as f:
+                          shutil.copyfileobj(r, f)
+                      print(f"  скачано {local}")
+                  except Exception as e:
+                      print(f"  НЕ скачано {url}: {e}")
+                      continue
+              html = html.replace(url, local)
+          open(SITE, "w", encoding="utf-8").write(html)
+
+          # 2) стиснути
+          saved = 0
+          for dp, _, files in os.walk("uploads"):
+              for fn in files:
+                  p = os.path.join(dp, fn)
+                  ext = os.path.splitext(fn)[1].lower()
+                  if ext not in (".jpg", ".jpeg", ".png", ".webp"):
+                      continue
+                  before = os.path.getsize(p)
+                  try:
+                      with Image.open(p) as im:
+                          fmt = im.format
+                          has_exif = bool(im.info.get("exif"))
+                          too_big = max(im.size) > MAX_SIDE
+                          if not too_big and not has_exif and before < 400*1024:
+                              continue
+                          im = ImageOps.exif_transpose(im)
+                          if too_big:
+                              im.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
+                          fd, tmp = tempfile.mkstemp(suffix=ext); os.close(fd)
+                          if fmt == "JPEG" or ext in (".jpg", ".jpeg"):
+                              if im.mode not in ("RGB", "L"):
+                                  im = im.convert("RGB")
+                              im.save(tmp, "JPEG", quality=QUALITY, optimize=True, progressive=True)
+                          elif fmt == "PNG" or ext == ".png":
+                              im.save(tmp, "PNG", optimize=True)
+                          else:
+                              im.save(tmp, "WEBP", quality=QUALITY, method=6)
+                  except Exception as e:
+                      print(f"  пропущено {p}: {e}")
+                      continue
+                  after = os.path.getsize(tmp)
+                  if after < before or has_exif or too_big:
+                      shutil.move(tmp, p); saved += max(0, before - after)
+                      print(f"  фото {p}: {human(before)} → {human(after)}")
+                  else:
+                      os.remove(tmp)
+          print(f"Заощаджено: {human(saved)}")
+
+      - name: Зберегти й опублікувати
+        run: |
+          git config user.name "Автооновлення сайту"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A index.html uploads
+          if git diff --cached --quiet; then
+            echo "Змін немає."
+          else
+            git commit -q -m "Автооновлення: фото сайту"
+            for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+          fi
