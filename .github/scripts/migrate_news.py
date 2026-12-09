@@ -55,7 +55,19 @@ def link_density(el):
 
 
 def find_body(soup, title):
-    """Шукає блок із текстом новини: найбільше «живого» тексту, мало посилань, не меню/підвал."""
+    """Текст новини на платформі сайту громади: блок main#main_content без заголовка,
+    рядка з датою/переглядами та галереї. Якщо такого блоку немає — пошук за щільністю тексту."""
+    main = soup.find("main", id="main_content")
+    if main:
+        for bad in main.find_all(["h1", "script", "style", "noscript", "iframe", "form"]):
+            bad.decompose()
+        drop = [d for d in main.find_all("div")
+                if re.search(r"\b(row|clearfix|gallery|one_news_\w+|one_album)\b", " ".join(d.get("class") or []))]
+        for d in drop:
+            if not getattr(d, "decomposed", False):
+                d.decompose()
+        if text_len(main) >= 40:
+            return main
     for bad in soup.select("script,style,noscript,iframe,form,nav,header,footer"):
         bad.decompose()
     best, best_score = None, 0
