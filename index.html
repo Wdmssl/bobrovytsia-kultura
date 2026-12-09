@@ -192,6 +192,14 @@
   .head-photo{margin:16px 0 0}
   .head-photo img{display:block;width:100%;max-width:360px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#dfe7e1}
   .head-photo figcaption{margin-top:12px;line-height:1.4}
+  .how-to{display:flex;gap:24px;align-items:flex-start}
+  .how-to figure{margin:0!important;flex:0 0 320px}
+  .how-to>div{flex:1}
+  @media (max-width:700px){.how-to{flex-direction:column}.how-to figure{flex:none;width:100%}}
+  .route-map img{width:100%;border-radius:10px;display:block;margin-bottom:22px}
+  .route-cols{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
+  .route-cols li::after{display:none}
+  @media (max-width:700px){.route-cols{grid-template-columns:1fr}}
   /* large-text mode */
   body.big{font-size:20px}
   body.big .card p,body.big nav.main a{font-size:18px}
@@ -497,23 +505,26 @@
       </article>
     </div>
 
-    <div class="grid g2" style="margin-top:40px;align-items:start">
-      <div class="card">
-        <h3 style="margin-bottom:18px">Маршрут «Один день у Бобровиці»</h3>
-        <ol class="route">
-          <li><b>Центр міста</b><span class="note">Знайомство з містом, історичні будівлі</span></li>
-          <li><b>Історико-краєзнавчий музей</b><span class="note">Екскурсія залами, 1–1,5 год</span></li>
-          <li><b>Успенська церква</b><span class="note">Пам'ятка архітектури кінця XIX ст.</span></li>
-          <li><b>Палац родини Катериничів</b><span class="note">Архітектура 1895 року, виставки</span></li>
-          <li><b>Село Піски</b><span class="note">Музей-садиба Павла Тичини, тичинівська липа</span></li>
-        </ol>
-      </div>
-      <div class="card">
+    <div class="card route-card" style="margin-top:40px">
+      <p class="eyebrow">Туристичний маршрут громади</p>
+      <h3 style="font-size:24px;margin-bottom:16px">«Від бобрових гонів до сонячних кларнетів»</h3>
+      <a href="uploads/route/vid-bobrovykh-honiv.jpg" class="route-map" target="_blank" rel="noopener"><img src="uploads/route/vid-bobrovykh-honiv.jpg" alt="Схема туристичного маршруту «Від бобрових гонів до сонячних кларнетів»" loading="lazy"></a>
+      <ol class="route route-cols">
+        <li><b>КЗ «Бобровицький історичний музей»</b><span class="note">м. Бобровиця</span></li>
+        <li><b>Садиба родини Катериничів</b><span class="note">м. Бобровиця</span></li>
+        <li><b>Свято-Миколаївська животворно-цілюща криниця</b><span class="note">біля с. Свидовець</span></li>
+        <li><b>Будинок фольклору</b><span class="note">с. Козацьке — осередок автентики та народних традицій</span></li>
+        <li><b>Петропавлівська церква, 1838 р.</b><span class="note">с. Петрівка</span></li>
+        <li><b>КЗ «Пісківський меморіальний музей-садиба П. Г. Тичини»</b><span class="note">с. Піски — батьківщина видатного поета</span></li>
+      </ol>
+    </div>
+    <div class="card how-to" style="margin-top:20px">
         <figure style="margin:0 0 16px"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%97_%D0%91%D0%BE%D0%B1%D1%80%D0%BE%D0%B2%D0%B8%D1%86%D1%8F.jpg/640px-%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%97_%D0%91%D0%BE%D0%B1%D1%80%D0%BE%D0%B2%D0%B8%D1%86%D1%8F.jpg" alt="Вокзал станції Бобровиця" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px" onerror="this.parentNode.remove()"><figcaption class="credit">Вокзал станції Бобровиця. Фото: <a href="https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%97_%D0%91%D0%BE%D0%B1%D1%80%D0%BE%D0%B2%D0%B8%D1%86%D1%8F.jpg">Вікісховище</a></figcaption></figure>
+        <div>
         <h3>Як дістатися</h3>
         <p style="margin-bottom:12px">Автомобілем з Києва — близько 100 км. У місті є залізнична станція Бобровиця.</p>
-        <p><b style="color:var(--ink)">Екскурсії:</b> замовити екскурсію для групи можна через форму на сторінці або за телефоном відділу.</p>
-      </div>
+        <p><b style="color:var(--ink)">Екскурсії:</b> замовити екскурсію маршрутом для групи можна через форму на сторінці або електронною поштою відділу <a href="mailto:kyltyrabobrovica@gmail.com">kyltyrabobrovica@gmail.com</a>.</p>
+        </div>
     </div>
   </div>
 </section>
