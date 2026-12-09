@@ -7,7 +7,7 @@ name: Новини з Facebook
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       pages:
