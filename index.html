@@ -200,6 +200,19 @@
   .route-cols{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
   .route-cols li::after{display:none}
   @media (max-width:700px){.route-cols{grid-template-columns:1fr}}
+  .facts{list-style:none;margin:8px 0 0;padding:0;font-size:15px}
+  .facts li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .facts li span{color:var(--muted);flex:none}
+  .facts li:first-child{display:block}
+  .facts li:first-child span{display:block;font-size:13px}
+  .coll .ach{margin-top:10px;font-size:14px;color:var(--green)}
+  .person{display:flex;gap:26px;align-items:flex-start}
+  .person>img{flex:0 0 220px;width:220px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#dfe7e1}
+  .person p{color:var(--ink);margin:0 0 10px}
+  .bio summary{cursor:pointer;color:var(--green);font-weight:600;margin:6px 0 10px}
+  .bio p,.bio li{font-size:16px;color:var(--ink)}
+  .bio ul{padding-left:20px;margin:0}
+  @media (max-width:700px){.person{flex-direction:column}.person>img{width:100%;flex:none}}
   /* large-text mode */
   body.big{font-size:20px}
   body.big .card p,body.big nav.main a{font-size:18px}
@@ -345,52 +358,117 @@
       </article>
     </div>
 
-    <h3 style="margin:44px 0 16px;font-size:22px">Творчі колективи</h3>
+    <h3 style="margin:44px 0 6px;font-size:22px">Творча гордість громади</h3>
+    <p class="lead" style="margin-bottom:20px">16 народних аматорських колективів та один зразковий.</p>
     <div class="grid g3">
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/346f85472ccad115ec598d9bbbc17eac.jpg" alt="Хореографічний колектив «Ярославна»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Хореографічний колектив «Ярославна»</h3><p>Гран-прі фестивалю «Мистецькі барви – 2026», виступи в Болгарії. Керівник — Оксана Терещенко.</p></div>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/kupalska-kvitka.jpg" alt="Жіночий вокальний ансамбль «Купальська квітка»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Жіночий вокальний ансамбль «Купальська квітка»</h3><ul class="facts"><li><span>Керівник</span>заслужений працівник культури України Катерина Калініченко</li><li><span>Учасників</span>10</li><li><span>Створено</span>2001</li><li><span>Звання народного</span>2011</li><li><span>Переатестація</span>2025</li></ul><p class="ach">Гран-прі міжнародного фестивалю-конкурсу, серпень 2026.</p></div>
       </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/5c3844fd9b0586a83660ff32f271d66b.jpg" alt="Хореографічний колектив «Спалах»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Зразковий · Школа мистецтв</span><h3>Хореографічний колектив «Спалах»</h3><p>Переможець «Kyiv Art Fest» і всеукраїнських фестивалів. Керівники — Людмила Моцак та Олександра Величко.</p></div>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/siaivo.jpg" alt="Хоровий колектив «Сяйво»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Хоровий колектив «Сяйво»</h3><ul class="facts"><li><span>Керівник</span>заслужений працівник культури України Катерина Калініченко</li><li><span>Учасників</span>25</li><li><span>Створено</span>1991</li><li><span>Звання народного</span>1995</li><li><span>Переатестація</span>2025</li></ul><p class="ach">Диплом І ступеня фестивалю «Пісенні крила Чураївни».</p></div>
       </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/676d593444c3e2b63dd9c36259c6f600.jpg" alt="Ансамбль народних інструментів «Золоті струни»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Школа мистецтв</span><h3>Ансамбль народних інструментів «Золоті струни»</h3><p>Гран-прі конкурсу «Мистецька олімпіада». Керівник — Олена Назаренко.</p></div>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/kalynove-grono.jpg" alt="Ансамбль народної пісні «Калинове гроно»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Ансамбль народної пісні «Калинове гроно»</h3><ul class="facts"><li><span>Керівник</span>заслужений працівник культури України Катерина Калініченко</li><li><span>Учасників</span>9</li><li><span>Створено</span>2005</li><li><span>Звання народного</span>2019</li><li><span>Переатестація</span>2025</li></ul></div>
       </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/c143fb2bc85d7e5ac628a143c159e9bd.jpg" alt="Молодіжний вокальний ансамбль «Заграва»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Молодіжний вокальний ансамбль «Заграва»</h3><p>Гран-прі «Grand Music Fest — Київ 2026», перші премії HIT THE TALENTS. Керівник — Інга Рудько.</p></div>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/kralechky.jpg" alt="Ансамбль української пісні «Кралечки»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Ансамбль української пісні «Кралечки»</h3><ul class="facts"><li><span>Керівник</span>Тетяна Пасєчник</li><li><span>Учасників</span>11</li><li><span>Створено</span>2005</li><li><span>Звання народного</span>2017</li><li><span>Переатестація</span>2023</li></ul></div>
       </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/c124dfa9c39a4246943f5cb9980750e9.jpg" alt="Хоровий колектив «Сяйво»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Хоровий колектив «Сяйво»</h3><p>Диплом І ступеня фестивалю «Пісенні крила Чураївни». Керівник — Заслужений працівник культури України Катерина Калініченко.</p></div>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/oberih.jpg" alt="Вокальний ансамбль «Оберіг»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Вокальний ансамбль «Оберіг»</h3><ul class="facts"><li><span>Керівник</span>Інга Рудько</li><li><span>Учасників</span>6</li><li><span>Створено</span>2001</li><li><span>Звання народного</span>2003</li><li><span>Переатестація</span>2020</li></ul></div>
       </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/9dcf2ee2dc06e83db9b436d86cdacc16.jpg" alt="Музичний гурт «Барви»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Музичний гурт «Барви»</h3><p>Звання «народний аматорський» отримав у березні 2026 року. Керівник — Віталій Ємець.</p></div>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/zahrava.jpg" alt="Молодіжний ансамбль «Заграва»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Молодіжний ансамбль «Заграва»</h3><ul class="facts"><li><span>Керівник</span>Інга Рудько</li><li><span>Учасників</span>10</li><li><span>Створено</span>2019</li><li><span>Звання народного</span>2022</li><li><span>Переатестація</span>2023</li></ul><p class="ach">Гран-прі «Grand Music Fest — Київ 2026».</p></div>
       </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/fb/104678358326628-1486108180220186.jpg" alt="Фольклорний ансамбль «Вербиченька»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · Рудьківка</span><h3>Фольклорний ансамбль «Вербиченька»</h3><p>У 2026 році відзначив 45 років, виступив на шоу «Україна має талант». Керівник — Віра Облакевич.</p></div>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/dukhovyi-orkestr.jpg" alt="Духовий оркестр" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Духовий оркестр</h3><ul class="facts"><li><span>Керівник</span>Віталій Ємець</li><li><span>Учасників</span>12</li><li><span>Створено</span>2015</li><li><span>Звання народного</span>2017</li><li><span>Переатестація</span>2023</li></ul></div>
       </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/fb/104678358326628-1270483201782686.jpg" alt="Фольклорний автентичний ансамбль «Злагода»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · Мирне</span><h3>Фольклорний автентичний ансамбль «Злагода»</h3><p>Три «так» на сцені шоу «Україна має талант». Керівник — Олена Ковальчук.</p></div>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/pilihrym.jpg" alt="Драматичний колектив «Пілігрим»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Драматичний колектив «Пілігрим»</h3><ul class="facts"><li><span>Керівник</span>Тетяна Думенко</li><li><span>Учасників</span>14</li><li><span>Створено</span>2003</li><li><span>Звання народного</span>2007</li><li><span>Переатестація</span>2025</li></ul></div>
+      </article>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/barvy.jpg" alt="Музичний гурт «Барви»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Музичний гурт «Барви»</h3><ul class="facts"><li><span>Керівник</span>Віталій Ємець</li><li><span>Учасників</span>5</li><li><span>Створено</span>2022</li><li><span>Звання народного</span>2026</li></ul></div>
+      </article>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/yaroslavna.jpg" alt="Хореографічний колектив «Ярославна»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · МБК</span><h3>Хореографічний колектив «Ярославна»</h3><ul class="facts"><li><span>Керівник</span>Оксана Терещенко</li><li><span>Учасників</span>75</li><li><span>Створено</span>2001</li><li><span>Звання народного</span>2005</li><li><span>Переатестація</span>2025</li></ul><p class="ach">Гран-прі фестивалю «Мистецькі барви – 2026».</p></div>
+      </article>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/spalakh.jpg" alt="Хореографічний колектив «Спалах»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Зразковий · Школа мистецтв</span><h3>Хореографічний колектив «Спалах»</h3><ul class="facts"><li><span>Керівник</span>Людмила Моцак та Олександра Величко</li><li><span>Учасників</span>98</li><li><span>Створено</span>2003</li><li><span>Звання зразкового</span>2011</li><li><span>Переатестація</span>2023</li></ul><p class="ach">Переможець «Kyiv Art Fest».</p></div>
+      </article>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/zlahoda.jpg" alt="Фольклорний автентичний ансамбль «Злагода»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · Мирне</span><h3>Фольклорний автентичний ансамбль «Злагода»</h3><ul class="facts"><li><span>Керівник</span>Олена Ковальчук</li><li><span>Учасників</span>7</li><li><span>Створено</span>1974</li><li><span>Звання народного</span>2008</li><li><span>Переатестація</span>2023</li></ul><p class="ach">Три «так» на шоу «Україна має талант».</p></div>
+      </article>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/branychanka.jpg" alt="Фольклорно-етнографічний ансамбль «Браничанка»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · Браниця</span><h3>Фольклорно-етнографічний ансамбль «Браничанка»</h3><ul class="facts"><li><span>Керівник</span>Валерій Мельник</li><li><span>Учасників</span>9</li><li><span>Створено</span>1979</li><li><span>Звання народного</span>1984</li><li><span>Переатестація</span>2023</li></ul></div>
+      </article>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/zhuravka.jpg" alt="Жіночий вокальний ансамбль «Журавка»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · Свидовець</span><h3>Жіночий вокальний ансамбль «Журавка»</h3><ul class="facts"><li><span>Керівник</span>Катерина Левченко</li><li><span>Учасників</span>11</li><li><span>Створено</span>2001</li><li><span>Звання народного</span>2023</li></ul></div>
+      </article>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/verbychenka.jpg" alt="Фольклорний ансамбль «Вербиченька»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · Рудьківка</span><h3>Фольклорний ансамбль «Вербиченька»</h3><ul class="facts"><li><span>Керівник</span>Віра Облакевич</li><li><span>Учасників</span>8</li><li><span>Створено</span>1981</li><li><span>Звання народного</span>2011</li><li><span>Переатестація</span>2023</li></ul><p class="ach">Учасник шоу «Україна має талант».</p></div>
+      </article>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/berehynia.jpg" alt="Фольклорний автентичний ансамбль «Берегиня»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · Козацьке</span><h3>Фольклорний автентичний ансамбль «Берегиня»</h3><ul class="facts"><li><span>Керівник</span>Оксана Пильгун</li><li><span>Учасників</span>6</li><li><span>Створено</span>1981</li><li><span>Звання народного</span>2004</li><li><span>Переатестація</span>2023</li></ul></div>
+      </article>
+      <article class="card place coll">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/kalyna.jpg" alt="Ансамбль української пісні «Калина»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Народний · Макарівка</span><h3>Ансамбль української пісні «Калина»</h3><ul class="facts"><li><span>Керівник</span>Віра Семененко</li><li><span>Учасників</span>9</li><li><span>Створено</span>2005</li><li><span>Звання народного</span>2022</li><li><span>Переатестація</span>2025–2026</li></ul></div>
       </article>
     </div>
-    <div class="card" style="margin-top:20px;padding:6px 24px">
+    <h3 style="margin:34px 0 12px;font-size:19px">Інші колективи</h3>
+    <div class="card" style="padding:6px 24px">
       <table class="tbl">
-        <tr><td><b>Вокальний ансамбль «Купальська квітка»</b><br><span class="note">народний, міський будинок культури</span></td><td>Катерина Калініченко</td></tr>
-        <tr><td><b>Ансамбль української пісні «Калинове гроно»</b><br><span class="note">народний, міський будинок культури</span></td><td>Катерина Калініченко</td></tr>
-        <tr><td><b>Ансамбль української пісні «Кралечки»</b><br><span class="note">народний, міський будинок культури</span></td><td>Тетяна Пасєчник</td></tr>
-        <tr><td><b>Жіночий вокальний ансамбль «Журавка»</b><br><span class="note">народний, Свидовецький СБК</span></td><td>Катерина Левченко</td></tr>
-        <tr><td><b>Ансамбль української пісні «Калина»</b><br><span class="note">народний, Макарівський міський клуб</span></td><td>Віра Семененко</td></tr>
+        <tr><td><b>Ансамбль народних інструментів «Золоті струни»</b><br><span class="note">Бобровицька школа мистецтв</span></td><td>Олена Назаренко</td></tr>
         <tr><td><b>Фольклорний ансамбль «Ярославни з Ярославки»</b><br><span class="note">Ярославський СБК</span></td><td>Ангеліна Зарубіна</td></tr>
         <tr><td><b>Вокальний ансамбль працівників культури «Гомін»</b><br><span class="note">відділ культури та туризму</span></td><td>Тетяна Пасєчник</td></tr>
       </table>
     </div>
+
+    <h3 style="margin:44px 0 16px;font-size:22px">Люди культури</h3>
+    <article class="card person">
+      <img src="uploads/team/kalinichenko.jpg" alt="Калініченко Катерина Іванівна" loading="lazy">
+      <div>
+        <span class="tag">Заслужений працівник культури України</span>
+        <h3 style="font-size:22px">Калініченко Катерина Іванівна</h3>
+        <p class="note" style="margin:0 0 10px">Життя, присвячене пісні</p>
+        <p>Хормейстерка, засновниця й незмінна керівниця народного хору «Сяйво» (з 1991 року), ансамблів «Купальська квітка» та «Калинове гроно». Понад пів століття у сфері культури, з 2000 року очолює хор при храмі Успіння Пресвятої Богородиці.</p>
+        <details class="bio">
+          <summary>Читати біографію та нагороди</summary>
+          <p>Катерина Іванівна Калініченко — заслужений працівник культури України та талановита хормейстерка, чия багаторічна творча діяльність стала вагомим внеском у розвиток аматорського мистецтва Бобровицької громади та всієї Чернігівщини.</p>
+          <p>Життєвий шлях Катерини Іванівни (у дівоцтві — Піддубної) з самого народження нерозривно пов’язаний з українською піснею. Народившись 7 жовтня 1954 року в співучій родині у селі Ярославка, вона з дитинства вирізнялася дзвінким голосом та організаторськими здібностями. Попри те, що першим місцем її роботи став Бобровицький банк, покликання душі взяло гору: Катерина була активною учасницею художньої самодіяльності, і вже у 1974 році розпочала свій професійний шлях у сфері культури.</p>
+          <p>Прагнучи до постійного вдосконалення, вона заочно закінчила Ніжинське культосвітнє училище, здобувши фах керівника хору. Її становлення як хормейстерки розпочалося з роботи з учнівським хором міської школи №1. Згодом була плідна співпраця зі студентами та викладачами Бобровицького сільгосптехнікуму, а також багаторічний досвід керівництва хором центральної районної лікарні. Паралельно вона була солісткою ансамблю «Течія» та працювала з жіночим вокальним ансамблем і хором працівників культури району.</p>
+          <p>Знаковою віхою в біографії Катерини Іванівни став 1991 рік, коли вона створила хоровий колектив, який згодом отримав назву «Сяйво». Уже у 1995 році хор був удостоєний звання «народний аматорський». Під її незмінним художнім керівництвом протягом десятиліть «Сяйво» залишається окрасою кожної святкової події громади. Репертуар колективу налічує понад 200 творів, багато з яких звучать у власних обробках хормейстерки. Професіоналізм колективу неодноразово підтверджувався званнями лауреатів І ступеня на численних всеукраїнських та міжнародних фестивалях.</p>
+          <p>Окрім хору «Сяйво», Катерина Іванівна виплекала ще два потужні колективи: у 2011 році звання «народний» отримав жіночий вокальний ансамбль «Купальська квітка», а у 2019-му цей високий статус здобув ансамбль народної пісні «Калинове гроно». Також вона є засновницею та учасницею вокального фольклорного тріо — лауреата престижних премій та міжнародних конкурсів. Окремою сторінкою її діяльності є духовне служіння: з 2000 року вона очолює хор при храмі Успіння Пресвятої Богородиці.</p>
+          <p>Мистецький досвід Катерини Калініченко охоплює понад пів століття натхненної праці. Її творча біографія багата на виступи у найвіддаленіших куточках України та за її межами. У сімейному архіві зберігається безліч світлин, де вона — завжди натхненна та в українському строї — несе світові рідну пісню. Цю любов до мистецтва поділяє і її родина: чоловік Михайло є учасником духового ансамблю, а діти Сергій та Світлана також здобули музичну освіту.</p>
+          <p><b>За вагомий особистий внесок у розвиток культури та багаторічну сумлінну працю Катерина Іванівна Калініченко відзначена численними нагородами:</b></p>
+          <ul>
+            <li>Почесне звання «Заслужений працівник культури України» (2007);</li>
+            <li>Медаль та Грамота Верховної Ради України «За заслуги перед Українським народом» (2021);</li>
+            <li>Почесна відзнака та медаль Міністерства культури України «За досягнення в розвитку культури і мистецтв»;</li>
+            <li>Дипломи лауреата радіоконкурсу «Золоті ключі» та телетурніру «Сонячні кларнети»;</li>
+            <li>Переможниця обласного конкурсу «Жінка року – 2003»;</li>
+            <li>Внесення до Всеукраїнської книги «Велич та пошана» з нагоди 20-річчя Незалежності України (2012);</li>
+            <li>Лауреатка обласної премії імені Хору Верьовки та міжнародного фестивалю імені Машкіна;</li>
+            <li>Численні Почесні грамоти Чернігівської ОДА, Департаменту культури і туризму та місцевих органів самоврядування.</li>
+          </ul>
+        </details>
+      </div>
+    </article>
 
     <h3 style="margin:44px 0 16px;font-size:22px">Клубні заклади громади</h3>
     <div class="chips clubs">
