@@ -233,6 +233,15 @@
   .share-row{display:flex;flex-wrap:wrap;gap:8px}
   .share-row .sh{border:1px solid #cfc8b6;background:#fff;border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;color:var(--ink);text-decoration:none;cursor:pointer}
   .share-ok{display:block;margin-top:8px;font-size:14px;color:var(--green);font-weight:600}
+  .holiday{background:linear-gradient(100deg,#fff6df,#fbeee0 55%,#eaf3ec);border-bottom:1px solid #eadcb8}
+  .hol-item+.hol-item{border-top:1px dashed #e2cf9c}
+  .holiday .wrap{display:flex;gap:18px;align-items:center;padding-top:18px;padding-bottom:18px;position:relative}
+  .hol-ic{font-size:2.3rem;flex:none;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(200,144,46,.18)}
+  .hol-when{display:block;font-weight:800;font-size:1.12rem;color:var(--green-d)}
+  .hol-body p{margin:4px 0 2px;color:var(--ink);max-width:860px}
+  .hol-sign{font-size:.84rem;color:var(--muted);font-style:italic}
+  .hol-close{position:absolute;right:16px;top:12px;border:0;background:transparent;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px}
+  @media (max-width:640px){.holiday .wrap{align-items:flex-start;padding-right:44px}.hol-ic{width:48px;height:48px;font-size:1.8rem}.hol-when{font-size:1rem}}
   /* large-text mode */
   body.big{font-size:20px}
   body.big .card p,body.big nav.main a{font-size:18px}
@@ -288,6 +297,7 @@
 </header>
 
 <main id="main">
+<div id="holiday"></div>
 <div id="top" class="hero">
   <div class="slides" aria-hidden="true">
     <div class="slide on" data-cap="Палац родини Катериничів, 1895 рік" style="background-image:url('uploads/photos/0c243cc83c890e0a3fddbf8202658e34.jpg')"></div>
@@ -824,6 +834,52 @@
   });
   nm.addEventListener('click',e=>{if(e.target===nm||e.target.closest('.nm-x'))nm.close()});
   nm.addEventListener('close',()=>{ if(location.hash.startsWith('#novyna-')) history.replaceState(null,'',location.pathname+location.search) });
+  // ---- привітання зі святами (content/holidays.json); перевірка: ?date=2026-11-09 ----
+  (function(){
+    const MRE=["січн","лют","берез","квіт","травн","черв","лип","серп","верес","жовт","листопад","груд"];
+    const WRE=["неділ","понеділ","вівтор","серед","четвер","п.ятниц","субот"];
+    const ORD=[["перш",1],["друг",2],["трет",3],["четверт",4],["п.ят",5],["останн",-1]];
+    function hdate(rule,year){
+      const s=String(rule||"").toLowerCase().replace(/[’ʼ']/g,"'").trim();
+      let m=s.match(/^(\d{1,2})[./](\d{1,2})$/); if(m) return new Date(year,+m[2]-1,+m[1]);
+      const w=s.split(/\s+/); if(w.length<3) return null;
+      const o=ORD.find(([x])=>new RegExp("^"+x).test(w[0]));
+      const wi=WRE.findIndex(x=>new RegExp("^"+x).test(w[1]));
+      const mi=MRE.findIndex(x=>w.slice(2).join(" ").startsWith(x));
+      if(mi<0||wi<0||!o) return null;
+      if(o[1]>0){const d=new Date(year,mi,1);d.setDate(1+((wi-d.getDay()+7)%7)+(o[1]-1)*7);return d.getMonth()===mi?d:null}
+      const d=new Date(year,mi+1,0); d.setDate(d.getDate()-((d.getDay()-wi+7)%7)); return d;
+    }
+    function today(){
+      const q=new URLSearchParams(location.search).get("date"), m=q&&q.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const d=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(); d.setHours(0,0,0,0); return d;
+    }
+    const closed=()=>{try{return JSON.parse(sessionStorage.getItem("hol-closed")||"[]")}catch(e){return[]}};
+    fetch('content/holidays.json').then(r=>r.json()).then(H=>{
+      const span=Math.max(1,parseInt(H.show_days,10)||2), t=today(), out=[];
+      for(const h of H.items||[]){
+        if(h.enabled===false||!h.title||closed().includes(h.title)) continue;
+        for(const y of [t.getFullYear(),t.getFullYear()-1]){
+          const d=hdate(h.date,y); if(!d) continue;
+          const diff=Math.round((t-d)/864e5);
+          if(diff>=0&&diff<span){out.push({...h,day:d,diff});break}
+        }
+      }
+      out.sort((a,b)=>a.diff-b.diff);
+      const box=document.getElementById('holiday'); if(!out.length) return;
+      box.className='holiday';
+      box.innerHTML=out.slice(0,3).map(h=>`<div class="hol-item"><div class="wrap">
+        <div class="hol-ic" aria-hidden="true">${esc(h.icon||"🎉")}</div>
+        <div class="hol-body"><span class="hol-when">${h.diff===0?'Сьогодні':`${h.day.getDate()} ${MON[h.day.getMonth()]}`} — ${esc(h.title)}</span>
+          ${h.text?`<p>${esc(h.text)}</p>`:''}<span class="hol-sign">${esc(H.signature||'')}</span></div>
+        <button class="hol-close" aria-label="Закрити привітання" data-t="${esc(h.title)}">×</button></div></div>`).join('');
+      box.addEventListener('click',e=>{
+        const b=e.target.closest('.hol-close'); if(!b) return;
+        try{const a=closed();a.push(b.dataset.t);sessionStorage.setItem("hol-closed",JSON.stringify(a))}catch(_){}
+        b.closest('.hol-item').remove(); if(!box.querySelector('.hol-item')) box.remove();
+      });
+    }).catch(()=>{});
+  })();
 </script>
 </body>
 </html>
