@@ -37,11 +37,14 @@ jobs:
         env:
           LIMIT: ${{ github.event.inputs.limit || '5' }}
         run: python .github/scripts/migrate_news.py
+      - name: Оновити список свіжих новин
+        run: python .github/scripts/build_news_index.py
+
       - name: Зберегти й опублікувати
         run: |
           git config user.name "Автооновлення сайту"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A content uploads/news .github/migrate-news.md .github/migrate-sample.html
+          git add -A content uploads/news .github/migrate-news.md
           if git diff --cached --quiet; then
             echo "Змін немає."
           else

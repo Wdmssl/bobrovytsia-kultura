@@ -25,7 +25,6 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 NEWS = "content/news.json"
 OUT = "uploads/news"
 REPORT = ".github/migrate-news.md"
-SAMPLE = ".github/migrate-sample.html"
 MAX_GALLERY = 4
 MAX_SIDE, QUALITY = 1600, 82
 UA = "Mozilla/5.0 (Bobrovytsia culture department site migration)"
@@ -200,9 +199,6 @@ def main():
             log(f"- ❌ {n['date']} · {n['title']}: не відкрилась ({e})")
             failed += 1
             continue
-        if k == 0:
-            os.makedirs(os.path.dirname(SAMPLE), exist_ok=True)
-            open(SAMPLE, "w", encoding="utf-8").write(page)
         soup = BeautifulSoup(page, "html.parser")
         gallery = list(dict.fromkeys(GALLERY_RE.findall(page)))
         body_el = find_body(soup, n["title"])

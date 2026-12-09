@@ -69,7 +69,9 @@ jobs:
                   local = f"{DIR}/{name}"
                   if not os.path.exists(local):
                       try:
-                          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (site photo sync)"})
+                          ua = ("BobrovytsiaKulturaSite/1.0 (https://wdmssl.github.io/bobrovytsia-kultura/; kyltyrabobrovica@gmail.com)"
+                                if "wikimedia" in url else "Mozilla/5.0 (site photo sync)")
+                          req = urllib.request.Request(url, headers={"User-Agent": ua})
                           with urllib.request.urlopen(req, timeout=60) as r, open(local, "wb") as f:
                               shutil.copyfileobj(r, f)
                           print(f"  скачано {local}")
@@ -117,6 +119,9 @@ jobs:
                   else:
                       os.remove(tmp)
           print(f"Заощаджено: {human(saved)}")
+
+      - name: Оновити список свіжих новин
+        run: python .github/scripts/build_news_index.py
 
       - name: Зберегти й опублікувати
         run: |

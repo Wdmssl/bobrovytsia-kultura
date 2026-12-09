@@ -45,6 +45,9 @@ jobs:
           FB_MAX_PAGES: ${{ github.event.inputs.pages || '4' }}
         run: python .github/scripts/facebook_import.py
 
+      - name: Оновити список свіжих новин
+        run: python .github/scripts/build_news_index.py
+
       - name: Зберегти й опублікувати
         run: |
           git config user.name "Автооновлення сайту"

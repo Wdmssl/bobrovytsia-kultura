@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Відділ культури та туризму Бобровицької міської ради</title>
 <meta name="description" content="Офіційний сайт відділу культури та туризму Бобровицької міської ради: заклади культури, афіша подій, туристичні маршрути громади, документи та контакти.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Відділ культури та туризму Бобровицької міської ради">
+<meta property="og:title" content="Відділ культури та туризму Бобровицької міської ради">
+<meta property="og:description" content="Заклади культури, народні колективи, новини, фестивалі та туристичні маршрути Бобровицької громади.">
+<meta property="og:url" content="https://wdmssl.github.io/bobrovytsia-kultura/">
+<meta property="og:image" content="https://wdmssl.github.io/bobrovytsia-kultura/uploads/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Палац родини Катериничів і назва відділу культури та туризму">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wdmssl.github.io/bobrovytsia-kultura/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -213,6 +225,9 @@
   .bio p,.bio li{font-size:16px;color:var(--ink)}
   .bio ul{padding-left:20px;margin:0}
   @media (max-width:700px){.person{flex-direction:column}.person>img{width:100%;flex:none}}
+  .nm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .nm-actions .btn{margin-top:0}
+  .btn.ghost-dark{border:1.5px solid var(--green);color:var(--green);background:#fff;cursor:pointer;font:inherit;font-weight:600}
   /* large-text mode */
   body.big{font-size:20px}
   body.big .card p,body.big nav.main a{font-size:18px}
@@ -701,33 +716,44 @@
   document.getElementById('gal').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();lbi.src=a.href;lbi.alt=a.title;lb.classList.add('open')});
   lb.addEventListener('click',()=>lb.classList.remove('open'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
-  // ---- новини з content/news.json ----
+  // ---- новини: спершу 9 свіжих (news-latest.json), архів (news.json) — коли знадобиться ----
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const MON=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
   const fmt=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${MON[m-1]} ${y}`};
-  const card=(n,k)=>{
+  const card=n=>{
     const inner=`<div class="thumb">${n.image?`<img src="${esc(n.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}${n.video?'<span class="vbadge">▶ Відео</span>':''}</div>
       <div class="body"><span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h3 style="margin-top:4px">${esc(n.title)}</h3><p>${esc(n.summary)}</p><span class="src">${n.body?'Читати →':'Читати повністю →'}</span></div>`;
-    return n.body?`<a class="card news" href="#" data-k="${k}">${inner}</a>`:`<a class="card news" href="${esc(n.link)}" target="_blank" rel="noopener">${inner}</a>`;
+    return n.body?`<a class="card news" href="#novyna-${esc(n.id)}" data-id="${esc(n.id)}">${inner}</a>`:`<a class="card news" href="${esc(n.link)}" target="_blank" rel="noopener">${inner}</a>`;
   };
-  let ALL=[],cat='Усі',shown=9;
+  let ALL=[],TOTAL=0,FULL=null,cat='Усі',shown=9;
+  const sortNews=l=>l.filter(n=>!n.hidden).sort((a,b)=>b.date.localeCompare(a.date));
+  function loadAll(){
+    if(!FULL){
+      document.getElementById('more').textContent='Завантаження…';
+      FULL=fetch('content/news.json').then(r=>r.json()).then(d=>{ALL=sortNews(d.items||d);TOTAL=ALL.length;document.getElementById('more').textContent='Показати ще';return ALL});
+    }
+    return FULL;
+  }
   function renderArchive(){
     const q=document.getElementById('q').value.trim().toLowerCase();
+    const filtered=cat!=='Усі'||q;
     const list=ALL.filter(n=>(cat==='Усі'||n.category===cat)&&(!q||(n.title+' '+n.summary).toLowerCase().includes(q)));
-    document.getElementById('archiveGrid').innerHTML=list.slice(0,shown).map(n=>card(n,ALL.indexOf(n))).join('');
+    document.getElementById('archiveGrid').innerHTML=list.slice(0,shown).map(card).join('');
     document.getElementById('empty').hidden=list.length>0;
-    document.getElementById('more').hidden=list.length<=shown;
+    document.getElementById('more').hidden=(filtered?list.length:TOTAL)<=shown;
   }
-  fetch('content/news.json').then(r=>r.json()).then(d=>{
-    ALL=(d.items||d).filter(n=>!n.hidden).sort((a,b)=>b.date.localeCompare(a.date));
-    const cats=['Усі',...new Set(ALL.map(n=>n.category))];
+  const withAll=fn=>loadAll().then(fn).catch(()=>{});
+  fetch('content/news-latest.json').then(r=>r.json()).then(d=>{
+    ALL=sortNews(d.items);TOTAL=d.total||ALL.length;
     const chips=document.getElementById('chips');
-    chips.innerHTML=cats.map(c=>`<button class="chip${c==='Усі'?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-    chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;shown=9;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));renderArchive()});
+    chips.innerHTML=['Усі',...(d.categories||[])].map(c=>`<button class="chip${c==='Усі'?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+    chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;shown=9;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));withAll(renderArchive)});
     renderArchive();
-  }).catch(()=>{document.getElementById('archiveGrid').innerHTML='<p class="note">Не вдалося завантажити новини.</p>'});
-  document.getElementById('q').addEventListener('input',()=>{shown=9;renderArchive()});
-  document.getElementById('more').addEventListener('click',()=>{shown+=9;renderArchive()});
+    openFromHash();
+  }).catch(()=>withAll(renderArchive));
+  document.getElementById('q').addEventListener('input',()=>{shown=9;withAll(renderArchive)});
+  document.getElementById('q').addEventListener('focus',()=>loadAll(),{once:true});
+  document.getElementById('more').addEventListener('click',()=>{shown+=9;withAll(renderArchive)});
   // ---- зміна фото в банері ----
   (function(){
     const sl=[...document.querySelectorAll('.hero .slide')],cap=document.getElementById('heroCap'),dots=document.getElementById('heroDots');
@@ -740,20 +766,41 @@
     db.forEach((b,k)=>b.addEventListener('click',()=>{go(k);start()}));
     start();
   })();
-  // ---- повний текст новини у вікні ----
+  // ---- повний текст новини у вікні; у кожної новини своє посилання #novyna-… ----
   const nm=document.getElementById('nm');
-  document.getElementById('archiveGrid').addEventListener('click',e=>{
-    const a=e.target.closest('a[data-k]'); if(!a)return; e.preventDefault();
-    const n=ALL[+a.dataset.k];
+  function showNews(n){
     nm.querySelector('.nm-body').innerHTML=`${n.image?`<img src="${esc(n.image)}" alt="">`:''}
       <span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h2>${esc(n.title)}</h2>${n.body}
       ${(n.gallery||[]).length?`<div class="nm-gal">${n.gallery.map(g=>`<img src="${esc(g)}" alt="" loading="lazy">`).join('')}</div>`:''}
+      <div class="nm-actions">
       ${n.source==='facebook'
         ?`<a class="btn primary" href="${esc(n.link)}" target="_blank" rel="noopener">${n.video?'Дивитися відео й усі фото у Facebook':(n.media>1?`Усі фото (${n.media}) у Facebook`:'Допис у Facebook')} →</a>`
-        :((n.photos_total||0)>(n.gallery||[]).length?`<a class="btn primary" href="${esc(n.link)}" target="_blank" rel="noopener">Усі фото (${n.photos_total}) на сайті громади →</a>`:'')}`;
-    nm.showModal();
+        :(n.fb_link?`<a class="btn primary" href="${esc(n.fb_link)}" target="_blank" rel="noopener">${n.video?'Відео й усі фото у Facebook':'Усі фото у Facebook'} →</a>`
+          :((n.photos_total||0)>(n.gallery||[]).length?`<a class="btn primary" href="${esc(n.link)}" target="_blank" rel="noopener">Усі фото (${n.photos_total}) на сайті громади →</a>`:''))}
+      <button class="btn ghost-dark" id="nmShare">🔗 Поділитися</button></div>`;
+    const url=location.href.split('#')[0]+'#novyna-'+n.id;
+    history.replaceState(null,'','#novyna-'+n.id);
+    document.getElementById('nmShare').onclick=async e=>{
+      try{ if(navigator.share){await navigator.share({title:n.title,url});return} await navigator.clipboard.writeText(url); e.target.textContent='✓ Посилання скопійовано' }
+      catch(_){ prompt('Скопіюйте посилання:',url) }
+    };
+    if(!nm.open) nm.showModal();
+    nm.scrollTop=0;
+  }
+  function openFromHash(){
+    const m=location.hash.match(/^#novyna-(.+)$/); if(!m)return;
+    const id=decodeURIComponent(m[1]);
+    const found=ALL.find(n=>n.id===id);
+    if(found){showNews(found);return}
+    loadAll().then(()=>{const n=ALL.find(n=>n.id===id); if(n){renderArchive();showNews(n)}});
+  }
+  window.addEventListener('hashchange',openFromHash);
+  document.getElementById('archiveGrid').addEventListener('click',e=>{
+    const a=e.target.closest('a[data-id]'); if(!a)return; e.preventDefault();
+    const n=ALL.find(x=>x.id===a.dataset.id); if(n) showNews(n);
   });
   nm.addEventListener('click',e=>{if(e.target===nm||e.target.closest('.nm-x'))nm.close()});
+  nm.addEventListener('close',()=>{ if(location.hash.startsWith('#novyna-')) history.replaceState(null,'',location.pathname+location.search) });
 </script>
 </body>
 </html>
