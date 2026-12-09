@@ -16,6 +16,7 @@ import shutil
 import sys
 import tempfile
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
@@ -39,6 +40,7 @@ def log(s):
 
 
 def fetch(url, binary=False):
+    url = urllib.parse.quote(url, safe=":/?&=%#+,;@~")   # кирилиця в назвах файлів
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=60) as r:
         data = r.read()
@@ -180,7 +182,9 @@ def main():
     with open(NEWS, encoding="utf-8") as f:
         data = json.load(f)
     items = data["items"] if isinstance(data, dict) else data
-    todo = [n for n in items if "bobrovycka-gromada.gov.ua" in (n.get("link") or "") and not n.get("body")]
+    todo = [n for n in items if "bobrovycka-gromada.gov.ua" in (n.get("link") or "")
+            and (not n.get("body")
+                 or len(n.get("gallery") or []) < min(MAX_GALLERY, n.get("photos_total") or 0))]
     if limit:
         todo = todo[:limit]
     log(f"До перенесення: {len(todo)} новин.\n")
