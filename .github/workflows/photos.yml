@@ -60,7 +60,7 @@ jobs:
                   continue
               html = open(SITE, encoding="utf-8").read()
               urls = sorted(set(re.findall(
-                  r'https://(?:rada\.info|upload\.wikimedia\.org)/[^"\')\s]+?\.(?:jpe?g|png|webp)',
+                  r'https://(?:rada\.info|upload\.wikimedia\.org)/[^"\')\s]+\.(?:jpe?g|png|webp)(?=["\')\s])',
                   html, flags=re.I)))
               for url in urls:
                   base = urllib.parse.unquote(url.rsplit("/", 1)[1])
