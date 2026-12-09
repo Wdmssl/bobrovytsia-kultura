@@ -17,7 +17,7 @@ permissions:
   pages: write
 
 concurrency:
-  group: photos
+  group: migrate-news
   cancel-in-progress: false
 
 jobs:
