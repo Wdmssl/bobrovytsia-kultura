@@ -1,0 +1,51 @@
+# Перенесення новин відділу культури з сайту громади: повний текст + до 4 фото з галереї.
+# Запуск: Actions → «Перенесення новин» → Run workflow. Повторний запуск продовжує з того, що ще не перенесено.
+name: Перенесення новин
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/migrate-news.yml"]
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Скільки новин перенести (0 — усі)"
+        default: "0"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: photos
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Встановити інструменти
+        run: pip install --quiet pillow beautifulsoup4
+      - name: Перенести новини
+        env:
+          LIMIT: ${{ github.event.inputs.limit || '5' }}
+        run: python .github/scripts/migrate_news.py
+      - name: Зберегти й опублікувати
+        run: |
+          git config user.name "Автооновлення сайту"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A content uploads/news .github/migrate-news.md .github/migrate-sample.html
+          if git diff --cached --quiet; then
+            echo "Змін немає."
+          else
+            git commit -q -m "Перенесення новин з сайту громади"
+            for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+          fi

@@ -180,6 +180,8 @@
   .nm-body .meta{font-size:13px;font-weight:700;color:var(--ochre);text-transform:uppercase;letter-spacing:.06em}
   .nm-body p{margin:0 0 12px}
   .nm-body .btn{margin-top:10px}
+  .nm-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+  .nm-gal img{margin:0;aspect-ratio:4/3;object-fit:cover}
   .nm-x{position:sticky;top:8px;float:right;margin:8px 8px 0 0;border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
   /* large-text mode */
   body.big{font-size:20px}
@@ -601,7 +603,10 @@
     const n=ALL[+a.dataset.k];
     nm.querySelector('.nm-body').innerHTML=`${n.image?`<img src="${esc(n.image)}" alt="">`:''}
       <span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h2>${esc(n.title)}</h2>${n.body}
-      <a class="btn primary" href="${esc(n.link)}" target="_blank" rel="noopener">${n.video?'Дивитися відео й усі фото у Facebook':(n.media>1?`Усі фото (${n.media}) у Facebook`:'Допис у Facebook')} →</a>`;
+      ${(n.gallery||[]).length?`<div class="nm-gal">${n.gallery.map(g=>`<img src="${esc(g)}" alt="" loading="lazy">`).join('')}</div>`:''}
+      ${n.source==='facebook'
+        ?`<a class="btn primary" href="${esc(n.link)}" target="_blank" rel="noopener">${n.video?'Дивитися відео й усі фото у Facebook':(n.media>1?`Усі фото (${n.media}) у Facebook`:'Допис у Facebook')} →</a>`
+        :((n.photos_total||0)>(n.gallery||[]).length?`<a class="btn primary" href="${esc(n.link)}" target="_blank" rel="noopener">Усі фото (${n.photos_total}) на сайті громади →</a>`:'')}`;
     nm.showModal();
   });
   nm.addEventListener('click',e=>{if(e.target===nm||e.target.closest('.nm-x'))nm.close()});
