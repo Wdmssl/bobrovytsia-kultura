@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Відділ культури та туризму Бобровицької міської ради</title>
+<meta name="description" content="Офіційний сайт відділу культури та туризму Бобровицької міської ради: заклади культури, афіша подій, туристичні маршрути громади, документи та контакти.">
+<style>
+  :root{
+    --ink:#1f2a24; --muted:#5d6b62; --paper:#faf7f0; --card:#ffffff;
+    --green:#2f5d46; --green-d:#21432f; --ochre:#c8902e; --line:#e6e0d2;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+  a{color:var(--green)}
+  img{max-width:100%}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;padding:8px;z-index:99}
+
+  /* top bar */
+  .topbar{background:var(--green-d);color:#e9efe9;font-size:14px}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+  .topbar a{color:#e9efe9;text-decoration:none}
+  .a11y-btn{background:none;border:1px solid #9fb5a6;color:#e9efe9;border-radius:6px;padding:2px 10px;cursor:pointer;font-size:13px}
+
+  /* header */
+  header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .emblem{width:46px;height:46px;border-radius:10px;background:var(--green);display:grid;place-items:center;flex:none}
+  .brand b{display:block;font-size:16px;line-height:1.2}
+  .brand span{font-size:13px;color:var(--muted)}
+  nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+  nav.main a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:500}
+  nav.main a:hover,nav.main a:focus{background:#eef3ef;color:var(--green)}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+
+  /* hero */
+  .hero{background:
+      linear-gradient(115deg,rgba(33,67,47,.95) 0%,rgba(47,93,70,.86) 50%,rgba(47,93,70,.45) 100%),
+      url("https://rada.info/upload/users_files/04061990/0c243cc83c890e0a3fddbf8202658e34.jpg") center/cover no-repeat,
+      #2f5d46;
+    color:#fff;padding:84px 0 92px;position:relative;overflow:hidden}
+  .hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.12;margin:0 0 16px;max-width:760px;font-weight:700}
+  .hero p{font-size:19px;max-width:620px;margin:0 0 28px;color:#e5ede7}
+  .hero .ornament{position:absolute;right:-40px;bottom:-40px;opacity:.16;width:420px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:16px}
+  .btn.primary{background:var(--ochre);color:#1f1a10}
+  .btn.ghost{border:1.5px solid #cfe0d4;color:#fff}
+  .btn.primary:hover{background:#d9a240}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-46px;position:relative;z-index:2}
+  .stat{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:0 6px 24px rgba(31,42,36,.08);border:1px solid var(--line)}
+  .stat b{display:block;font-size:30px;color:var(--green);line-height:1.1}
+  .stat span{font-size:14px;color:var(--muted)}
+
+  /* sections */
+  section{padding:72px 0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--ochre);font-weight:700;margin:0 0 6px}
+  h2{font-size:clamp(26px,3.2vw,36px);margin:0 0 14px;line-height:1.2}
+  .lead{color:var(--muted);max-width:720px;margin:0 0 36px}
+  .grid{display:grid;gap:20px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card h3{margin:0 0 8px;font-size:20px;line-height:1.3}
+  .card p{margin:0;color:var(--muted);font-size:16px}
+  .icon{width:44px;height:44px;border-radius:10px;background:#eef3ef;display:grid;place-items:center;margin-bottom:14px}
+  .alt{background:#f2eee3}
+  .todo{background:#fff6df;border:1px dashed var(--ochre);border-radius:6px;padding:0 6px;font-size:.92em;color:#7a5a17}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+  .tasks{list-style:none;padding:0;margin:0}
+  .tasks li{padding:12px 0 12px 34px;border-bottom:1px solid var(--line);position:relative}
+  .tasks li::before{content:"";position:absolute;left:4px;top:19px;width:14px;height:14px;border-radius:50%;border:3px solid var(--ochre)}
+  .head-card{display:flex;gap:16px;align-items:center;margin-top:20px}
+  .avatar{width:72px;height:72px;border-radius:50%;background:#dfe7e1;display:grid;place-items:center;flex:none;color:var(--green);font-weight:700}
+
+  /* places */
+  .place{overflow:hidden;padding:0;display:flex;flex-direction:column}
+  .place .pic{height:170px;display:grid;place-items:center}
+  .place .body{padding:20px 22px 24px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green);background:#e7efe9;border-radius:20px;padding:3px 10px;margin-bottom:10px}
+
+  /* events */
+  .event{display:flex;gap:18px;align-items:flex-start}
+  .date{flex:none;width:72px;text-align:center;border-radius:12px;background:var(--green);color:#fff;padding:10px 0}
+  .date b{display:block;font-size:26px;line-height:1}
+  .date span{font-size:13px;text-transform:uppercase}
+
+  /* route */
+  .route{counter-reset:s;list-style:none;margin:0;padding:0}
+  .route li{counter-increment:s;position:relative;padding:0 0 22px 54px}
+  .route li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ochre);color:#1f1a10;font-weight:700;display:grid;place-items:center}
+  .route li::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--line)}
+  .route li:last-child::after{display:none}
+  .route b{display:block}
+
+  /* docs */
+  .docs a{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);background:#fff;border-radius:10px;text-decoration:none;color:var(--ink);margin-bottom:10px}
+  .docs a:hover{border-color:var(--green)}
+  .docs small{color:var(--muted);white-space:nowrap}
+
+  /* contacts */
+  .contacts{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .contacts dl{margin:0}
+  .contacts dt{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:16px}
+  .contacts dd{margin:2px 0 0;font-size:18px}
+  form .row{margin-bottom:14px}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+  input,textarea,select{width:100%;padding:11px 12px;border:1px solid #cfc8b6;border-radius:10px;font:inherit;background:#fff}
+  textarea{min-height:110px;resize:vertical}
+  button.send{background:var(--green);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer}
+  .note{font-size:14px;color:var(--muted)}
+  #formMsg{margin-top:10px;font-weight:600;color:var(--green)}
+
+  footer{background:var(--green-d);color:#cfdcd3;padding:40px 0 30px;font-size:15px}
+  footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+  footer a{color:#e9efe9}
+  footer h4{color:#fff;margin:0 0 10px;font-size:15px}
+  footer ul{list-style:none;padding:0;margin:0}
+  footer li{margin-bottom:6px}
+  .copy{grid-column:1/-1;border-top:1px solid #3d5c49;padding-top:18px;margin-top:8px;font-size:13px}
+
+  /* photos */
+  .place .pic{position:relative;overflow:hidden}
+  .place .pic img,.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .place .pic{height:200px}
+  .news{display:flex;flex-direction:column;padding:0;overflow:hidden;text-decoration:none;color:inherit;transition:box-shadow .2s}
+  .news:hover{box-shadow:0 8px 26px rgba(31,42,36,.12)}
+  .thumb{position:relative;height:190px;background:#dfe7e1}
+  .news .meta{font-size:13px;font-weight:700;color:var(--ochre);text-transform:uppercase;letter-spacing:.06em}
+  .news .body{padding:18px 20px 22px}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .gallery a{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#dfe7e1}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+  .gallery a:hover img{transform:scale(1.05)}
+  .gallery a.wide{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .credit{font-size:12px;color:var(--muted);margin-top:6px}
+  .lightbox{position:fixed;inset:0;background:rgba(10,15,12,.92);display:none;place-items:center;z-index:100;padding:20px;cursor:zoom-out}
+  .lightbox.open{display:grid}
+  .lightbox img{max-width:100%;max-height:90vh;border-radius:8px}
+  @media (max-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+  /* large-text mode */
+  body.big{font-size:20px}
+  body.big .card p,body.big nav.main a{font-size:18px}
+
+  @media (max-width:900px){
+    .g3{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .about,.contacts{grid-template-columns:1fr}
+    footer .wrap{grid-template-columns:1fr}
+    .burger{display:block}
+    nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px}
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column}
+  }
+  @media (max-width:600px){
+    .g3,.g2{grid-template-columns:1fr}
+    .hero{padding:56px 0 80px}
+    section{padding:52px 0}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>м. Бобровиця, вул. Незалежності, 44 · <a href="#contacts">Контакти</a> · <a href="https://www.facebook.com/share/1A1Vm8GEGu/">Facebook</a></span>
+    <button class="a11y-btn" id="a11y" aria-pressed="false">Великий шрифт</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="На головну">
+      <div class="emblem" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 6c-3 3-6 4-6 9a6 6 0 0 0 12 0c0-5-3-6-6-9z"/><path d="M12 12v8M9 15l3 2 3-2"/></svg>
+      </div>
+      <div><b>Відділ культури та туризму</b><span>Бобровицька міська рада</span></div>
+    </a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
+    <nav class="main" id="nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="#about">Про відділ</a></li>
+        <li><a href="#institutions">Заклади</a></li>
+        <li><a href="#events">Новини</a></li>
+        <li><a href="#tourism">Туризм</a></li>
+        <li><a href="#gallery">Фото</a></li>
+        <li><a href="#docs">Документи</a></li>
+        <li><a href="#contacts">Контакти</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div id="top" class="hero">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#f0c56a">Бобровицька міська територіальна громада</p>
+    <h1>Культура, історія та відпочинок Бобровиччини</h1>
+    <p>Зберігаємо спадщину краю над Бистрицею, підтримуємо творчі колективи й запрошуємо гостей відкрити громаду з понад 40 населених пунктів.</p>
+    <div class="btns">
+      <a class="btn primary" href="#events">Новини культури</a>
+      <a class="btn ghost" href="#tourism">Що подивитися</a>
+    </div>
+  </div>
+  <svg class="ornament" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3"><path d="M100 10 L190 100 L100 190 L10 100Z"/><path d="M100 40 L160 100 L100 160 L40 100Z"/><path d="M100 70 L130 100 L100 130 L70 100Z"/><path d="M100 10V190M10 100H190"/></g></svg>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>XI ст.</b><span>перші згадки про поселення</span></div>
+    <div class="stat"><b>41</b><span>населений пункт у громаді</span></div>
+    <div class="stat"><b>3</b><span>музеї та пам'ятки, відкриті для відвідувачів</span></div>
+    <div class="stat"><b>2,17 млн ₴</b><span>зібрано благодійними концертами для ЗСУ з 2022 року</span></div>
+  </div>
+</div>
+
+<!-- ПРО ВІДДІЛ -->
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <p class="eyebrow">Про відділ</p>
+      <h2>Чим ми займаємося</h2>
+      <p>Відділ культури та туризму Бобровицької міської ради — виконавчий орган, що забезпечує реалізацію державної політики у сферах культури, охорони культурної спадщини та розвитку туризму на території громади.</p>
+      <ul class="tasks">
+        <li>Координація роботи закладів культури, бібліотек, музею та мистецької школи</li>
+        <li>Організація загальногромадських свят, фестивалів і пам'ятних заходів</li>
+        <li>Облік і збереження пам'яток історії та культурної спадщини</li>
+        <li>Розвиток туристичних маршрутів та промоція громади</li>
+        <li>Підтримка аматорських колективів і народних майстрів</li>
+        <li>Участь у грантових програмах і проєктах відновлення</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Керівництво</h3>
+      <div class="head-card">
+        <div class="avatar">ПІБ</div>
+        <div>
+          <b><span class="todo">Прізвище Ім'я По батькові</span></b><br>
+          <span class="note">Начальник відділу культури та туризму</span>
+        </div>
+      </div>
+      <p style="margin-top:18px" class="note">Особистий прийом громадян: <span class="todo">день тижня, години</span></p>
+      <p class="note" style="margin-top:10px">Код ЄДРПОУ: 43989827</p>
+    </div>
+  </div>
+</section>
+
+<!-- ЗАКЛАДИ -->
+<section id="institutions" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Мережа закладів</p>
+    <h2>Заклади культури громади</h2>
+    <p class="lead">Музеї, бібліотека, мистецька школа, будинки культури міста й сіл та творчі колективи громади.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f5d46" stroke-width="2"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6"/></svg></div>
+        <h3>Бобровицький історико-краєзнавчий музей</h3>
+        <p>Відкритий 1986 року. Шість залів розповідають про давнину, реформу 1861 року, Голодомор, Другу світову війну, сучасність і видатних земляків.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f5d46" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg></div>
+        <h3>Пісківський меморіальний музей-садиба П. Г. Тичини</h3>
+        <p>Історичний і меморіальний відділи в селі Піски, на батьківщині поета. Хату-музей відкрили 1981 року.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f5d46" stroke-width="2"><path d="M3 21h18M4 21V9l8-5 8 5v12M9 21v-6h6v6M8 11h.01M16 11h.01"/></svg></div>
+        <h3>Палац родини Катериничів</h3>
+        <p>Пам'ятка кінця XIX століття, де сьогодні проходять виставки, фестивалі та обласні творчі заходи.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f5d46" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7M8 11h5"/></svg></div>
+        <h3>Бобровицька публічна бібліотека</h3>
+        <p>Центральна бібліотека та бібліотеки в селах. Учасниця проєкту PEN Ukraine «Незламні бібліотеки», проводить тематичні виставки й зустрічі.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f5d46" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3>Бобровицька школа мистецтв</h3>
+        <p>Учні та колективи школи здобувають перемоги на міжнародних конкурсах, зокрема ансамбль «Золоті струни».</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f5d46" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9h.01M15 9h.01M8 14c1 1.5 2.4 2 4 2s3-.5 4-2"/></svg></div>
+        <h3>Будинки культури</h3>
+        <p>Міський будинок культури в Бобровиці та сільські будинки культури, зокрема в Олександрівці та Щасновці.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:44px 0 16px;font-size:22px">Творчі колективи</h3>
+    <div class="grid g3">
+      <div class="card">
+        <span class="tag">Народний</span>
+        <h3>Вокальний ансамбль «Купальська квітка»</h3>
+        <p>Жіночий ансамбль міського будинку культури. У серпні 2026 року отримав Гран-прі міжнародного фестивалю-конкурсу.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Народний</span>
+        <h3>Хореографічний колектив «Ярославна»</h3>
+        <p>Танцювальний колектив, учасник всеукраїнських і київських хореографічних конкурсів.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Школа мистецтв</span>
+        <h3>Ансамбль «Золоті струни»</h3>
+        <p>У листопаді 2026 року виборов Гран-прі на міжнародному конкурсі талантів у Києві.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:44px 0 16px;font-size:22px">Поезія наших земляків</h3>
+    <div class="grid g2">
+      <div class="card"><h3>Григорій Миколайович Лишко</h3><p>Поет-земляк, чию творчість представлено в розділі «Поезія наших земляків» на сайті громади.</p></div>
+      <div class="card"><h3>Тетяна Павлівна Череп-Пероганич</h3><p>Письменниця з Бобровиччини, чию творчість представлено в розділі «Поезія наших земляків» на сайті громади.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- АФІША -->
+<section id="events">
+  <div class="wrap">
+    <p class="eyebrow">Новини</p>
+    <h2>Культурне життя громади</h2>
+    <p class="lead">Останні події у закладах культури Бобровиччини. Фото: сайт Бобровицької міської ради.</p>
+    <div class="grid g3">
+      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1796736224/">
+        <div class="thumb"><img src="https://rada.info/upload/users_files/04061990/f41a72b036e1e753ca652ba9a1c92b9d.jpg" alt="День української хустки" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="meta">8 грудня</span><h3 style="margin-top:4px">День української хустки</h3><p>Бібліотеки громади провели тематичні заходи про історію, символіку й традиції хустки.</p></div>
+      </a>
+      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1796634048/">
+        <div class="thumb"><img src="https://rada.info/upload/users_files/04061990/d4a70f55ed1d6a32c5c77eeffb49e3ae.jpg" alt="PEN Ukraine у публічній бібліотеці" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="meta">7 грудня</span><h3 style="margin-top:4px">PEN Ukraine у публічній бібліотеці</h3><p>Команда PEN Ukraine завітала до Бобровиці в межах проєкту «Незламні бібліотеки» та подарувала книги.</p></div>
+      </a>
+      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1796219295/">
+        <div class="thumb"><img src="https://rada.info/upload/users_files/04061990/40f5f0c1436b3f3d51f229597666846c.jpg" alt="Разом — заради захисників і захисниць" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="meta">1 грудня</span><h3 style="margin-top:4px">Разом — заради захисників і захисниць</h3><p>Подяка працівникам культури за підтримку спільної справи.</p></div>
+      </a>
+      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1795697541/">
+        <div class="thumb"><img src="https://rada.info/upload/users_files/04061990/2746af442c2a0c452afee5456ec5f301.jpg" alt="«Ярмарок нескорених»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="meta">26 листопада</span><h3 style="margin-top:4px">«Ярмарок нескорених»</h3><p>Відділ культури та туризму зібрав 43 500 гривень на потреби захисників.</p></div>
+      </a>
+      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1795610686/">
+        <div class="thumb"><img src="https://rada.info/upload/users_files/04061990/676d593444c3e2b63dd9c36259c6f600.jpg" alt="Гран-прі для «Золотих струн»" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="meta">25 листопада</span><h3 style="margin-top:4px">Гран-прі для «Золотих струн»</h3><p>Ансамбль школи мистецтв переміг на міжнародному конкурсі талантів «Мистецька олімпіада».</p></div>
+      </a>
+      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1795178608/">
+        <div class="thumb"><img src="https://rada.info/upload/users_files/04061990/cc6add2330080d2231770ece24f3f1a5.jpg" alt="До Дня Гідності та Свободи" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="meta">20 листопада</span><h3 style="margin-top:4px">До Дня Гідності та Свободи</h3><p>У публічній бібліотеці відкрили тематичну книжкову виставку.</p></div>
+      </a>
+      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1795094420/">
+        <div class="thumb"><img src="https://rada.info/upload/users_files/04061990/719fa8117eb501c905496c6cbdc108fc.png" alt="Щаснівський будинок культури: 2026 рік" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="meta">19 листопада</span><h3 style="margin-top:4px">Щаснівський будинок культури: 2026 рік</h3><p>Сільський будинок культури підбив підсумки виступів і заходів року.</p></div>
+      </a>
+      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1795077297/">
+        <div class="thumb"><img src="https://rada.info/upload/users_files/04061990/906fb66c06a7ff008d0e67bd2096d12b.jpg" alt="Бібліотека у всеукраїнському культурному діалозі" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="meta">19 листопада</span><h3 style="margin-top:4px">Бібліотека у всеукраїнському культурному діалозі</h3><p>Директорка бібліотеки взяла участь в онлайн-зустрічі про креативну економіку громад.</p></div>
+      </a>
+      <a class="card news" href="https://bobrovycka-gromada.gov.ua/news/1795076259/">
+        <div class="thumb"><img src="https://rada.info/upload/users_files/04061990/228941e959c38e2b23a7543d7e2af67a.jpg" alt="Народна пісня — найцінніше гроно мистецтва" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="meta">Традиції</span><h3 style="margin-top:4px">Народна пісня — найцінніше гроно мистецтва</h3><p>Про збереження пісенних традицій Бобровиччини.</p></div>
+      </a>
+    </div>
+    <p style="margin-top:22px"><a href="https://bobrovycka-gromada.gov.ua/novini-09-25-27-16-04-2026/">Усі новини культури на сайті громади →</a></p>
+  </div>
+</section>
+
+<!-- ТУРИЗМ -->
+<section id="tourism" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Туризм</p>
+    <h2>Що подивитися на Бобровиччині</h2>
+    <p class="lead">Місто на річці Бистриці, за 100 км на північний схід від Києва, між Чернігівською та Сумською трасами. Історія краю сягає княжої доби.</p>
+    <div class="grid g3">
+      <article class="card place">
+        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="https://rada.info/upload/users_files/04061990/5f5b04163cd14cfbb8b06f37af143465.jpg" alt="Бобровицький історико-краєзнавчий музей" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Музей · Бобровиця</span><h3>Історико-краєзнавчий музей</h3><p>Понад 1500 експонатів зібрали юні краєзнавці. Тут зберігаються предмети XVI–XVIII століть: посуд, кераміка, ікони, рушники та одяг.</p></div>
+      </article>
+      <article class="card place">
+        <div class="pic" style="background:linear-gradient(135deg,#a3452f,#c0634a)"><img src="https://rada.info/upload/users_files/04061990/0c243cc83c890e0a3fddbf8202658e34.jpg" alt="Палац родини Катериничів" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Пам'ятка архітектури</span><h3>Палац родини Катериничів</h3><p>Палац із червоної цеглини з родинним гербом звели 1895 року для цукрозаводчика й мецената Петра Катеринича. Цю родину відвідував Тарас Шевченко.</p></div>
+      </article>
+      <article class="card place">
+        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="https://rada.info/upload/users_files/04061990/4ecb1ec40df891c908e0c530d40f7e53.jpg" alt="Пісківський музей-садиба Павла Тичини" loading="lazy" onerror="this.remove()"></div>
+        <div class="body"><span class="tag">Музей · Піски</span><h3>Музей-садиба Павла Тичини</h3><p>Хата родини поета, поруч могила його батьків і стара «тичинівська» липа. У музеї зберігаються особисті речі поета та матеріали про трагедію села 1942 року.</p></div>
+      </article>
+      <article class="card place">
+        <div class="pic" style="background:linear-gradient(135deg,#6b5a3e,#8c7853)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M12 2v4M10 4h4M8 10l4-4 4 4v11H8zM5 21h14M11 21v-4h2v4"/></svg></div>
+        <div class="body"><span class="tag">Архітектура</span><h3>Успенська церква</h3><p>Мурований храм у Бобровиці, зведений 1893 року на місці давньої дерев'яної церкви.</p></div>
+      </article>
+      <article class="card place">
+        <div class="pic" style="background:linear-gradient(135deg,#5b6e4a,#7d8f63)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M2 20h20M4 20l3-8 3 3 3-6 3 4 4 7"/></svg></div>
+        <div class="body"><span class="tag">Археологія</span><h3>Давнє городище</h3><p>Залишки укріпленого поселення XI–XIII століть — свідчення того, що Бобровиця існувала ще за княжих часів.</p></div>
+      </article>
+      <article class="card place">
+        <div class="pic" style="background:linear-gradient(135deg,#3f5566,#5c7487)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M8 21V9a4 4 0 0 1 8 0v12M6 21h12M12 9v5M10 11h4"/></svg></div>
+        <div class="body"><span class="tag">Історія</span><h3>Поховання декабристів</h3><p>На Бобровиччині — єдине в Україні поховання декабристів: тут спочивають Сергій Волконський та Олександр Поджіо. Документи про них зберігає краєзнавчий музей.</p></div>
+      </article>
+    </div>
+
+    <div class="grid g2" style="margin-top:40px;align-items:start">
+      <div class="card">
+        <h3 style="margin-bottom:18px">Маршрут «Один день у Бобровиці»</h3>
+        <ol class="route">
+          <li><b>Центр міста</b><span class="note">Знайомство з містом, історичні будівлі</span></li>
+          <li><b>Історико-краєзнавчий музей</b><span class="note">Екскурсія залами, 1–1,5 год</span></li>
+          <li><b>Успенська церква</b><span class="note">Пам'ятка архітектури кінця XIX ст.</span></li>
+          <li><b>Палац родини Катериничів</b><span class="note">Архітектура 1895 року, виставки</span></li>
+          <li><b>Село Піски</b><span class="note">Музей-садиба Павла Тичини, тичинівська липа</span></li>
+        </ol>
+      </div>
+      <div class="card">
+        <figure style="margin:0 0 16px"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%97_%D0%91%D0%BE%D0%B1%D1%80%D0%BE%D0%B2%D0%B8%D1%86%D1%8F.jpg/640px-%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%97_%D0%91%D0%BE%D0%B1%D1%80%D0%BE%D0%B2%D0%B8%D1%86%D1%8F.jpg" alt="Вокзал станції Бобровиця" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px" onerror="this.parentNode.remove()"><figcaption class="credit">Вокзал станції Бобровиця. Фото: <a href="https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%97_%D0%91%D0%BE%D0%B1%D1%80%D0%BE%D0%B2%D0%B8%D1%86%D1%8F.jpg">Вікісховище</a></figcaption></figure>
+        <h3>Як дістатися</h3>
+        <p style="margin-bottom:12px">Автомобілем з Києва — близько 100 км. У місті є залізнична станція Бобровиця.</p>
+        <p style="margin-bottom:12px"><b style="color:var(--ink)">Де зупинитися:</b> <span class="todo">перелік садиб, готелів</span></p>
+        <p><b style="color:var(--ink)">Екскурсії:</b> замовити екскурсію для групи можна через форму на сторінці або за телефоном відділу.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФОТОГАЛЕРЕЯ -->
+<section id="gallery">
+  <div class="wrap">
+    <p class="eyebrow">Фотогалерея</p>
+    <h2>Бобровиччина у світлинах</h2>
+    <p class="lead">Палац Катериничів, музеї громади та народні традиції. Натисніть на фото, щоб збільшити.</p>
+    <div class="gallery" id="gal">
+      <a href="https://rada.info/upload/users_files/04061990/0c243cc83c890e0a3fddbf8202658e34.jpg" class="wide" title="Палац родини Катериничів"><img src="https://rada.info/upload/users_files/04061990/0c243cc83c890e0a3fddbf8202658e34.jpg" alt="Палац родини Катериничів" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/319c661e023f9fc7aa04ebb507a0bab7.jpg" title="Палац родини Катериничів"><img src="https://rada.info/upload/users_files/04061990/319c661e023f9fc7aa04ebb507a0bab7.jpg" alt="Палац родини Катериничів" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/a8045b7aecfb70b064fea9e6f0fbecbf.jpg" title="Палац родини Катериничів"><img src="https://rada.info/upload/users_files/04061990/a8045b7aecfb70b064fea9e6f0fbecbf.jpg" alt="Палац родини Катериничів" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/e91a6f788ada2e057b3eaec783fc9148.jpg" title="Палац родини Катериничів"><img src="https://rada.info/upload/users_files/04061990/e91a6f788ada2e057b3eaec783fc9148.jpg" alt="Палац родини Катериничів" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/af6be4fed38faa583290ea5ae24bc121.png" title="Палац родини Катериничів"><img src="https://rada.info/upload/users_files/04061990/af6be4fed38faa583290ea5ae24bc121.png" alt="Палац родини Катериничів" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/4ecb1ec40df891c908e0c530d40f7e53.jpg" title="Музей-садиба Павла Тичини"><img src="https://rada.info/upload/users_files/04061990/4ecb1ec40df891c908e0c530d40f7e53.jpg" alt="Музей-садиба Павла Тичини" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/14aafe1e3739346996ae3ec01815c553.jpg" title="Музей-садиба Павла Тичини"><img src="https://rada.info/upload/users_files/04061990/14aafe1e3739346996ae3ec01815c553.jpg" alt="Музей-садиба Павла Тичини" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/2da3ee771e9c4b20645c921a9743b404.jpg" title="Музей-садиба Павла Тичини"><img src="https://rada.info/upload/users_files/04061990/2da3ee771e9c4b20645c921a9743b404.jpg" alt="Музей-садиба Павла Тичини" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/e60ba2ce9c0996efa8190d9837e2b3bd.jpg" title="Музей-садиба Павла Тичини"><img src="https://rada.info/upload/users_files/04061990/e60ba2ce9c0996efa8190d9837e2b3bd.jpg" alt="Музей-садиба Павла Тичини" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/5f5b04163cd14cfbb8b06f37af143465.jpg" title="Бобровицький краєзнавчий музей"><img src="https://rada.info/upload/users_files/04061990/5f5b04163cd14cfbb8b06f37af143465.jpg" alt="Бобровицький краєзнавчий музей" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/1f22aa22cee9259ec9fb4a4e2bfb67b8.jpg" title="Бобровицький краєзнавчий музей"><img src="https://rada.info/upload/users_files/04061990/1f22aa22cee9259ec9fb4a4e2bfb67b8.jpg" alt="Бобровицький краєзнавчий музей" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/50c5e71ac083d41029cf97c7d0e89e39.jpg" title="Бобровицький краєзнавчий музей"><img src="https://rada.info/upload/users_files/04061990/50c5e71ac083d41029cf97c7d0e89e39.jpg" alt="Бобровицький краєзнавчий музей" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/f07b1da4c7662c9a680df3db446fb171.jpg" title="Бобровицький краєзнавчий музей"><img src="https://rada.info/upload/users_files/04061990/f07b1da4c7662c9a680df3db446fb171.jpg" alt="Бобровицький краєзнавчий музей" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/473cd557ec38c17114b9d14a4bc8cfe2.png" title="Бобровицьке весілля — обрядові традиції"><img src="https://rada.info/upload/users_files/04061990/473cd557ec38c17114b9d14a4bc8cfe2.png" alt="Бобровицьке весілля — обрядові традиції" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a href="https://rada.info/upload/users_files/04061990/228941e959c38e2b23a7543d7e2af67a.jpg" title="Народна пісня"><img src="https://rada.info/upload/users_files/04061990/228941e959c38e2b23a7543d7e2af67a.jpg" alt="Народна пісня" loading="lazy" onerror="this.parentNode.remove()"></a>
+    </div>
+    <p style="margin-top:20px"><a href="https://bobrovycka-gromada.gov.ua/photo/">Більше фото на сайті громади →</a></p>
+  </div>
+</section>
+
+<!-- ДОКУМЕНТИ -->
+<section id="docs" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Публічна інформація</p>
+    <h2>Документи</h2>
+    <p class="lead">Нормативні документи та звітність відділу. Додайте посилання на файли.</p>
+    <div class="docs">
+      <a href="#"><span>Положення про відділ культури та туризму</span><small>PDF</small></a>
+      <a href="#"><span>Програма розвитку культури та туризму громади</span><small>PDF</small></a>
+      <a href="#"><span>Кошторис і паспорти бюджетних програм</span><small>PDF</small></a>
+      <a href="#"><span>Звіт про діяльність відділу</span><small>PDF</small></a>
+      <a href="#"><span>Перелік пам'яток культурної спадщини громади</span><small>PDF</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТИ -->
+<section id="contacts">
+  <div class="wrap contacts">
+    <div>
+      <p class="eyebrow">Контакти</p>
+      <h2>Зв'яжіться з нами</h2>
+      <dl>
+        <dt>Адреса</dt><dd>17400, Чернігівська обл., Ніжинський р-н, м. Бобровиця, вул. Незалежності, 44</dd>
+        <dt>Телефон відділу</dt><dd><span class="todo">(04632) __-__-__</span></dd>
+        <dt>Email відділу</dt><dd><a href="mailto:kyltyrabobrovica@gmail.com">kyltyrabobrovica@gmail.com</a></dd>
+        <dt>Графік роботи</dt><dd>Пн–Пт 8:00–17:00</dd>
+        <dt>Facebook</dt><dd><a href="https://www.facebook.com/share/1A1Vm8GEGu/">Сторінка відділу у Facebook</a></dd>
+        <dt>Приймальня міської ради</dt><dd>вул. Незалежності, 46 · <a href="tel:0463225594">04632-25594</a></dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Звернення або замовлення екскурсії</h3>
+      <form id="form" novalidate>
+        <div class="row"><label for="n">Ім'я</label><input id="n" required autocomplete="name"></div>
+        <div class="row"><label for="c">Телефон або email</label><input id="c" required></div>
+        <div class="row"><label for="t">Тема</label>
+          <select id="t"><option>Загальне питання</option><option>Замовлення екскурсії</option><option>Участь у заході</option><option>Пропозиція</option></select></div>
+        <div class="row"><label for="m">Повідомлення</label><textarea id="m" required></textarea></div>
+        <button class="send" type="submit">Надіслати</button>
+        <div id="formMsg" role="status"></div>
+        <p class="note" style="margin-top:8px">Форма-демонстрація: для реальної роботи її потрібно під'єднати до пошти або сервісу обробки форм.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="lightbox" id="lb" role="dialog" aria-label="Перегляд фото"><img alt=""></div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Відділ культури та туризму Бобровицької міської ради</h4>
+      <p style="margin:0">м. Бобровиця, вул. Незалежності, 44<br><a href="mailto:kyltyrabobrovica@gmail.com">kyltyrabobrovica@gmail.com</a><br>Код ЄДРПОУ 43989827</p>
+    </div>
+    <div>
+      <h4>Розділи</h4>
+      <ul><li><a href="#about">Про відділ</a></li><li><a href="#events">Новини</a></li><li><a href="#tourism">Туризм</a></li><li><a href="#gallery">Фотогалерея</a></li><li><a href="#docs">Документи</a></li></ul>
+    </div>
+    <div>
+      <h4>Корисні посилання</h4>
+      <ul><li><a href="https://bobrovycka-gromada.gov.ua/">Бобровицька міська рада</a></li><li><a href="https://www.facebook.com/share/1A1Vm8GEGu/">Ми у Facebook</a></li><li><a href="https://bobrovycka-gromada.gov.ua/photo/">Фотогалерея громади</a></li><li><a href="#">Мінкультури України</a></li></ul>
+    </div>
+    <div class="copy">© 2026 Відділ культури та туризму Бобровицької міської ради</div>
+  </div>
+</footer>
+
+<script>
+  const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+  const a11y=document.getElementById('a11y');
+  a11y.addEventListener('click',()=>{const on=document.body.classList.toggle('big');a11y.setAttribute('aria-pressed',on);a11y.textContent=on?'Звичайний шрифт':'Великий шрифт'});
+  document.getElementById('form').addEventListener('submit',e=>{
+    e.preventDefault();const f=e.target,msg=document.getElementById('formMsg');
+    if(!f.n.value.trim()||!f.c.value.trim()||!f.m.value.trim()){msg.style.color='#a33';msg.textContent='Будь ласка, заповніть усі поля.';return}
+    msg.style.color='';msg.textContent='Дякуємо! Ваше звернення прийнято.';f.reset();
+  });
+  const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+  document.getElementById('gal').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();lbi.src=a.href;lbi.alt=a.title;lb.classList.add('open')});
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+</body>
+</html>
