@@ -738,8 +738,8 @@
   const fmt=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${MON[m-1]} ${y}`};
   const card=n=>{
     const inner=`<div class="thumb">${n.image?`<img src="${esc(n.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}${n.video?'<span class="vbadge">▶ Відео</span>':''}</div>
-      <div class="body"><span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h3 style="margin-top:4px">${esc(n.title)}</h3><p>${esc(n.summary)}</p><span class="src">${n.body?'Читати →':'Читати повністю →'}</span></div>`;
-    return n.body?`<a class="card news" href="#novyna-${esc(n.id)}" data-id="${esc(n.id)}">${inner}</a>`:`<a class="card news" href="${esc(n.link)}" target="_blank" rel="noopener">${inner}</a>`;
+      <div class="body"><span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h3 style="margin-top:4px">${esc(n.title)}</h3><p>${esc(n.summary)}</p><span class="src">${n.no_text?(n.video?'Дивитися →':'Переглянути →'):(n.body?'Читати →':'Читати повністю →')}</span></div>`;
+    return (n.body||n.no_text)?`<a class="card news" href="#novyna-${esc(n.id)}" data-id="${esc(n.id)}">${inner}</a>`:`<a class="card news" href="${esc(n.link)}" target="_blank" rel="noopener">${inner}</a>`;
   };
   let ALL=[],TOTAL=0,FULL=null,cat='Усі',shown=9;
   const sortNews=l=>l.filter(n=>!n.hidden).sort((a,b)=>b.date.localeCompare(a.date));
@@ -786,7 +786,7 @@
   const nm=document.getElementById('nm');
   function showNews(n){
     nm.querySelector('.nm-body').innerHTML=`${n.image?`<img src="${esc(n.image)}" alt="">`:''}
-      <span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h2>${esc(n.title)}</h2>${n.body}
+      <span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h2>${esc(n.title)}</h2>${n.body||(n.no_text?`<p>${esc(n.summary)}</p>`:'')}
       ${(n.gallery||[]).length?`<div class="nm-gal">${n.gallery.map(g=>`<img src="${esc(g)}" alt="" loading="lazy">`).join('')}</div>`:''}
       <div class="nm-actions">
       ${n.source==='facebook'

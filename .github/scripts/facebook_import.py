@@ -25,6 +25,7 @@ IMG_DIR = "uploads/fb"
 REPORT = ".github/facebook-import.md"
 MAX_SIDE, QUALITY = 1600, 82          # як у решти фото сайту
 MAX_PAGES = int(os.environ.get("FB_MAX_PAGES", "4"))   # по 25 дописів; для першого імпорту можна більше
+BACKFILL = os.environ.get("FB_BACKFILL", "") in ("1", "true", "yes")  # переглянути й старіші дописи, не зупиняючись на вже імпортованих
 
 PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
 TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
@@ -147,8 +148,8 @@ def main():
     known_keys = {(n.get("date"), norm(n.get("title"))) for n in items}
     known_titles = {norm(n.get("title")) for n in items}
 
-    fields = ("id,message,created_time,full_picture,permalink_url,status_type,"
-              "attachments{media_type,type,subattachments.limit(30){media_type,type}}")
+    fields = ("id,message,created_time,full_picture,permalink_url,status_type,parent_id,"
+              "attachments{media_type,type,title,description,subattachments.limit(30){media_type,type}}")
     url = (f"{API}/{urllib.parse.quote(PAGE_ID)}/published_posts?fields={urllib.parse.quote(fields, safe='{}(),.')}"
            f"&limit=25&access_token={urllib.parse.quote(TOKEN)}")
     added, pages = [], 0
@@ -160,12 +161,35 @@ def main():
             for p in page.get("data", []):
                 pid = p.get("id", "")
                 if pid in known_fb:
+                    if BACKFILL:
+                        continue
                     stop = True          # далі лише старіші, вже імпортовані
                     break
+                if p.get("parent_id") or p.get("status_type") == "shared_story" and not (p.get("message") or "").strip():
+                    continue             # репости з інших сторінок не беремо
                 msg = (p.get("message") or "").strip()
-                if len(msg) < 20:
-                    continue             # дописи без тексту (лише фото чи репост) пропускаємо
                 date = (p.get("created_time") or "")[:10]
+                no_text = len(msg) < 20
+                if no_text:
+                    # допис без тексту (лише фото чи відео): назва — з підпису вкладення або загальна
+                    att = ((p.get("attachments") or {}).get("data") or [{}])[0]
+                    att_title = (att.get("title") or "").strip()
+                    if re.search(r"(?i)фото з хронолог|timeline photos|mobile uploads|завантаження з моб|cover photos|обкладинк", att_title):
+                        att_title = ""
+                    vid = has_video(p)
+                    title = shorten(msg or att_title, 120) if (msg or att_title) else ("Відео з життя громади" if vid else "Фото з життя громади")
+                    summary = shorten((att.get("description") or "").strip()) or ("Дивіться відео у Facebook." if vid else "Фото з подій у закладах культури громади.")
+                    cover = save_cover(p["full_picture"], pid) if p.get("full_picture") else ""
+                    if not cover and not msg:
+                        continue         # ні тексту, ні фото — показувати нічого
+                    added.append({
+                        "date": date, "title": title, "category": "Події", "summary": summary,
+                        "image": cover, "body": "",
+                        "link": p.get("permalink_url") or f"https://www.facebook.com/{pid}",
+                        "source": "facebook", "fb_id": pid, "video": vid, "media": media_count(p), "no_text": True,
+                    })
+                    log(f"- 🖼 {date} · {title} (без тексту)")
+                    continue
                 title = make_title(msg) or f"Новина від {date}"
                 if (date, norm(title)) in known_keys or norm(title) in known_titles:
                     log(f"- ↔️ вже є на сайті: {date} · {title}")

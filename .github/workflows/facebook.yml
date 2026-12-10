@@ -13,6 +13,9 @@ on:
       pages:
         description: "Скільки сторінок по 25 дописів переглянути (для першого імпорту — більше)"
         default: "4"
+      backfill:
+        description: "Переглянути й старіші дописи (пропущені раніше), так/ні"
+        default: "ні"
 
 permissions:
   contents: write
@@ -43,6 +46,7 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_MAX_PAGES: ${{ github.event.inputs.pages || '4' }}
+          FB_BACKFILL: ${{ github.event.inputs.backfill == 'так' && '1' || '' }}
         run: python .github/scripts/facebook_import.py
 
       - name: Оновити список свіжих новин
