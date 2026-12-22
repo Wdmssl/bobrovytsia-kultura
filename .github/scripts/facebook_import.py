@@ -149,7 +149,7 @@ def main():
     known_titles = {norm(n.get("title")) for n in items}
 
     fields = ("id,message,created_time,full_picture,permalink_url,status_type,parent_id,"
-              "attachments{media_type,type,title,description,subattachments.limit(30){media_type,type}}")
+              "attachments{media_type,type,title,description,url,target,media,subattachments.limit(30){media_type,type,media}}")
     url = (f"{API}/{urllib.parse.quote(PAGE_ID)}/published_posts?fields={urllib.parse.quote(fields, safe='{}(),.')}"
            f"&limit=25&access_token={urllib.parse.quote(TOKEN)}")
     added, pages = [], 0
@@ -164,6 +164,8 @@ def main():
                     log(f"  · {(p.get('created_time') or '')[:16]} {pid} тип={p.get('status_type')}"
                         f"{' репост' if p.get('parent_id') else ''}{' вже-є' if pid in known_fb else ''}"
                         f" «{(p.get('message') or '')[:50].replace(chr(10), ' ')}»")
+                    if not (p.get('message') or '').strip():
+                        log("    вкладення: " + json.dumps(p.get("attachments"), ensure_ascii=False)[:700])
                 if pid in known_fb:
                     if BACKFILL:
                         continue
