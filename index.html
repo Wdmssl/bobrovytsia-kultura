@@ -94,6 +94,20 @@
   .card h3{margin:0 0 8px;font-size:20px;line-height:1.3}
   .card p{margin:0;color:var(--muted);font-size:16px}
   .icon{width:44px;height:44px;border-radius:10px;background:#eef3ef;display:grid;place-items:center;margin-bottom:14px}
+  .hist-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+  .hist-sub{font-size:22px;margin:0 0 16px}
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{position:relative;padding:0 0 18px 26px;border-left:2px solid var(--line);margin-left:6px}
+  .timeline li:last-child{padding-bottom:0;border-left-color:transparent}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--ochre);border:2px solid #fff}
+  .timeline b{display:block;color:var(--green);font-size:16px}
+  .timeline span{color:var(--muted);font-size:15.5px}
+  .facts{display:grid;gap:14px}
+  .fact{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ochre);border-radius:12px;padding:14px 18px}
+  .fact b{display:block;margin-bottom:4px}
+  .fact p{margin:0;color:var(--muted);font-size:15.5px}
+  .legend p{font-size:15.5px}
+  @media (max-width:900px){.hist-grid{grid-template-columns:1fr}}
   .alt{background:#f2eee3}
   .todo{background:#fff6df;border:1px dashed var(--ochre);border-radius:6px;padding:0 6px;font-size:.92em;color:#7a5a17}
 
@@ -290,6 +304,7 @@
         <li><a href="#festivals">Фестивалі</a></li>
         <li><a href="#events">Новини</a></li>
         <li><a href="#tourism">Туризм</a></li>
+        <li><a href="#history">Історія</a></li>
         <li><a href="#gallery">Фото</a></li>
         <li><a href="#contacts">Контакти</a></li>
       </ul>
@@ -638,8 +653,58 @@
   </div>
 </section>
 
+<!-- ІСТОРІЯ КРАЮ -->
+<section id="history" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Історія краю</p>
+    <h2>Бобровиччина: від бобрових гонів до наших днів</h2>
+    <p class="lead">Цей край заселили ще в давнину. Тут стояли городища княжої доби, а пізніше — козацька сотня й маєтки старшинських родів. Нижче зібрано найважливіші дати, цікаві факти та місцеві легенди.</p>
+
+    <div class="hist-grid">
+      <div class="card">
+        <h3 style="margin-bottom:18px">Коротка хронологія</h3>
+        <ol class="timeline">
+          <li><b>XI–XIII ст.</b><span>У центрі нинішньої Бобровиці стоїть городище. Браниця і Свидовець згадуються з 1155 року, Ярославка і Стара Басань — з XII століття, Вороньки — з XIII.</span></li>
+          <li><b>1482</b><span>Татари руйнують містечко. Відроджується воно лише на початку XVI століття.</span></li>
+          <li><b>1569</b><span>Після Люблінської унії край переходить до Польщі й належить до Остерського староства Київського воєводства.</span></li>
+          <li><b>1654</b><span>Бобровиця стає сотенним містечком Київського полку. Щотижня тут збираються базари, а 8 липня — великий щорічний ярмарок.</span></li>
+          <li><b>1807</b><span>Поміщик Кочубей зводить у Бобровиці цукровий завод.</span></li>
+          <li><b>1846</b><span>Бобровиччину відвідує Тарас Шевченко — гостює в маєтках Катериничів.</span></li>
+          <li><b>1865</b><span>Відкрито залізничну станцію Бобровиця на лінії Курськ — Київ. Ярмарків стає чотири на рік.</span></li>
+          <li><b>1923</b><span>Утворено Бобровицький район.</span></li>
+          <li><b>28 грудня 1942</b><span>Окупанти спалюють дев'ять сіл району. У Пісках загинув 861 мешканець.</span></li>
+          <li><b>Вересень 1943</b><span>Край звільнено від нацистської окупації.</span></li>
+          <li><b>1958</b><span>Бобровиця отримує статус міста.</span></li>
+          <li><b>2020</b><span>Утворено Бобровицьку міську громаду — 41 населений пункт у Ніжинському районі.</span></li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="hist-sub">Цікаві факти</h3>
+        <div class="facts">
+          <div class="fact"><b>Податок бобрами</b><p>Бобровники, від яких, імовірно, пішла назва міста, мали власне самоврядування й обирали отамана. Кожен дорослий бобровник щороку здавав старості, а згодом гетьману 10 бобрів і 20 видр.</p></div>
+          <div class="fact"><b>Шевченко в гостях</b><p>1846 року Тарас Шевченко гостював у маєтках Катериничів і написав тут кілька портретів.</p></div>
+          <div class="fact"><b>Цегла з іменним тавром</b><p>Палац Катериничів збудовано з цегли власного заводу. Усередині досі збереглися дерев'яні жалюзі, кахельні печі та кований декор веранди.</p></div>
+          <div class="fact"><b>Спалений завод</b><p>1854 року на цукровому заводі Кочубея спалахнуло повстання. Завод згорів і вже не відновлювався, а новий згодом збудували Катериничі.</p></div>
+          <div class="fact"><b>Декабристи на Бобровиччині</b><p>У Вороньках поховані Сергій і Марія Волконські та Олександр Поджіо, які оселилися тут після повернення з Сибіру 1857 року. Це єдине в Україні поховання декабристів.</p></div>
+          <div class="fact"><b>Земляки-винахідники</b><p>Яків Рощепій з Осовця конструював автоматичну зброю, а 1924 року створив модель комбайна. Лікар Станіслав Змачинський винайшов краплі від гаймориту, якими користуються й досі.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="hist-sub" style="margin-top:44px">Легенди та перекази</h3>
+    <div class="grid g3">
+      <article class="card legend"><span class="tag">Бобровиця</span><h3>Бобри чи «обров»?</h3><p>Найпоширеніша версія виводить назву міста від бобрових промислів на Бистриці, Трубежі та Острі. Інші дослідники вважають, що вона пішла від давнього кореня «обров»: у княжу добу поселення могло називатися Обровом.</p></article>
+      <article class="card legend"><span class="tag">Кобижча</span><h3>«Каби щі»</h3><p>За місцевим переказом, назва села пішла від слів «каби щі», які промовила цариця Катерина II, проїжджаючи цими краями. Та назва Кобижча відома набагато раніше. Старі описи пов'язують її зі словом «коб» — чаклунство, а Антонович — із татарським «кобуз», музичним інструментом, від якого пішла кобза.</p></article>
+      <article class="card legend"><span class="tag">Ярославка</span><h3>Село князя Ярослава</h3><p>Переказ пов'язує назву села з чернігівським князем Ярославом, який правив у 1177–1198 роках. Поруч збереглися залишки поселення «Княже дворище» XII–XIII століть. Пізніше селом володів гетьман Іван Мазепа.</p></article>
+    </div>
+
+    <p class="note" style="margin-top:28px;font-size:14px">Джерела: «Історія міст і сіл Української РСР. Чернігівська область» (1972); «Енциклопедія сучасної України»; розділ «Історія Бобровиччини» на сайті Бобровицької міської ради; Вікіпедія. Окремі дати в джерелах розходяться. Уточнення й доповнення надсилайте на <a href="mailto:kyltyrabobrovica@gmail.com">kyltyrabobrovica@gmail.com</a>.</p>
+  </div>
+</section>
+
 <!-- ФОТОГАЛЕРЕЯ -->
-<section id="gallery" class="alt">
+<section id="gallery">
   <div class="wrap">
     <p class="eyebrow">Фотогалерея</p>
     <h2>Бобровиччина у світлинах</h2>
@@ -666,7 +731,7 @@
 </section>
 
 <!-- КОНТАКТИ -->
-<section id="contacts">
+<section id="contacts" class="alt">
   <div class="wrap contacts">
     <div>
       <p class="eyebrow">Контакти</p>
