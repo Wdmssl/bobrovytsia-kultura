@@ -312,3 +312,10 @@ body.c-yb .emblem svg{stroke:#ff0}
 @media (min-width:1100px){.tiles{grid-template-columns:repeat(4,1fr)}.tile-pic{height:150px}}
 @media (min-width:901px){nav.main ul{flex-wrap:nowrap;gap:2px}nav.main a{padding:8px 8px;font-size:14.5px;white-space:nowrap}}
 @media (min-width:901px) and (max-width:1180px){.brand span{display:none}nav.main a{padding:8px 6px;font-size:14px}}
+.fact.has-img{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start}
+.fact-pic{display:block;border-radius:10px;overflow:hidden;background:#eee6d6}
+.fact-pic img{display:block;width:100%;height:120px;object-fit:cover}
+.fact-pic.two{display:grid;grid-template-rows:1fr 1fr;gap:4px;background:none}
+.fact-pic.two img{height:78px;border-radius:8px}
+.fact .credit{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+@media (max-width:480px){.fact.has-img{grid-template-columns:92px 1fr}.fact-pic img{height:92px}.fact-pic.two img{height:64px}}
