@@ -11,9 +11,9 @@ https://app.pagescms.org → увійти через GitHub → вибрати �
 - `uploads/` — фото (стискаються автоматично після завантаження)
 - Сторінки сайту (кожен розділ — окремий файл):
   - `index.html` — головна (банер, свіжі новини, розділи)
-  - `pro-viddil.html`, `zaklady.html`, `festyvali.html`, `novyny.html`,
+  - `pro-viddil.html`, `zaklady.html`, `kolektyvy.html`, `festyvali.html`, `novyny.html`,
     `turyzm.html`, `istoriya.html`, `foto.html`, `kontakty.html`
-  - шапка й підвал однакові в усіх файлах: якщо міняєте меню — міняйте в кожному
+  - шапка й підвал однакові в усіх 10 файлах: якщо міняєте меню — міняйте в кожному
 - `assets/site.css` — оформлення, `assets/site.js` — новини, привітання, галерея
 
 ## Автоматика (папка `.github/`)

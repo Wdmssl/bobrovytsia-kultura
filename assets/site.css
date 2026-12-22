@@ -309,3 +309,6 @@ body[class*="c-"] .hero::before,body[class*="c-"] .hero::after{display:none!impo
 body[class*="c-"] .hero .wrap{background:transparent!important}
 body.c-bw .emblem svg{stroke:#000}
 body.c-yb .emblem svg{stroke:#ff0}
+@media (min-width:1100px){.tiles{grid-template-columns:repeat(4,1fr)}.tile-pic{height:150px}}
+@media (min-width:901px){nav.main ul{flex-wrap:nowrap;gap:2px}nav.main a{padding:8px 8px;font-size:14.5px;white-space:nowrap}}
+@media (min-width:901px) and (max-width:1180px){.brand span{display:none}nav.main a{padding:8px 6px;font-size:14px}}
