@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - "*.html"
+      - "assets/**"
       - "uploads/**"
       - "content/**"
       - ".github/workflows/photos.yml"
@@ -123,6 +124,9 @@ jobs:
 
       - name: Оновити список свіжих новин
         run: python .github/scripts/build_news_index.py
+
+      - name: Мітки версій для CSS/JS (щоб не брався старий кеш)
+        run: python .github/scripts/stamp_assets.py
 
       - name: Зберегти й опублікувати
         run: |
