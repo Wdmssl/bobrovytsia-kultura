@@ -160,6 +160,10 @@ def main():
             stop = False
             for p in page.get("data", []):
                 pid = p.get("id", "")
+                if pages == 1:   # діагностика: що саме віддає Facebook на першій сторінці
+                    log(f"  · {(p.get('created_time') or '')[:16]} {pid} тип={p.get('status_type')}"
+                        f"{' репост' if p.get('parent_id') else ''}{' вже-є' if pid in known_fb else ''}"
+                        f" «{(p.get('message') or '')[:50].replace(chr(10), ' ')}»")
                 if pid in known_fb:
                     if BACKFILL:
                         continue
