@@ -270,3 +270,6 @@ nav.main a[aria-current="page"]{background:#eef3ef;color:var(--green)}
 .contacts-mini{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 @media (max-width:900px){.tiles{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.tiles{grid-template-columns:1fr}.tile-pic{height:150px}}
+.villages .card p{font-size:15.5px}
+.villages .card p+p{margin-top:10px}
+.vil-x{background:#faf5e8;border-radius:8px;padding:8px 12px;color:var(--ink)!important}
