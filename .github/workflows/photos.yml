@@ -1,9 +1,9 @@
 # Фото сайту: як на сайті лікарні.
 #  1) скачує в папку uploads/photos/ усі фото, на які сайт посилається з інших сайтів,
-#     і замінює в index.html посилання на свої копії;
+#     і замінює в сторінках сайту (*.html) посилання на свої копії;
 #  2) стискає фото в uploads/: до 1600 px по довшій стороні, JPEG якість 82,
 #     правильна орієнтація, без метаданих (зокрема GPS).
-# Запускається сам після кожного завантаження фото або зміни index.html,
+# Запускається сам після кожного завантаження фото або зміни сторінок сайту,
 # а також вручну: Actions → «Фото сайту» → Run workflow.
 name: Фото сайту
 
@@ -11,7 +11,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "index.html"
+      - "*.html"
       - "uploads/**"
       - "content/**"
       - ".github/workflows/photos.yml"
@@ -47,7 +47,8 @@ jobs:
           import hashlib, os, re, shutil, tempfile, urllib.parse, urllib.request
           from PIL import Image, ImageOps
 
-          SITES, DIR = ["index.html", "content/news.json"], "uploads/photos"
+          import glob
+          SITES, DIR = sorted(glob.glob("*.html")) + ["content/news.json"], "uploads/photos"
           MAX_SIDE, QUALITY = 1600, 82
           os.makedirs(DIR, exist_ok=True)
 
@@ -127,7 +128,7 @@ jobs:
         run: |
           git config user.name "Автооновлення сайту"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A index.html content uploads
+          git add -A *.html content uploads
           if git diff --cached --quiet; then
             echo "Змін немає."
           else

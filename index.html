@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Відділ культури та туризму Бобровицької міської ради</title>
-<meta name="description" content="Офіційний сайт відділу культури та туризму Бобровицької міської ради: заклади культури, афіша подій, туристичні маршрути громади, документи та контакти.">
+<meta name="description" content="Офіційний сайт відділу культури та туризму Бобровицької міської ради: заклади культури, новини, фестивалі, туризм та історія громади.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Відділ культури та туризму Бобровицької міської ради">
 <meta property="og:title" content="Відділ культури та туризму Бобровицької міської ради">
-<meta property="og:description" content="Заклади культури, народні колективи, новини, фестивалі та туристичні маршрути Бобровицької громади.">
+<meta property="og:description" content="Офіційний сайт відділу культури та туризму Бобровицької міської ради: заклади культури, новини, фестивалі, туризм та історія громади.">
 <meta property="og:url" content="https://wdmssl.github.io/bobrovytsia-kultura/">
 <meta property="og:image" content="https://wdmssl.github.io/bobrovytsia-kultura/uploads/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,275 +22,20 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#2f5d46">
-<style>
-  :root{
-    --ink:#1f2a24; --muted:#5d6b62; --paper:#faf7f0; --card:#ffffff;
-    --green:#2f5d46; --green-d:#21432f; --ochre:#c8902e; --line:#e6e0d2;
-    --radius:14px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
-  a{color:var(--green)}
-  img{max-width:100%}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-  .skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;padding:8px;z-index:99}
-
-  /* top bar */
-  .topbar{background:var(--green-d);color:#e9efe9;font-size:14px}
-  .topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
-  .topbar a{color:#e9efe9;text-decoration:none}
-  .a11y-btn{background:none;border:1px solid #9fb5a6;color:#e9efe9;border-radius:6px;padding:2px 10px;cursor:pointer;font-size:13px}
-
-  /* header */
-  header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-  .emblem{width:46px;height:46px;border-radius:10px;background:var(--green);display:grid;place-items:center;flex:none}
-  .brand b{display:block;font-size:16px;line-height:1.2}
-  .brand span{font-size:13px;color:var(--muted)}
-  nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
-  nav.main a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:500}
-  nav.main a:hover,nav.main a:focus{background:#eef3ef;color:var(--green)}
-  .burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
-
-  /* hero */
-  .hero{background:#2f5d46;
-    color:#fff;padding:84px 0 92px;position:relative;overflow:hidden}
-  .hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.12;margin:0 0 16px;max-width:760px;font-weight:700}
-  .hero p{font-size:19px;max-width:620px;margin:0 0 28px;color:#e5ede7}
-  .hero .slides{position:absolute;inset:0;z-index:0}
-  .hero .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
-  .hero .slide.on{opacity:1;animation:kb 8s ease-out forwards}
-  @keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.1)}}
-  .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(25,52,36,.9) 0%,rgba(33,67,47,.7) 40%,rgba(33,67,47,.15) 75%,rgba(33,67,47,0) 100%)}
-  .hero .wrap{position:relative;z-index:2}
-  .hero .cap{position:absolute;z-index:2;right:20px;bottom:58px;font-size:13px;color:#fff;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:6px;max-width:60%}
-  .hero .dots{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:60px;display:flex;gap:8px}
-  .hero .dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0}
-  .hero .dots button.on{background:#f0c56a}
-  @media (prefers-reduced-motion:reduce){.hero .slide{transition:none}.hero .slide.on{animation:none}}
-  @media (max-width:600px){.hero .cap{display:none}}
-  .hero .ornament{z-index:1;position:absolute;right:-40px;bottom:-40px;opacity:.16;width:420px}
-  .btns{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:16px}
-  .btn.primary{background:var(--ochre);color:#1f1a10}
-  .btn.ghost{border:1.5px solid #cfe0d4;color:#fff}
-  .btn.primary:hover{background:#d9a240}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-46px;position:relative;z-index:2}
-  .stat{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:0 6px 24px rgba(31,42,36,.08);border:1px solid var(--line)}
-  .stat b{display:block;font-size:30px;color:var(--green);line-height:1.1}
-  .stat span{font-size:14px;color:var(--muted)}
-
-  /* sections */
-  section{padding:72px 0}
-  .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--ochre);font-weight:700;margin:0 0 6px}
-  h2{font-size:clamp(26px,3.2vw,36px);margin:0 0 14px;line-height:1.2}
-  .lead{color:var(--muted);max-width:720px;margin:0 0 36px}
-  .grid{display:grid;gap:20px}
-  .g3{grid-template-columns:repeat(3,1fr)}
-  .g2{grid-template-columns:repeat(2,1fr)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-  .card h3{margin:0 0 8px;font-size:20px;line-height:1.3}
-  .card p{margin:0;color:var(--muted);font-size:16px}
-  .icon{width:44px;height:44px;border-radius:10px;background:#eef3ef;display:grid;place-items:center;margin-bottom:14px}
-  .hist-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
-  .hist-sub{font-size:22px;margin:0 0 16px}
-  .timeline{list-style:none;margin:0;padding:0}
-  .timeline li{position:relative;padding:0 0 18px 26px;border-left:2px solid var(--line);margin-left:6px}
-  .timeline li:last-child{padding-bottom:0;border-left-color:transparent}
-  .timeline li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--ochre);border:2px solid #fff}
-  .timeline b{display:block;color:var(--green);font-size:16px}
-  .timeline span{color:var(--muted);font-size:15.5px}
-  .facts{display:grid;gap:14px}
-  .fact{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ochre);border-radius:12px;padding:14px 18px}
-  .fact b{display:block;margin-bottom:4px}
-  .fact p{margin:0;color:var(--muted);font-size:15.5px}
-  .legend p{font-size:15.5px}
-  @media (max-width:900px){.hist-grid{grid-template-columns:1fr}}
-  .alt{background:#f2eee3}
-  .todo{background:#fff6df;border:1px dashed var(--ochre);border-radius:6px;padding:0 6px;font-size:.92em;color:#7a5a17}
-
-  /* about */
-  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
-  .tasks{list-style:none;padding:0;margin:0}
-  .tasks li{padding:12px 0 12px 34px;border-bottom:1px solid var(--line);position:relative}
-  .tasks li::before{content:"";position:absolute;left:4px;top:19px;width:14px;height:14px;border-radius:50%;border:3px solid var(--ochre)}
-  .head-card{display:flex;gap:16px;align-items:center;margin-top:20px}
-  .avatar{width:72px;height:72px;border-radius:50%;background:#dfe7e1;display:grid;place-items:center;flex:none;color:var(--green);font-weight:700}
-
-  /* places */
-  .place{overflow:hidden;padding:0;display:flex;flex-direction:column}
-  .place .pic{height:170px;display:grid;place-items:center}
-  .place .body{padding:20px 22px 24px}
-  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green);background:#e7efe9;border-radius:20px;padding:3px 10px;margin-bottom:10px}
-
-  /* events */
-  .event{display:flex;gap:18px;align-items:flex-start}
-  .date{flex:none;width:72px;text-align:center;border-radius:12px;background:var(--green);color:#fff;padding:10px 0}
-  .date b{display:block;font-size:26px;line-height:1}
-  .date span{font-size:13px;text-transform:uppercase}
-
-  /* route */
-  .route{counter-reset:s;list-style:none;margin:0;padding:0}
-  .route li{counter-increment:s;position:relative;padding:0 0 22px 54px}
-  .route li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ochre);color:#1f1a10;font-weight:700;display:grid;place-items:center}
-  .route li::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--line)}
-  .route li:last-child::after{display:none}
-  .route b{display:block}
-
-  /* docs */
-  .docs a{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);background:#fff;border-radius:10px;text-decoration:none;color:var(--ink);margin-bottom:10px}
-  .docs a:hover{border-color:var(--green)}
-  .docs small{color:var(--muted);white-space:nowrap}
-
-  /* contacts */
-  .contacts{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .contacts dl{margin:0}
-  .contacts dt{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:16px}
-  .contacts dd{margin:2px 0 0;font-size:18px}
-  form .row{margin-bottom:14px}
-  label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
-  input,textarea,select{width:100%;padding:11px 12px;border:1px solid #cfc8b6;border-radius:10px;font:inherit;background:#fff}
-  textarea{min-height:110px;resize:vertical}
-  button.send{background:var(--green);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer}
-  .note{font-size:14px;color:var(--muted)}
-  #formMsg{margin-top:10px;font-weight:600;color:var(--green)}
-
-  footer{background:var(--green-d);color:#cfdcd3;padding:40px 0 30px;font-size:15px}
-  footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
-  footer a{color:#e9efe9}
-  footer h4{color:#fff;margin:0 0 10px;font-size:15px}
-  footer ul{list-style:none;padding:0;margin:0}
-  footer li{margin-bottom:6px}
-  .copy{grid-column:1/-1;border-top:1px solid #3d5c49;padding-top:18px;margin-top:8px;font-size:13px}
-
-  /* photos */
-  .place .pic{position:relative;overflow:hidden}
-  .place .pic img,.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .place .pic{height:200px}
-  .news{display:flex;flex-direction:column;padding:0;overflow:hidden;text-decoration:none;color:inherit;transition:box-shadow .2s}
-  .news:hover{box-shadow:0 8px 26px rgba(31,42,36,.12)}
-  .thumb{position:relative;height:190px;background:#dfe7e1}
-  .news .meta{font-size:13px;font-weight:700;color:var(--ochre);text-transform:uppercase;letter-spacing:.06em}
-  .news .body{padding:18px 20px 22px}
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  .gallery a{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#dfe7e1}
-  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-  .gallery a:hover img{transform:scale(1.05)}
-  .gallery a.wide{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-  .credit{font-size:12px;color:var(--muted);margin-top:6px}
-  .lightbox{position:fixed;inset:0;background:rgba(10,15,12,.92);display:none;place-items:center;z-index:100;padding:20px;cursor:zoom-out}
-  .lightbox.open{display:grid}
-  .lightbox img{max-width:100%;max-height:90vh;border-radius:8px}
-  @media (max-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}}
-  @media (max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
-
-  .filters{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
-  .filters input{max-width:420px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border:1px solid #cfc8b6;background:#fff;border-radius:20px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
-  .chip.on{background:var(--green);border-color:var(--green);color:#fff}
-  .news .src{font-size:13px;color:var(--green);font-weight:600;margin-top:10px;display:block}
-  .poet{display:flex;gap:18px;align-items:center;text-decoration:none;color:inherit}
-  .poet .ava{position:relative;width:96px;height:96px;border-radius:50%;overflow:hidden;flex:none}
-  .poet .ava img{width:100%;height:100%;object-fit:cover}
-  .poet .src{font-size:13px;color:var(--green);font-weight:600;margin-top:6px;display:block}
-  .poet:hover{border-color:var(--green)}
-  .vbadge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px}
-  .nm{border:0;border-radius:16px;padding:0;max-width:720px;width:calc(100% - 24px);max-height:90vh}
-  .nm::backdrop{background:rgba(10,15,12,.7)}
-  .nm-body{padding:24px 26px 28px}
-  .nm-body img{width:100%;border-radius:10px;margin-bottom:14px}
-  .nm-body h2{font-size:24px;margin:6px 0 14px}
-  .nm-body .meta{font-size:13px;font-weight:700;color:var(--ochre);text-transform:uppercase;letter-spacing:.06em}
-  .nm-body p{margin:0 0 12px}
-  .nm-body .btn{margin-top:10px}
-  .nm-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
-  .nm-gal img{margin:0;aspect-ratio:4/3;object-fit:cover}
-  .nm-x{position:sticky;top:8px;float:right;margin:8px 8px 0 0;border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-  .tbl{width:100%;border-collapse:collapse}
-  .tbl td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
-  .tbl tr:last-child td{border-bottom:0}
-  .tbl td:last-child{text-align:right;padding-left:16px;color:var(--muted);white-space:nowrap}
-  .clubs .chip{cursor:default}
-  @media (max-width:600px){.tbl td:last-child{white-space:normal}}
-  .head-photo{margin:16px 0 0}
-  .head-photo img{display:block;width:100%;max-width:360px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#dfe7e1}
-  .head-photo figcaption{margin-top:12px;line-height:1.4}
-  .how-to{display:flex;gap:24px;align-items:flex-start}
-  .how-to figure{margin:0!important;flex:0 0 320px}
-  .how-to>div{flex:1}
-  @media (max-width:700px){.how-to{flex-direction:column}.how-to figure{flex:none;width:100%}}
-  .route-map img{width:100%;border-radius:10px;display:block;margin-bottom:22px}
-  .route-cols{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
-  .route-cols li::after{display:none}
-  @media (max-width:700px){.route-cols{grid-template-columns:1fr}}
-  .facts{list-style:none;margin:8px 0 0;padding:0;font-size:15px}
-  .facts li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
-  .facts li span{color:var(--muted);flex:none}
-  .facts li:first-child{display:block}
-  .facts li:first-child span{display:block;font-size:13px}
-  .coll .ach{margin-top:10px;font-size:14px;color:var(--green)}
-  .person{display:flex;gap:26px;align-items:flex-start}
-  .person>img{flex:0 0 220px;width:220px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#dfe7e1}
-  .person p{color:var(--ink);margin:0 0 10px}
-  .bio summary{cursor:pointer;color:var(--green);font-weight:600;margin:6px 0 10px}
-  .bio p,.bio li{font-size:16px;color:var(--ink)}
-  .bio ul{padding-left:20px;margin:0}
-  @media (max-width:700px){.person{flex-direction:column}.person>img{width:100%;flex:none}}
-  .nm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-  .nm-actions .btn{margin-top:0}
-  .btn.ghost-dark{border:1.5px solid var(--green);color:var(--green);background:#fff;cursor:pointer;font:inherit;font-weight:600}
-  .share-box{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#faf7f0}
-  .share-box input{font-size:14px;margin-bottom:10px}
-  .share-row{display:flex;flex-wrap:wrap;gap:8px}
-  .share-row .sh{border:1px solid #cfc8b6;background:#fff;border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;color:var(--ink);text-decoration:none;cursor:pointer}
-  .share-ok{display:block;margin-top:8px;font-size:14px;color:var(--green);font-weight:600}
-  .holiday{background:linear-gradient(100deg,#fff6df,#fbeee0 55%,#eaf3ec);border-bottom:1px solid #eadcb8}
-  .hol-item+.hol-item{border-top:1px dashed #e2cf9c}
-  .holiday .wrap{display:flex;gap:18px;align-items:center;padding-top:18px;padding-bottom:18px;position:relative}
-  .hol-ic{font-size:2.3rem;flex:none;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(200,144,46,.18)}
-  .hol-when{display:block;font-weight:800;font-size:1.12rem;color:var(--green-d)}
-  .hol-body p{margin:4px 0 2px;color:var(--ink);max-width:860px}
-  .hol-sign{font-size:.84rem;color:var(--muted);font-style:italic}
-  .hol-close{position:absolute;right:16px;top:12px;border:0;background:transparent;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px}
-  @media (max-width:640px){.holiday .wrap{align-items:flex-start;padding-right:44px}.hol-ic{width:48px;height:48px;font-size:1.8rem}.hol-when{font-size:1rem}}
-  .tasks li b{color:var(--green-d)}
-  /* large-text mode */
-  body.big{font-size:20px}
-  body.big .card p,body.big nav.main a{font-size:18px}
-
-  @media (max-width:900px){
-    .g3{grid-template-columns:1fr 1fr}
-    .stats{grid-template-columns:1fr 1fr}
-    .about,.contacts{grid-template-columns:1fr}
-    footer .wrap{grid-template-columns:1fr}
-    .burger{display:block}
-    nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px}
-    nav.main.open{display:block}
-    nav.main ul{flex-direction:column}
-  }
-  @media (max-width:600px){
-    .g3,.g2{grid-template-columns:1fr}
-    .hero{padding:56px 0 80px}
-    section{padding:52px 0}
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Перейти до змісту</a>
-
 <div class="topbar">
   <div class="wrap">
-    <span>м. Бобровиця, вул. Незалежності, 44 · <a href="#contacts">Контакти</a> · <a href="https://www.facebook.com/kultury.bobrovytsya/">Facebook</a></span>
+    <span>м. Бобровиця, вул. Незалежності, 44 · <a href="kontakty.html">Контакти</a> · <a href="https://www.facebook.com/kultury.bobrovytsya/">Facebook</a></span>
     <button class="a11y-btn" id="a11y" aria-pressed="false">Великий шрифт</button>
   </div>
 </div>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="На головну">
+    <a class="brand" href="./" aria-label="На головну">
       <div class="emblem" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 6c-3 3-6 4-6 9a6 6 0 0 0 12 0c0-5-3-6-6-9z"/><path d="M12 12v8M9 15l3 2 3-2"/></svg>
       </div>
@@ -299,14 +44,14 @@
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
     <nav class="main" id="nav" aria-label="Головне меню">
       <ul>
-        <li><a href="#about">Про відділ</a></li>
-        <li><a href="#institutions">Заклади</a></li>
-        <li><a href="#festivals">Фестивалі</a></li>
-        <li><a href="#events">Новини</a></li>
-        <li><a href="#tourism">Туризм</a></li>
-        <li><a href="#history">Історія</a></li>
-        <li><a href="#gallery">Фото</a></li>
-        <li><a href="#contacts">Контакти</a></li>
+        <li><a href="pro-viddil.html">Про відділ</a></li>
+        <li><a href="zaklady.html">Заклади</a></li>
+        <li><a href="festyvali.html">Фестивалі</a></li>
+        <li><a href="novyny.html">Новини</a></li>
+        <li><a href="turyzm.html">Туризм</a></li>
+        <li><a href="istoriya.html">Історія</a></li>
+        <li><a href="foto.html">Фото</a></li>
+        <li><a href="kontakty.html">Контакти</a></li>
       </ul>
     </nav>
   </div>
@@ -328,8 +73,8 @@
     <h1>Культура, історія та відпочинок Бобровиччини</h1>
     <p>Зберігаємо спадщину краю над Бистрицею, підтримуємо творчі колективи й запрошуємо гостей відкрити громаду з понад 40 населених пунктів.</p>
     <div class="btns">
-      <a class="btn primary" href="#events">Новини культури</a>
-      <a class="btn ghost" href="#tourism">Що подивитися</a>
+      <a class="btn primary" href="novyny.html">Новини культури</a>
+      <a class="btn ghost" href="turyzm.html">Що подивитися</a>
     </div>
   </div>
   <svg class="ornament" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3"><path d="M100 10 L190 100 L100 190 L10 100Z"/><path d="M100 40 L160 100 L100 160 L40 100Z"/><path d="M100 70 L130 100 L100 130 L70 100Z"/><path d="M100 10V190M10 100H190"/></g></svg>
@@ -344,425 +89,37 @@
   </div>
 </div>
 
-<!-- ПРО ВІДДІЛ -->
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <p class="eyebrow">Про відділ</p>
-      <h2>Чим ми займаємося</h2>
-      <p>Відділ культури та туризму Бобровицької міської ради — виконавчий орган, що забезпечує реалізацію державної політики у сферах культури, охорони культурної спадщини та розвитку туризму на території громади.</p>
-      <ul class="tasks">
-        <li><b>Мережа закладів культури.</b> Координуємо роботу Бобровицького міського Будинку культури, кінотеатру «Прогрес», понад півтора десятка сільських будинків культури й клубів, КЗ «Публічна бібліотека», двох музеїв і школи мистецтв.</li>
-        <li><b>Народна творчість.</b> Підтримуємо 16 народних аматорських колективів і зразковий хореографічний колектив «Спалах». Серед них — народний хореографічний колектив «Ярославна» (75 учасників), хор «Сяйво», ансамблі «Купальська квітка», «Заграва», «Вербиченька» та «Злагода», які представляють громаду на всеукраїнських і міжнародних конкурсах.</li>
-        <li><b>Фестивалі та свята.</b> Проводимо «Петрівські переспіви», «Культурний андеграунд», конкурс імені Павла Тичини «Добридень тобі, Україно моя!», творчі звіти та загальногромадські свята.</li>
-        <li><b>Культурна спадщина.</b> Реалізуємо трирічний проєкт «Ревіталізація палацу родини Катериничів»; Бобровицький історичний музей працює над проєктом «Речі, що пам’ятають» про події окупації 2022 року.</li>
-        <li><b>Туризм.</b> Розвиваємо маршрут «Від бобрових гонів до сонячних кларнетів» завдовжки близько 60 км і представляємо громаду на туристичних форумах.</li>
-        <li><b>Сучасна бібліотека.</b> Хаб цифрової освіти, книжкові гранти, тренінги з цифрової безпеки та клуби за інтересами для мешканців громади.</li>
-        <li><b>Підтримка захисників.</b> Благодійні концерти та ярмарки працівників культури — лише за новорічно-різдвяні свята на початку 2026 року зібрано 152 000 гривень для ЗСУ.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Керівництво</h3>
-      <figure class="head-photo">
-        <img src="uploads/team/lutsenko-full.jpg" alt="Луценко Людмила Андріївна, начальник відділу культури та туризму" loading="lazy">
-        <figcaption><b>Луценко Людмила Андріївна</b><br><span class="note">Начальник відділу культури та туризму</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ЗАКЛАДИ -->
-<section id="institutions" class="alt">
+<section id="home-news">
   <div class="wrap">
-    <p class="eyebrow">Мережа закладів</p>
-    <h2>Заклади культури громади</h2>
-    <p class="lead">Музеї, бібліотека, мистецька школа, будинки культури міста й сіл та творчі колективи громади.</p>
-    <div class="grid g3">
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/5f5b04163cd14cfbb8b06f37af143465.jpg" alt="Бобровицький історичний музей" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Музей</span><h3>Комунальний заклад «Бобровицький історичний музей»</h3><p>Відкритий 1986 року. Шість залів розповідають про давнину, реформу 1861 року, Голодомор, Другу світову війну, сучасність і видатних земляків.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/4ecb1ec40df891c908e0c530d40f7e53.jpg" alt="Пісківський меморіальний музей-садиба П. Г. Тичини" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Музей · Піски</span><h3>Пісківський меморіальний музей-садиба П. Г. Тичини</h3><p>Історичний і меморіальний відділи в селі Піски, на батьківщині поета. Хату-музей відкрили 1981 року.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/0c243cc83c890e0a3fddbf8202658e34.jpg" alt="Палац родини Катериничів" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Пам'ятка</span><h3>Палац родини Катериничів</h3><p>Пам'ятка кінця XIX століття, де сьогодні проходять виставки, фестивалі та обласні творчі заходи.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/bb3c39408aa318eefe0dbf99afbe5615.jpg" alt="Комунальний заклад «Публічна бібліотека»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Бібліотека</span><h3>Комунальний заклад «Публічна бібліотека»</h3><p>Центральна бібліотека та бібліотеки в селах. Перша премія всеукраїнського фахового конкурсу, учасниця проєкту PEN Ukraine «Незламні бібліотеки». Директорка — Леся Циба.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/2eb2b8f1d3a0319c2e8d3ffc911ce6bb.jpg" alt="Бобровицька школа мистецтв" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Освіта</span><h3>Бобровицька школа мистецтв</h3><p>Музичне, вокальне й хореографічне навчання. Учні та колективи школи здобувають перемоги на міжнародних конкурсах.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/e822b0a37d9dc4b68b028eb08d31a6a4.png" alt="Будинки культури" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Клубні заклади</span><h3>Будинки культури</h3><p>Бобровицький міський Будинок культури, кінотеатр «Прогрес» та понад півтора десятка сільських будинків культури й клубів.</p></div>
-      </article>
-    </div>
-
-    <h3 style="margin:44px 0 6px;font-size:22px">Творча гордість громади</h3>
-    <p class="lead" style="margin-bottom:20px">16 народних аматорських колективів та один зразковий.</p>
-    <div class="grid g3">
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/kupalska-kvitka.jpg" alt="Жіночий вокальний ансамбль «Купальська квітка»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Жіночий вокальний ансамбль «Купальська квітка»</h3><ul class="facts"><li><span>Керівник</span>заслужений працівник культури України Катерина Калініченко</li><li><span>Учасників</span>10</li><li><span>Створено</span>2001</li><li><span>Звання народного</span>2011</li><li><span>Переатестація</span>2025</li></ul><p class="ach">Гран-прі міжнародного фестивалю-конкурсу, серпень 2026.</p></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/siaivo.jpg" alt="Хоровий колектив «Сяйво»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Хоровий колектив «Сяйво»</h3><ul class="facts"><li><span>Керівник</span>заслужений працівник культури України Катерина Калініченко</li><li><span>Учасників</span>25</li><li><span>Створено</span>1991</li><li><span>Звання народного</span>1995</li><li><span>Переатестація</span>2025</li></ul><p class="ach">Диплом І ступеня фестивалю «Пісенні крила Чураївни».</p></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/kalynove-grono.jpg" alt="Ансамбль народної пісні «Калинове гроно»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Ансамбль народної пісні «Калинове гроно»</h3><ul class="facts"><li><span>Керівник</span>заслужений працівник культури України Катерина Калініченко</li><li><span>Учасників</span>9</li><li><span>Створено</span>2005</li><li><span>Звання народного</span>2019</li><li><span>Переатестація</span>2025</li></ul></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/kralechky.jpg" alt="Ансамбль української пісні «Кралечки»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Ансамбль української пісні «Кралечки»</h3><ul class="facts"><li><span>Керівник</span>Тетяна Пасєчник</li><li><span>Учасників</span>11</li><li><span>Створено</span>2005</li><li><span>Звання народного</span>2017</li><li><span>Переатестація</span>2023</li></ul></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/oberih.jpg" alt="Вокальний ансамбль «Оберіг»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Вокальний ансамбль «Оберіг»</h3><ul class="facts"><li><span>Керівник</span>Інга Рудько</li><li><span>Учасників</span>6</li><li><span>Створено</span>2001</li><li><span>Звання народного</span>2003</li><li><span>Переатестація</span>2020</li></ul></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/zahrava.jpg" alt="Молодіжний ансамбль «Заграва»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Молодіжний ансамбль «Заграва»</h3><ul class="facts"><li><span>Керівник</span>Інга Рудько</li><li><span>Учасників</span>10</li><li><span>Створено</span>2019</li><li><span>Звання народного</span>2022</li><li><span>Переатестація</span>2023</li></ul><p class="ach">Гран-прі «Grand Music Fest — Київ 2026».</p></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/dukhovyi-orkestr.jpg" alt="Духовий оркестр" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Духовий оркестр</h3><ul class="facts"><li><span>Керівник</span>Віталій Ємець</li><li><span>Учасників</span>12</li><li><span>Створено</span>2015</li><li><span>Звання народного</span>2017</li><li><span>Переатестація</span>2023</li></ul></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/pilihrym.jpg" alt="Драматичний колектив «Пілігрим»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Драматичний колектив «Пілігрим»</h3><ul class="facts"><li><span>Керівник</span>Тетяна Думенко</li><li><span>Учасників</span>14</li><li><span>Створено</span>2003</li><li><span>Звання народного</span>2007</li><li><span>Переатестація</span>2025</li></ul></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/barvy.jpg" alt="Музичний гурт «Барви»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Музичний гурт «Барви»</h3><ul class="facts"><li><span>Керівник</span>Віталій Ємець</li><li><span>Учасників</span>5</li><li><span>Створено</span>2022</li><li><span>Звання народного</span>2026</li></ul></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/yaroslavna.jpg" alt="Хореографічний колектив «Ярославна»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · МБК</span><h3>Хореографічний колектив «Ярославна»</h3><ul class="facts"><li><span>Керівник</span>Оксана Терещенко</li><li><span>Учасників</span>75</li><li><span>Створено</span>2001</li><li><span>Звання народного</span>2005</li><li><span>Переатестація</span>2025</li></ul><p class="ach">Гран-прі фестивалю «Мистецькі барви – 2026».</p></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/spalakh.jpg" alt="Хореографічний колектив «Спалах»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Зразковий · Школа мистецтв</span><h3>Хореографічний колектив «Спалах»</h3><ul class="facts"><li><span>Керівник</span>Людмила Моцак та Олександра Величко</li><li><span>Учасників</span>98</li><li><span>Створено</span>2003</li><li><span>Звання зразкового</span>2011</li><li><span>Переатестація</span>2023</li></ul><p class="ach">Переможець «Kyiv Art Fest».</p></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/zlahoda.jpg" alt="Фольклорний автентичний ансамбль «Злагода»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · Мирне</span><h3>Фольклорний автентичний ансамбль «Злагода»</h3><ul class="facts"><li><span>Керівник</span>Олена Ковальчук</li><li><span>Учасників</span>7</li><li><span>Створено</span>1974</li><li><span>Звання народного</span>2008</li><li><span>Переатестація</span>2023</li></ul><p class="ach">Три «так» на шоу «Україна має талант».</p></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/branychanka.jpg" alt="Фольклорно-етнографічний ансамбль «Браничанка»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · Браниця</span><h3>Фольклорно-етнографічний ансамбль «Браничанка»</h3><ul class="facts"><li><span>Керівник</span>Валерій Мельник</li><li><span>Учасників</span>9</li><li><span>Створено</span>1979</li><li><span>Звання народного</span>1984</li><li><span>Переатестація</span>2023</li></ul></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/zhuravka.jpg" alt="Жіночий вокальний ансамбль «Журавка»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · Свидовець</span><h3>Жіночий вокальний ансамбль «Журавка»</h3><ul class="facts"><li><span>Керівник</span>Катерина Левченко</li><li><span>Учасників</span>11</li><li><span>Створено</span>2001</li><li><span>Звання народного</span>2023</li></ul></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/verbychenka.jpg" alt="Фольклорний ансамбль «Вербиченька»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · Рудьківка</span><h3>Фольклорний ансамбль «Вербиченька»</h3><ul class="facts"><li><span>Керівник</span>Віра Облакевич</li><li><span>Учасників</span>8</li><li><span>Створено</span>1981</li><li><span>Звання народного</span>2011</li><li><span>Переатестація</span>2023</li></ul><p class="ach">Учасник шоу «Україна має талант».</p></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/berehynia.jpg" alt="Фольклорний автентичний ансамбль «Берегиня»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · Козацьке</span><h3>Фольклорний автентичний ансамбль «Берегиня»</h3><ul class="facts"><li><span>Керівник</span>Оксана Пильгун</li><li><span>Учасників</span>6</li><li><span>Створено</span>1981</li><li><span>Звання народного</span>2004</li><li><span>Переатестація</span>2023</li></ul></div>
-      </article>
-      <article class="card place coll">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/collectives/kalyna.jpg" alt="Ансамбль української пісні «Калина»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Народний · Макарівка</span><h3>Ансамбль української пісні «Калина»</h3><ul class="facts"><li><span>Керівник</span>Віра Семененко</li><li><span>Учасників</span>9</li><li><span>Створено</span>2005</li><li><span>Звання народного</span>2022</li><li><span>Переатестація</span>2025–2026</li></ul></div>
-      </article>
-    </div>
-    <h3 style="margin:34px 0 12px;font-size:19px">Інші колективи</h3>
-    <div class="card" style="padding:6px 24px">
-      <table class="tbl">
-        <tr><td><b>Ансамбль народних інструментів «Золоті струни»</b><br><span class="note">Бобровицька школа мистецтв</span></td><td>Олена Назаренко</td></tr>
-        <tr><td><b>Фольклорний ансамбль «Ярославни з Ярославки»</b><br><span class="note">Ярославський СБК</span></td><td>Ангеліна Зарубіна</td></tr>
-        <tr><td><b>Вокальний ансамбль працівників культури «Гомін»</b><br><span class="note">відділ культури та туризму</span></td><td>Тетяна Пасєчник</td></tr>
-      </table>
-    </div>
-
-    <h3 style="margin:44px 0 16px;font-size:22px">Люди культури</h3>
-    <article class="card person">
-      <img src="uploads/team/kalinichenko.jpg" alt="Калініченко Катерина Іванівна" loading="lazy">
-      <div>
-        <span class="tag">Заслужений працівник культури України</span>
-        <h3 style="font-size:22px">Калініченко Катерина Іванівна</h3>
-        <p class="note" style="margin:0 0 10px">Життя, присвячене пісні</p>
-        <p>Хормейстерка, засновниця й незмінна керівниця народного хору «Сяйво» (з 1991 року), ансамблів «Купальська квітка» та «Калинове гроно». Понад пів століття у сфері культури, з 2000 року очолює хор при храмі Успіння Пресвятої Богородиці.</p>
-        <details class="bio">
-          <summary>Читати біографію та нагороди</summary>
-          <p>Катерина Іванівна Калініченко — заслужений працівник культури України та талановита хормейстерка, чия багаторічна творча діяльність стала вагомим внеском у розвиток аматорського мистецтва Бобровицької громади та всієї Чернігівщини.</p>
-          <p>Життєвий шлях Катерини Іванівни (у дівоцтві — Піддубної) з самого народження нерозривно пов’язаний з українською піснею. Народившись 7 жовтня 1954 року в співучій родині у селі Ярославка, вона з дитинства вирізнялася дзвінким голосом та організаторськими здібностями. Попри те, що першим місцем її роботи став Бобровицький банк, покликання душі взяло гору: Катерина була активною учасницею художньої самодіяльності, і вже у 1974 році розпочала свій професійний шлях у сфері культури.</p>
-          <p>Прагнучи до постійного вдосконалення, вона заочно закінчила Ніжинське культосвітнє училище, здобувши фах керівника хору. Її становлення як хормейстерки розпочалося з роботи з учнівським хором міської школи №1. Згодом була плідна співпраця зі студентами та викладачами Бобровицького сільгосптехнікуму, а також багаторічний досвід керівництва хором центральної районної лікарні. Паралельно вона була солісткою ансамблю «Течія» та працювала з жіночим вокальним ансамблем і хором працівників культури району.</p>
-          <p>Знаковою віхою в біографії Катерини Іванівни став 1991 рік, коли вона створила хоровий колектив, який згодом отримав назву «Сяйво». Уже у 1995 році хор був удостоєний звання «народний аматорський». Під її незмінним художнім керівництвом протягом десятиліть «Сяйво» залишається окрасою кожної святкової події громади. Репертуар колективу налічує понад 200 творів, багато з яких звучать у власних обробках хормейстерки. Професіоналізм колективу неодноразово підтверджувався званнями лауреатів І ступеня на численних всеукраїнських та міжнародних фестивалях.</p>
-          <p>Окрім хору «Сяйво», Катерина Іванівна виплекала ще два потужні колективи: у 2011 році звання «народний» отримав жіночий вокальний ансамбль «Купальська квітка», а у 2019-му цей високий статус здобув ансамбль народної пісні «Калинове гроно». Також вона є засновницею та учасницею вокального фольклорного тріо — лауреата престижних премій та міжнародних конкурсів. Окремою сторінкою її діяльності є духовне служіння: з 2000 року вона очолює хор при храмі Успіння Пресвятої Богородиці.</p>
-          <p>Мистецький досвід Катерини Калініченко охоплює понад пів століття натхненної праці. Її творча біографія багата на виступи у найвіддаленіших куточках України та за її межами. У сімейному архіві зберігається безліч світлин, де вона — завжди натхненна та в українському строї — несе світові рідну пісню. Цю любов до мистецтва поділяє і її родина: чоловік Михайло є учасником духового ансамблю, а діти Сергій та Світлана також здобули музичну освіту.</p>
-          <p><b>За вагомий особистий внесок у розвиток культури та багаторічну сумлінну працю Катерина Іванівна Калініченко відзначена численними нагородами:</b></p>
-          <ul>
-            <li>Почесне звання «Заслужений працівник культури України» (2007);</li>
-            <li>Медаль та Грамота Верховної Ради України «За заслуги перед Українським народом» (2021);</li>
-            <li>Почесна відзнака та медаль Міністерства культури України «За досягнення в розвитку культури і мистецтв»;</li>
-            <li>Дипломи лауреата радіоконкурсу «Золоті ключі» та телетурніру «Сонячні кларнети»;</li>
-            <li>Переможниця обласного конкурсу «Жінка року – 2003»;</li>
-            <li>Внесення до Всеукраїнської книги «Велич та пошана» з нагоди 20-річчя Незалежності України (2012);</li>
-            <li>Лауреатка обласної премії імені Хору Верьовки та міжнародного фестивалю імені Машкіна;</li>
-            <li>Численні Почесні грамоти Чернігівської ОДА, Департаменту культури і туризму та місцевих органів самоврядування.</li>
-          </ul>
-        </details>
-      </div>
-    </article>
-
-    <h3 style="margin:44px 0 16px;font-size:22px">Клубні заклади громади</h3>
-    <div class="chips clubs">
-      <span class="chip">Бобровицький міський Будинок культури</span>
-      <span class="chip">Кінотеатр «Прогрес»</span>
-      <span class="chip">Центр культури та дозвілля с. Кобижча</span>
-      <span class="chip">Будинок фольклору с. Козацьке</span>
-      <span class="chip">Браницький СБК</span>
-      <span class="chip">Бригинцівський СБК</span>
-      <span class="chip">Марківецький СБК</span>
-      <span class="chip">Олександрівський СБК</span>
-      <span class="chip">Озерянський СБК</span>
-      <span class="chip">Петрівський СБК</span>
-      <span class="chip">Пісківський СБК</span>
-      <span class="chip">Рудьківський СБК</span>
-      <span class="chip">Свидовецький СБК</span>
-      <span class="chip">Старобасанський СБК</span>
-      <span class="chip">Щаснівський СБК</span>
-      <span class="chip">Ярославський СБК</span>
-      <span class="chip">Макарівський міський клуб</span>
-      <span class="chip">Горбачівський сільський клуб</span>
-      <span class="chip">Наумівський сільський клуб</span>
-    </div>
-    <p class="note" style="margin-top:10px">МБК — Бобровицький міський Будинок культури, СБК — сільський будинок культури.</p>
-
-    <h3 style="margin:44px 0 16px;font-size:22px">Поезія наших земляків</h3>
-    <div class="grid g2">
-      <a class="card poet" href="https://bobrovycka-gromada.gov.ua/lishko-08-12-09-18-07-2023/" target="_blank" rel="noopener">
-        <div class="ava" style="background:#dfe7e1"><img src="uploads/photos/18270c8719b6de599abb9d60cd432b65.jpg" alt="Григорій Миколайович Лишко" loading="lazy" onerror="this.remove()"></div>
-        <div><h3>Григорій Миколайович Лишко</h3><p>Поетичні твори нашого земляка — на сайті Бобровицької міської ради.</p><span class="src">Читати вірші →</span></div>
-      </a>
-      <a class="card poet" href="https://bobrovycka-gromada.gov.ua/tetyana-pavlivna-cherepperoganich-08-14-12-18-07-2023/" target="_blank" rel="noopener">
-        <div class="ava" style="background:#dfe7e1"><img src="uploads/photos/a7add9f18003580b5070be7e88b9db9c.jpg" alt="Тетяна Павлівна Череп-Пероганич" loading="lazy" onerror="this.remove()"></div>
-        <div><h3>Тетяна Павлівна Череп-Пероганич</h3><p>Поетичні твори нашої землячки — на сайті Бобровицької міської ради.</p><span class="src">Читати вірші →</span></div>
-      </a>
-    </div>
+    <div class="sec-head"><div><p class="eyebrow">Новини</p><h2>Останні події</h2></div><a class="btn ghost-dark" href="novyny.html">Усі новини →</a></div>
+    <div class="grid g3" id="latestGrid"></div>
   </div>
 </section>
 
-<!-- ФЕСТИВАЛІ -->
-<section id="festivals">
+<section class="alt">
   <div class="wrap">
-    <p class="eyebrow">Фестивалі та традиції</p>
-    <h2>Головні події року</h2>
-    <p class="lead">Фестивалі, конкурси й благодійні заходи, які відділ культури та туризму проводить разом із закладами та колективами громади.</p>
-    <div class="grid g2">
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/c703c4f46632242072a232546c5b1072.jpg" alt="«Петрівські переспіви»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Червень · палац Катериничів</span><h3>«Петрівські переспіви»</h3><p>Всеукраїнський фольклорний етнофестиваль до свята апостолів Петра і Павла. У 2026 році відбувся вчетверте і вперше — у палаці родини Катериничів.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/c65ad84a84835b254a749f987527d1c4.jpg" alt="«Культурний андеграунд»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Жовтень · палац Катериничів</span><h3>«Культурний андеграунд»</h3><p>Відкритий регіональний фестиваль дитячої творчості. Організатори — ГО «Культурний андеграунд» (голова Інга Рудько) та відділ культури та туризму.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/e3a4bd2a7d2e623bb4003b379e387e62.jpg" alt="«Добридень тобі, Україно моя!»" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Вересень · Піски</span><h3>«Добридень тобі, Україно моя!»</h3><p>Щорічний всеукраїнський літературно-мистецький конкурс імені Павла Тичини на батьківщині поета.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/fb/104678358326628-1370130965151242.jpg" alt="Благодійні ярмарки й концерти" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Протягом року</span><h3>Благодійні ярмарки й концерти</h3><p>Масляна, Покрова, «Ярмарок нескорених»: працівники культури громади збирають кошти для захисників — лише новорічно-різдвяні свята на початку 2026 року принесли 152 000 гривень.</p></div>
-      </article>
+    <p class="eyebrow">Розділи сайту</p>
+    <h2>Куди завітати</h2>
+    <div class="tiles">
+      <a class="tile" href="pro-viddil.html"><span class="tile-pic"><img src="uploads/team/lutsenko-full.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="tile-body"><b>Про відділ</b><span>Чим ми займаємося і хто працює у відділі</span><span class="src">Перейти →</span></span></a>
+      <a class="tile" href="zaklady.html"><span class="tile-pic"><img src="uploads/photos/5f5b04163cd14cfbb8b06f37af143465.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="tile-body"><b>Заклади та колективи</b><span>Музеї, бібліотека, Будинок культури, 17 народних колективів</span><span class="src">Перейти →</span></span></a>
+      <a class="tile" href="festyvali.html"><span class="tile-pic"><img src="uploads/photos/c703c4f46632242072a232546c5b1072.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="tile-body"><b>Фестивалі</b><span>«Петрівські переспіви», «Культурний андеграунд» та інші</span><span class="src">Перейти →</span></span></a>
+      <a class="tile" href="turyzm.html"><span class="tile-pic"><img src="uploads/route/vid-bobrovykh-honiv.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="tile-body"><b>Туризм</b><span>Що подивитися й туристичний маршрут громади</span><span class="src">Перейти →</span></span></a>
+      <a class="tile" href="istoriya.html"><span class="tile-pic"><img src="uploads/photos/4ecb1ec40df891c908e0c530d40f7e53.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="tile-body"><b>Історія краю</b><span>Хронологія, цікаві факти та легенди Бобровиччини</span><span class="src">Перейти →</span></span></a>
+      <a class="tile" href="foto.html"><span class="tile-pic"><img src="uploads/photos/319c661e023f9fc7aa04ebb507a0bab7.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="tile-body"><b>Фотогалерея</b><span>Бобровиччина у світлинах</span><span class="src">Перейти →</span></span></a>
     </div>
   </div>
 </section>
 
-<!-- АФІША -->
-<section id="events" class="alt">
-  <div class="wrap">
-    <p class="eyebrow">Новини</p>
-    <h2>Культурне життя громади</h2>
-    <div class="filters">
-      <input type="search" id="q" placeholder="Пошук за назвою або селом…" aria-label="Пошук новин">
-      <div class="chips" id="chips"></div>
-    </div>
-    <div class="grid g3" id="archiveGrid"></div>
-    <p id="empty" class="note" hidden>Нічого не знайдено.</p>
-    <p style="text-align:center;margin-top:26px"><button class="send" id="more">Показати ще</button></p>
-  </div>
-</section>
-
-<!-- ТУРИЗМ -->
-<section id="tourism">
-  <div class="wrap">
-    <p class="eyebrow">Туризм</p>
-    <h2>Що подивитися на Бобровиччині</h2>
-    <p class="lead">Місто на річці Бистриці, за 100 км на північний схід від Києва, між Чернігівською та Сумською трасами. Історія краю сягає княжої доби.</p>
-    <div class="grid g3">
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#2f5d46,#4f7f63)"><img src="uploads/photos/5f5b04163cd14cfbb8b06f37af143465.jpg" alt="Бобровицький історичний музей" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Музей · Бобровиця</span><h3>Бобровицький історичний музей</h3><p>Понад 1500 експонатів зібрали юні краєзнавці. Тут зберігаються предмети XVI–XVIII століть: посуд, кераміка, ікони, рушники та одяг.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#a3452f,#c0634a)"><img src="uploads/photos/0c243cc83c890e0a3fddbf8202658e34.jpg" alt="Палац родини Катериничів" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Пам'ятка архітектури</span><h3>Палац родини Катериничів</h3><p>Палац із червоної цеглини з родинним гербом звели 1895 року для цукрозаводчика й мецената Петра Катеринича. Цю родину відвідував Тарас Шевченко.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#c8902e,#a8701b)"><img src="uploads/photos/4ecb1ec40df891c908e0c530d40f7e53.jpg" alt="Пісківський музей-садиба Павла Тичини" loading="lazy" onerror="this.remove()"></div>
-        <div class="body"><span class="tag">Музей · Піски</span><h3>Музей-садиба Павла Тичини</h3><p>Хата родини поета, поруч могила його батьків і стара «тичинівська» липа. У музеї зберігаються особисті речі поета та матеріали про трагедію села 1942 року.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#6b5a3e,#8c7853)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M12 2v4M10 4h4M8 10l4-4 4 4v11H8zM5 21h14M11 21v-4h2v4"/></svg></div>
-        <div class="body"><span class="tag">Архітектура</span><h3>Успенська церква</h3><p>Мурований храм у Бобровиці, зведений 1893 року на місці давньої дерев'яної церкви.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#5b6e4a,#7d8f63)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M2 20h20M4 20l3-8 3 3 3-6 3 4 4 7"/></svg></div>
-        <div class="body"><span class="tag">Археологія</span><h3>Давнє городище</h3><p>Залишки укріпленого поселення XI–XIII століть — свідчення того, що Бобровиця існувала ще за княжих часів.</p></div>
-      </article>
-      <article class="card place">
-        <div class="pic" style="background:linear-gradient(135deg,#3f5566,#5c7487)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M8 21V9a4 4 0 0 1 8 0v12M6 21h12M12 9v5M10 11h4"/></svg></div>
-        <div class="body"><span class="tag">Історія</span><h3>Поховання декабристів</h3><p>На Бобровиччині — єдине в Україні поховання декабристів: тут спочивають Сергій Волконський та Олександр Поджіо. Документи про них зберігає Бобровицький історичний музей.</p></div>
-      </article>
-    </div>
-
-    <div class="card route-card" style="margin-top:40px">
-      <p class="eyebrow">Туристичний маршрут громади</p>
-      <h3 style="font-size:24px;margin-bottom:16px">«Від бобрових гонів до сонячних кларнетів»</h3>
-      <a href="uploads/route/vid-bobrovykh-honiv.jpg" class="route-map" target="_blank" rel="noopener"><img src="uploads/route/vid-bobrovykh-honiv.jpg" alt="Схема туристичного маршруту «Від бобрових гонів до сонячних кларнетів»" loading="lazy"></a>
-      <ol class="route route-cols">
-        <li><b>КЗ «Бобровицький історичний музей»</b><span class="note">м. Бобровиця</span></li>
-        <li><b>Садиба родини Катериничів</b><span class="note">м. Бобровиця</span></li>
-        <li><b>Свято-Миколаївська животворно-цілюща криниця</b><span class="note">біля с. Свидовець</span></li>
-        <li><b>Будинок фольклору</b><span class="note">с. Козацьке — осередок автентики та народних традицій</span></li>
-        <li><b>Петропавлівська церква, 1838 р.</b><span class="note">с. Петрівка</span></li>
-        <li><b>КЗ «Пісківський меморіальний музей-садиба П. Г. Тичини»</b><span class="note">с. Піски — батьківщина видатного поета</span></li>
-      </ol>
-    </div>
-    <div class="card how-to" style="margin-top:20px">
-        <figure style="margin:0 0 16px"><img src="uploads/photos/wiki-d4de84c7ab.jpg" alt="Вокзал станції Бобровиця" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px" onerror="this.parentNode.remove()"><figcaption class="credit">Вокзал станції Бобровиця. Фото: <a href="https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%97_%D0%91%D0%BE%D0%B1%D1%80%D0%BE%D0%B2%D0%B8%D1%86%D1%8F.jpg">Вікісховище</a></figcaption></figure>
-        <div>
-        <h3>Як дістатися</h3>
-        <p style="margin-bottom:12px">Автомобілем з Києва — близько 100 км. У місті є залізнична станція Бобровиця.</p>
-        <p><b style="color:var(--ink)">Екскурсії:</b> замовити екскурсію маршрутом для групи можна через форму на сторінці або електронною поштою відділу <a href="mailto:kyltyrabobrovica@gmail.com">kyltyrabobrovica@gmail.com</a>.</p>
-        </div>
-    </div>
-  </div>
-</section>
-
-<!-- ІСТОРІЯ КРАЮ -->
-<section id="history" class="alt">
-  <div class="wrap">
-    <p class="eyebrow">Історія краю</p>
-    <h2>Бобровиччина: від бобрових гонів до наших днів</h2>
-    <p class="lead">Цей край заселили ще в давнину. Тут стояли городища княжої доби, а пізніше — козацька сотня й маєтки старшинських родів. Нижче зібрано найважливіші дати, цікаві факти та місцеві легенди.</p>
-
-    <div class="hist-grid">
-      <div class="card">
-        <h3 style="margin-bottom:18px">Коротка хронологія</h3>
-        <ol class="timeline">
-          <li><b>XI–XIII ст.</b><span>У центрі нинішньої Бобровиці стоїть городище. Браниця і Свидовець згадуються з 1155 року, Ярославка і Стара Басань — з XII століття, Вороньки — з XIII.</span></li>
-          <li><b>1482</b><span>Татари руйнують містечко. Відроджується воно лише на початку XVI століття.</span></li>
-          <li><b>1569</b><span>Після Люблінської унії край переходить до Польщі й належить до Остерського староства Київського воєводства.</span></li>
-          <li><b>1654</b><span>Бобровиця стає сотенним містечком Київського полку. Щотижня тут збираються базари, а 8 липня — великий щорічний ярмарок.</span></li>
-          <li><b>1807</b><span>Поміщик Кочубей зводить у Бобровиці цукровий завод.</span></li>
-          <li><b>1846</b><span>Бобровиччину відвідує Тарас Шевченко — гостює в маєтках Катериничів.</span></li>
-          <li><b>1865</b><span>Відкрито залізничну станцію Бобровиця на лінії Курськ — Київ. Ярмарків стає чотири на рік.</span></li>
-          <li><b>1923</b><span>Утворено Бобровицький район.</span></li>
-          <li><b>28 грудня 1942</b><span>Окупанти спалюють дев'ять сіл району. У Пісках загинув 861 мешканець.</span></li>
-          <li><b>Вересень 1943</b><span>Край звільнено від нацистської окупації.</span></li>
-          <li><b>1958</b><span>Бобровиця отримує статус міста.</span></li>
-          <li><b>2020</b><span>Утворено Бобровицьку міську громаду — 41 населений пункт у Ніжинському районі.</span></li>
-        </ol>
-      </div>
-
-      <div>
-        <h3 class="hist-sub">Цікаві факти</h3>
-        <div class="facts">
-          <div class="fact"><b>Податок бобрами</b><p>Бобровники, від яких, імовірно, пішла назва міста, мали власне самоврядування й обирали отамана. Кожен дорослий бобровник щороку здавав старості, а згодом гетьману 10 бобрів і 20 видр.</p></div>
-          <div class="fact"><b>Шевченко в гостях</b><p>1846 року Тарас Шевченко гостював у маєтках Катериничів і написав тут кілька портретів.</p></div>
-          <div class="fact"><b>Цегла з іменним тавром</b><p>Палац Катериничів збудовано з цегли власного заводу. Усередині досі збереглися дерев'яні жалюзі, кахельні печі та кований декор веранди.</p></div>
-          <div class="fact"><b>Спалений завод</b><p>1854 року на цукровому заводі Кочубея спалахнуло повстання. Завод згорів і вже не відновлювався, а новий згодом збудували Катериничі.</p></div>
-          <div class="fact"><b>Декабристи на Бобровиччині</b><p>У Вороньках поховані Сергій і Марія Волконські та Олександр Поджіо, які оселилися тут після повернення з Сибіру 1857 року. Це єдине в Україні поховання декабристів.</p></div>
-          <div class="fact"><b>Земляки-винахідники</b><p>Яків Рощепій з Осовця конструював автоматичну зброю, а 1924 року створив модель комбайна. Лікар Станіслав Змачинський винайшов краплі від гаймориту, якими користуються й досі.</p></div>
-        </div>
-      </div>
-    </div>
-
-    <h3 class="hist-sub" style="margin-top:44px">Легенди та перекази</h3>
-    <div class="grid g3">
-      <article class="card legend"><span class="tag">Бобровиця</span><h3>Бобри чи «обров»?</h3><p>Найпоширеніша версія виводить назву міста від бобрових промислів на Бистриці, Трубежі та Острі. Інші дослідники вважають, що вона пішла від давнього кореня «обров»: у княжу добу поселення могло називатися Обровом.</p></article>
-      <article class="card legend"><span class="tag">Кобижча</span><h3>«Каби щі»</h3><p>За місцевим переказом, назва села пішла від слів «каби щі», які промовила цариця Катерина II, проїжджаючи цими краями. Та назва Кобижча відома набагато раніше. Старі описи пов'язують її зі словом «коб» — чаклунство, а Антонович — із татарським «кобуз», музичним інструментом, від якого пішла кобза.</p></article>
-      <article class="card legend"><span class="tag">Ярославка</span><h3>Село князя Ярослава</h3><p>Переказ пов'язує назву села з чернігівським князем Ярославом, який правив у 1177–1198 роках. Поруч збереглися залишки поселення «Княже дворище» XII–XIII століть. Пізніше селом володів гетьман Іван Мазепа.</p></article>
-    </div>
-
-    <p class="note" style="margin-top:28px;font-size:14px">Джерела: «Історія міст і сіл Української РСР. Чернігівська область» (1972); «Енциклопедія сучасної України»; розділ «Історія Бобровиччини» на сайті Бобровицької міської ради; Вікіпедія. Окремі дати в джерелах розходяться. Уточнення й доповнення надсилайте на <a href="mailto:kyltyrabobrovica@gmail.com">kyltyrabobrovica@gmail.com</a>.</p>
-  </div>
-</section>
-
-<!-- ФОТОГАЛЕРЕЯ -->
-<section id="gallery">
-  <div class="wrap">
-    <p class="eyebrow">Фотогалерея</p>
-    <h2>Бобровиччина у світлинах</h2>
-    <p class="lead">Палац Катериничів, музеї громади та народні традиції. Натисніть на фото, щоб збільшити.</p>
-    <div class="gallery" id="gal">
-      <a href="uploads/photos/0c243cc83c890e0a3fddbf8202658e34.jpg" class="wide" title="Палац родини Катериничів"><img src="uploads/photos/0c243cc83c890e0a3fddbf8202658e34.jpg" alt="Палац родини Катериничів" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/319c661e023f9fc7aa04ebb507a0bab7.jpg" title="Палац родини Катериничів"><img src="uploads/photos/319c661e023f9fc7aa04ebb507a0bab7.jpg" alt="Палац родини Катериничів" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/a8045b7aecfb70b064fea9e6f0fbecbf.jpg" title="Палац родини Катериничів"><img src="uploads/photos/a8045b7aecfb70b064fea9e6f0fbecbf.jpg" alt="Палац родини Катериничів" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/e91a6f788ada2e057b3eaec783fc9148.jpg" title="Палац родини Катериничів"><img src="uploads/photos/e91a6f788ada2e057b3eaec783fc9148.jpg" alt="Палац родини Катериничів" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/af6be4fed38faa583290ea5ae24bc121.png" title="Палац родини Катериничів"><img src="uploads/photos/af6be4fed38faa583290ea5ae24bc121.png" alt="Палац родини Катериничів" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/4ecb1ec40df891c908e0c530d40f7e53.jpg" title="Музей-садиба Павла Тичини"><img src="uploads/photos/4ecb1ec40df891c908e0c530d40f7e53.jpg" alt="Музей-садиба Павла Тичини" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/14aafe1e3739346996ae3ec01815c553.jpg" title="Музей-садиба Павла Тичини"><img src="uploads/photos/14aafe1e3739346996ae3ec01815c553.jpg" alt="Музей-садиба Павла Тичини" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/2da3ee771e9c4b20645c921a9743b404.jpg" title="Музей-садиба Павла Тичини"><img src="uploads/photos/2da3ee771e9c4b20645c921a9743b404.jpg" alt="Музей-садиба Павла Тичини" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/e60ba2ce9c0996efa8190d9837e2b3bd.jpg" title="Музей-садиба Павла Тичини"><img src="uploads/photos/e60ba2ce9c0996efa8190d9837e2b3bd.jpg" alt="Музей-садиба Павла Тичини" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/5f5b04163cd14cfbb8b06f37af143465.jpg" title="Бобровицький історичний музей"><img src="uploads/photos/5f5b04163cd14cfbb8b06f37af143465.jpg" alt="Бобровицький історичний музей" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/1f22aa22cee9259ec9fb4a4e2bfb67b8.jpg" title="Бобровицький історичний музей"><img src="uploads/photos/1f22aa22cee9259ec9fb4a4e2bfb67b8.jpg" alt="Бобровицький історичний музей" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/50c5e71ac083d41029cf97c7d0e89e39.jpg" title="Бобровицький історичний музей"><img src="uploads/photos/50c5e71ac083d41029cf97c7d0e89e39.jpg" alt="Бобровицький історичний музей" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/f07b1da4c7662c9a680df3db446fb171.jpg" title="Бобровицький історичний музей"><img src="uploads/photos/f07b1da4c7662c9a680df3db446fb171.jpg" alt="Бобровицький історичний музей" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/473cd557ec38c17114b9d14a4bc8cfe2.png" title="Бобровицьке весілля — обрядові традиції"><img src="uploads/photos/473cd557ec38c17114b9d14a4bc8cfe2.png" alt="Бобровицьке весілля — обрядові традиції" loading="lazy" onerror="this.parentNode.remove()"></a>
-      <a href="uploads/photos/228941e959c38e2b23a7543d7e2af67a.jpg" title="Народна пісня"><img src="uploads/photos/228941e959c38e2b23a7543d7e2af67a.jpg" alt="Народна пісня" loading="lazy" onerror="this.parentNode.remove()"></a>
-    </div>
-    <p style="margin-top:20px"><a href="https://bobrovycka-gromada.gov.ua/photo/">Більше фото на сайті громади →</a></p>
-  </div>
-</section>
-
-<!-- КОНТАКТИ -->
-<section id="contacts" class="alt">
-  <div class="wrap contacts">
-    <div>
-      <p class="eyebrow">Контакти</p>
-      <h2>Зв'яжіться з нами</h2>
-      <dl>
-        <dt>Адреса</dt><dd>17400, Чернігівська обл., Ніжинський р-н, м. Бобровиця, вул. Незалежності, 44</dd>
-        <dt>Email відділу</dt><dd><a href="mailto:kyltyrabobrovica@gmail.com">kyltyrabobrovica@gmail.com</a></dd>
-        <dt>Графік роботи</dt><dd>Пн–Пт 8:00–17:00</dd>
-        <dt>Facebook</dt><dd><a href="https://www.facebook.com/kultury.bobrovytsya/">Сторінка відділу у Facebook</a></dd>
-        <dt>Приймальня міської ради</dt><dd>вул. Незалежності, 46 · <a href="tel:0463225594">04632-25594</a></dd>
-      </dl>
-    </div>
-    <div class="card">
-      <h3>Звернення або замовлення екскурсії</h3>
-      <form id="form" novalidate>
-        <div class="row"><label for="n">Ім'я</label><input id="n" required autocomplete="name"></div>
-        <div class="row"><label for="c">Телефон або email</label><input id="c" required></div>
-        <div class="row"><label for="t">Тема</label>
-          <select id="t"><option>Загальне питання</option><option>Замовлення екскурсії</option><option>Участь у заході</option><option>Пропозиція</option></select></div>
-        <div class="row"><label for="m">Повідомлення</label><textarea id="m" required></textarea></div>
-        <button class="send" type="submit">Надіслати</button>
-        <div id="formMsg" role="status"></div>
-        <p class="note" style="margin-top:8px">Форма-демонстрація: для реальної роботи її потрібно під'єднати до пошти або сервісу обробки форм.</p>
-      </form>
-    </div>
+<section>
+  <div class="wrap contacts-mini">
+    <div><p class="eyebrow">Контакти</p><h2 style="margin-bottom:8px">Зв'яжіться з нами</h2>
+    <p class="lead" style="margin-bottom:0">м. Бобровиця, вул. Незалежності, 44 · Пн–Пт 8:00–17:00 · <a href="mailto:kyltyrabobrovica@gmail.com">kyltyrabobrovica@gmail.com</a></p></div>
+    <a class="btn primary" href="kontakty.html">Усі контакти</a>
   </div>
 </section>
 </main>
 
-<dialog class="nm" id="nm" aria-label="Новина"><button class="nm-x" aria-label="Закрити">✕</button><div class="nm-body"></div></dialog>
-<div class="lightbox" id="lb" role="dialog" aria-label="Перегляд фото"><img alt=""></div>
 
 <footer>
   <div class="wrap">
@@ -772,180 +129,16 @@
     </div>
     <div>
       <h4>Розділи</h4>
-      <ul><li><a href="#about">Про відділ</a></li><li><a href="#events">Новини</a></li><li><a href="#tourism">Туризм</a></li><li><a href="#gallery">Фотогалерея</a></li></ul>
+      <ul><li><a href="pro-viddil.html">Про відділ</a></li><li><a href="zaklady.html">Заклади</a></li><li><a href="novyny.html">Новини</a></li><li><a href="turyzm.html">Туризм</a></li><li><a href="istoriya.html">Історія</a></li><li><a href="foto.html">Фотогалерея</a></li></ul>
     </div>
     <div>
       <h4>Корисні посилання</h4>
-      <ul><li><a href="https://bobrovycka-gromada.gov.ua/">Бобровицька міська рада</a></li><li><a href="https://www.facebook.com/kultury.bobrovytsya/">Ми у Facebook</a></li><li><a href="https://bobrovycka-gromada.gov.ua/photo/">Фотогалерея громади</a></li><li><a href="#">Мінкультури України</a></li></ul>
+      <ul><li><a href="https://bobrovycka-gromada.gov.ua/">Бобровицька міська рада</a></li><li><a href="https://www.facebook.com/kultury.bobrovytsya/">Ми у Facebook</a></li><li><a href="https://bobrovycka-gromada.gov.ua/photo/">Фотогалерея громади</a></li><li><a href="https://mcsc.gov.ua/">Мінкультури України</a></li></ul>
     </div>
     <div class="copy">© 2026 Відділ культури та туризму Бобровицької міської ради</div>
   </div>
 </footer>
 
-<script>
-  const burger=document.getElementById('burger'),nav=document.getElementById('nav');
-  burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
-  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
-  const a11y=document.getElementById('a11y');
-  a11y.addEventListener('click',()=>{const on=document.body.classList.toggle('big');a11y.setAttribute('aria-pressed',on);a11y.textContent=on?'Звичайний шрифт':'Великий шрифт'});
-  document.getElementById('form').addEventListener('submit',e=>{
-    e.preventDefault();const f=e.target,msg=document.getElementById('formMsg');
-    if(!f.n.value.trim()||!f.c.value.trim()||!f.m.value.trim()){msg.style.color='#a33';msg.textContent='Будь ласка, заповніть усі поля.';return}
-    msg.style.color='';msg.textContent='Дякуємо! Ваше звернення прийнято.';f.reset();
-  });
-  const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
-  document.getElementById('gal').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();lbi.src=a.href;lbi.alt=a.title;lb.classList.add('open')});
-  lb.addEventListener('click',()=>lb.classList.remove('open'));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
-  // ---- новини: спершу 9 свіжих (news-latest.json), архів (news.json) — коли знадобиться ----
-  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const MON=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
-  const fmt=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${MON[m-1]} ${y}`};
-  const card=n=>{
-    const inner=`<div class="thumb">${n.image?`<img src="${esc(n.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}${n.video?'<span class="vbadge">▶ Відео</span>':''}</div>
-      <div class="body"><span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h3 style="margin-top:4px">${esc(n.title)}</h3><p>${esc(n.summary)}</p><span class="src">${n.no_text?(n.video?'Дивитися →':'Переглянути →'):(n.body?'Читати →':'Читати повністю →')}</span></div>`;
-    return (n.body||n.no_text)?`<a class="card news" href="#novyna-${esc(n.id)}" data-id="${esc(n.id)}">${inner}</a>`:`<a class="card news" href="${esc(n.link)}" target="_blank" rel="noopener">${inner}</a>`;
-  };
-  let ALL=[],TOTAL=0,FULL=null,cat='Усі',shown=9;
-  const sortNews=l=>l.filter(n=>!n.hidden).sort((a,b)=>b.date.localeCompare(a.date));
-  function loadAll(){
-    if(!FULL){
-      document.getElementById('more').textContent='Завантаження…';
-      FULL=fetch('content/news.json').then(r=>r.json()).then(d=>{ALL=sortNews(d.items||d);TOTAL=ALL.length;document.getElementById('more').textContent='Показати ще';return ALL});
-    }
-    return FULL;
-  }
-  function renderArchive(){
-    const q=document.getElementById('q').value.trim().toLowerCase();
-    const filtered=cat!=='Усі'||q;
-    const list=ALL.filter(n=>(cat==='Усі'||n.category===cat)&&(!q||(n.title+' '+n.summary).toLowerCase().includes(q)));
-    document.getElementById('archiveGrid').innerHTML=list.slice(0,shown).map(card).join('');
-    document.getElementById('empty').hidden=list.length>0;
-    document.getElementById('more').hidden=(filtered?list.length:TOTAL)<=shown;
-  }
-  const withAll=fn=>loadAll().then(fn).catch(()=>{});
-  fetch('content/news-latest.json').then(r=>r.json()).then(d=>{
-    ALL=sortNews(d.items);TOTAL=d.total||ALL.length;
-    const chips=document.getElementById('chips');
-    chips.innerHTML=['Усі',...(d.categories||[])].map(c=>`<button class="chip${c==='Усі'?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-    chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;shown=9;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));withAll(renderArchive)});
-    renderArchive();
-    openFromHash();
-  }).catch(()=>withAll(renderArchive));
-  document.getElementById('q').addEventListener('input',()=>{shown=9;withAll(renderArchive)});
-  document.getElementById('q').addEventListener('focus',()=>loadAll(),{once:true});
-  document.getElementById('more').addEventListener('click',()=>{shown+=9;withAll(renderArchive)});
-  // ---- зміна фото в банері ----
-  (function(){
-    const sl=[...document.querySelectorAll('.hero .slide')],cap=document.getElementById('heroCap'),dots=document.getElementById('heroDots');
-    if(sl.length<2)return;
-    let i=0,t;
-    dots.innerHTML=sl.map((s,k)=>`<button aria-label="${s.dataset.cap}"${k?'':' class="on"'}></button>`).join('');
-    const db=[...dots.children];
-    function go(n){sl[i].classList.remove('on');db[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');db[i].classList.add('on');cap.textContent=sl[i].dataset.cap}
-    function start(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),6000)}
-    db.forEach((b,k)=>b.addEventListener('click',()=>{go(k);start()}));
-    start();
-  })();
-  // ---- повний текст новини у вікні; у кожної новини своє посилання #novyna-… ----
-  const nm=document.getElementById('nm');
-  function showNews(n){
-    nm.querySelector('.nm-body').innerHTML=`${n.image?`<img src="${esc(n.image)}" alt="">`:''}
-      <span class="meta">${fmt(n.date)} · ${esc(n.category)}</span><h2>${esc(n.title)}</h2>${n.body||(n.no_text?`<p>${esc(n.summary)}</p>`:'')}
-      ${(n.gallery||[]).length?`<div class="nm-gal">${n.gallery.map(g=>`<img src="${esc(g)}" alt="" loading="lazy">`).join('')}</div>`:''}
-      <div class="nm-actions">
-      ${n.source==='facebook'
-        ?`<a class="btn primary" href="${esc(n.link)}" target="_blank" rel="noopener">${n.video?'Дивитися відео й усі фото у Facebook':(n.media>1?`Усі фото (${n.media}) у Facebook`:'Допис у Facebook')} →</a>`
-        :(n.fb_link?`<a class="btn primary" href="${esc(n.fb_link)}" target="_blank" rel="noopener">${n.video?'Відео й усі фото у Facebook':'Усі фото у Facebook'} →</a>`
-          :((n.photos_total||0)>(n.gallery||[]).length?`<a class="btn primary" href="${esc(n.link)}" target="_blank" rel="noopener">Усі фото (${n.photos_total}) на сайті громади →</a>`:''))}
-      <button type="button" class="btn ghost-dark" id="nmShare">🔗 Поділитися</button></div><div class="share-box" id="nmShareBox" hidden></div>`;
-    const url=location.href.split('#')[0]+'#novyna-'+n.id;
-    history.replaceState(null,'','#novyna-'+n.id);
-    document.getElementById('nmShare').onclick=()=>{
-      const box=document.getElementById('nmShareBox'); box.hidden=!box.hidden; if(box.hidden)return;
-      const u=encodeURIComponent(url), t=encodeURIComponent(n.title);
-      box.innerHTML=`<input type="text" readonly value="${esc(url)}" aria-label="Посилання на новину">
-        <div class="share-row">
-          <button type="button" class="sh" data-act="copy">📋 Копіювати</button>
-          <a class="sh" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a>
-          <a class="sh" target="_blank" rel="noopener" href="viber://forward?text=${t}%20${u}">Viber</a>
-          <a class="sh" target="_blank" rel="noopener" href="https://t.me/share/url?url=${u}&text=${t}">Telegram</a>
-          ${navigator.share?'<button type="button" class="sh" data-act="native">Інше…</button>':''}
-        </div><span class="share-ok" role="status"></span>`;
-      const inp=box.querySelector('input'), ok=box.querySelector('.share-ok');
-      inp.addEventListener('focus',()=>inp.select());
-      box.querySelector('[data-act="copy"]').onclick=async()=>{
-        let done=false;
-        try{ await navigator.clipboard.writeText(url); done=true }catch(_){}
-        if(!done){ inp.focus(); inp.select(); inp.setSelectionRange(0,url.length); try{ done=document.execCommand('copy') }catch(_){} }
-        ok.textContent=done?'✓ Посилання скопійовано':'Виділіть посилання вище й скопіюйте його';
-      };
-      const nat=box.querySelector('[data-act="native"]');
-      if(nat) nat.onclick=()=>navigator.share({title:n.title,url}).catch(()=>{});
-    };
-    if(!nm.open) nm.showModal();
-    nm.scrollTop=0;
-  }
-  function openFromHash(){
-    const m=location.hash.match(/^#novyna-(.+)$/); if(!m)return;
-    const id=decodeURIComponent(m[1]);
-    const found=ALL.find(n=>n.id===id);
-    if(found){showNews(found);return}
-    loadAll().then(()=>{const n=ALL.find(n=>n.id===id); if(n){renderArchive();showNews(n)}});
-  }
-  window.addEventListener('hashchange',openFromHash);
-  document.getElementById('archiveGrid').addEventListener('click',e=>{
-    const a=e.target.closest('a[data-id]'); if(!a)return; e.preventDefault();
-    const n=ALL.find(x=>x.id===a.dataset.id); if(n) showNews(n);
-  });
-  nm.addEventListener('click',e=>{if(e.target===nm||e.target.closest('.nm-x'))nm.close()});
-  nm.addEventListener('close',()=>{ if(location.hash.startsWith('#novyna-')) history.replaceState(null,'',location.pathname+location.search) });
-  // ---- привітання зі святами (content/holidays.json); перевірка: ?date=2026-11-09 ----
-  (function(){
-    const MRE=["січн","лют","берез","квіт","травн","черв","лип","серп","верес","жовт","листопад","груд"];
-    const WRE=["неділ","понеділ","вівтор","серед","четвер","п.ятниц","субот"];
-    const ORD=[["перш",1],["друг",2],["трет",3],["четверт",4],["п.ят",5],["останн",-1]];
-    function hdate(rule,year){
-      const s=String(rule||"").toLowerCase().replace(/[’ʼ']/g,"'").trim();
-      let m=s.match(/^(\d{1,2})[./](\d{1,2})$/); if(m) return new Date(year,+m[2]-1,+m[1]);
-      const w=s.split(/\s+/); if(w.length<3) return null;
-      const o=ORD.find(([x])=>new RegExp("^"+x).test(w[0]));
-      const wi=WRE.findIndex(x=>new RegExp("^"+x).test(w[1]));
-      const mi=MRE.findIndex(x=>w.slice(2).join(" ").startsWith(x));
-      if(mi<0||wi<0||!o) return null;
-      if(o[1]>0){const d=new Date(year,mi,1);d.setDate(1+((wi-d.getDay()+7)%7)+(o[1]-1)*7);return d.getMonth()===mi?d:null}
-      const d=new Date(year,mi+1,0); d.setDate(d.getDate()-((d.getDay()-wi+7)%7)); return d;
-    }
-    function today(){
-      const q=new URLSearchParams(location.search).get("date"), m=q&&q.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      const d=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(); d.setHours(0,0,0,0); return d;
-    }
-    const closed=()=>{try{return JSON.parse(sessionStorage.getItem("hol-closed")||"[]")}catch(e){return[]}};
-    fetch('content/holidays.json').then(r=>r.json()).then(H=>{
-      const span=Math.max(1,parseInt(H.show_days,10)||2), t=today(), out=[];
-      for(const h of H.items||[]){
-        if(h.enabled===false||!h.title||closed().includes(h.title)) continue;
-        for(const y of [t.getFullYear(),t.getFullYear()-1]){
-          const d=hdate(h.date,y); if(!d) continue;
-          const diff=Math.round((t-d)/864e5);
-          if(diff>=0&&diff<span){out.push({...h,day:d,diff});break}
-        }
-      }
-      out.sort((a,b)=>a.diff-b.diff);
-      const box=document.getElementById('holiday'); if(!out.length) return;
-      box.className='holiday';
-      box.innerHTML=out.slice(0,3).map(h=>`<div class="hol-item"><div class="wrap">
-        <div class="hol-ic" aria-hidden="true">${esc(h.icon||"🎉")}</div>
-        <div class="hol-body"><span class="hol-when">${h.diff===0?'Сьогодні':`${h.day.getDate()} ${MON[h.day.getMonth()]}`} — ${esc(h.title)}</span>
-          ${h.text?`<p>${esc(h.text)}</p>`:''}<span class="hol-sign">${esc(H.signature||'')}</span></div>
-        <button class="hol-close" aria-label="Закрити привітання" data-t="${esc(h.title)}">×</button></div></div>`).join('');
-      box.addEventListener('click',e=>{
-        const b=e.target.closest('.hol-close'); if(!b) return;
-        try{const a=closed();a.push(b.dataset.t);sessionStorage.setItem("hol-closed",JSON.stringify(a))}catch(_){}
-        b.closest('.hol-item').remove(); if(!box.querySelector('.hol-item')) box.remove();
-      });
-    }).catch(()=>{});
-  })();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
