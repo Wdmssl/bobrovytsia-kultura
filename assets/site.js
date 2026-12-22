@@ -16,7 +16,6 @@
       panel.querySelectorAll('[data-a11y][data-v]').forEach(b=>b.setAttribute('aria-pressed',String(S[b.dataset.a11y]===b.dataset.v)));
       try{localStorage.setItem('a11y',JSON.stringify(S))}catch(_){}
     }
-    const isOn=()=>JSON.stringify(S)!==JSON.stringify(DEF);
     btn.addEventListener('click',()=>{panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)panel.querySelector('button').focus()});
     panel.addEventListener('click',e=>{
       const b=e.target.closest('[data-a11y]');if(!b)return;
@@ -24,7 +23,7 @@
       S[b.dataset.a11y]=b.dataset.v;apply();
     });
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}});
-    apply(); if(isOn()){panel.hidden=false;btn.setAttribute('aria-expanded','true')}
+    apply();
   })();
   const $=id=>document.getElementById(id);
   // ---- старі посилання на розділи головної (#about, #novyna-… тощо) ведуть на окремі сторінки ----
