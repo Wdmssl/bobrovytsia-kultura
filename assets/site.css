@@ -15,7 +15,7 @@ img{max-width:100%}
 .topbar{background:var(--green-d);color:#e9efe9;font-size:14px}
 .topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
 .topbar a{color:#e9efe9;text-decoration:none}
-.a11y-btn{background:none;border:1px solid #9fb5a6;color:#e9efe9;border-radius:6px;padding:2px 10px;cursor:pointer;font-size:13px}
+.a11y-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:0;color:var(--green-d);border-radius:6px;padding:4px 12px;cursor:pointer;font-size:14px;font-weight:700}
 
 /* header */
 header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
@@ -233,8 +233,6 @@ footer li{margin-bottom:6px}
 @media (max-width:640px){.holiday .wrap{align-items:flex-start;padding-right:44px}.hol-ic{width:48px;height:48px;font-size:1.8rem}.hol-when{font-size:1rem}}
 .tasks li b{color:var(--green-d)}
 /* large-text mode */
-body.big{font-size:20px}
-body.big .card p,body.big nav.main a{font-size:18px}
 
 @media (max-width:900px){
   .g3{grid-template-columns:1fr 1fr}
@@ -273,3 +271,41 @@ nav.main a[aria-current="page"]{background:#eef3ef;color:var(--green)}
 .villages .card p{font-size:15.5px}
 .villages .card p+p{margin-top:10px}
 .vil-x{background:#faf5e8;border-radius:8px;padding:8px 12px;color:var(--ink)!important}
+
+/* ===== доступність ===== */
+.eyebrow{color:#9a6a12}
+:focus-visible{outline:3px solid #f0b429!important;outline-offset:2px}
+.a11y-panel{background:#fff;border-bottom:3px solid var(--green);padding:12px 0;font-size:16px;color:#000}
+.a11y-panel .wrap{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+.a11y-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.a11y-group>span{font-weight:700;margin-right:4px}
+.a11y-panel button{min-width:44px;min-height:40px;padding:4px 12px;border:2px solid #000;background:#fff;color:#000;border-radius:6px;cursor:pointer;font:inherit;font-weight:700}
+.a11y-panel button[aria-pressed="true"]{background:#000;color:#fff}
+.a11y-panel .sw-n{background:linear-gradient(135deg,#2f5d46 50%,#faf7f0 50%)!important;color:transparent!important}
+.a11y-panel .sw-bw{background:#fff!important;color:#000!important}
+.a11y-panel .sw-wb{background:#000!important;color:#fff!important}
+.a11y-panel .sw-yb{background:#000!important;color:#ff0!important}
+.a11y-panel .sw[aria-pressed="true"]{box-shadow:0 0 0 3px #fff,0 0 0 6px #d00}
+.a11y-reset{margin-left:auto}
+body.fs1 main,body.fs1 header.site,body.fs1 footer{zoom:1.2}
+body.fs2 main,body.fs2 header.site,body.fs2 footer{zoom:1.45}
+body.fs2 .g3,body.fs2 .tiles{grid-template-columns:1fr 1fr}
+body.ls1 main,body.ls1 footer{line-height:2;letter-spacing:.04em;word-spacing:.12em}
+body.noimg main img,body.noimg .pic img,body.noimg .hero .slides,body.noimg .thumb,body.noimg .tile-pic,body.noimg .gallery img,body.noimg .route-map{display:none!important}
+body.noimg .place .pic{height:auto;min-height:0}
+/* контрастні схеми */
+body[class*="c-"] .hero .slides,body[class*="c-"] .hero .ornament,body[class*="c-"] .hero .dots,body[class*="c-"] .hero .cap{display:none!important}
+body[class*="c-"] main *,body[class*="c-"] header.site *,body[class*="c-"] footer *,body[class*="c-"] .topbar *,
+body[class*="c-"] main,body[class*="c-"] header.site,body[class*="c-"] footer,body[class*="c-"] .topbar,body[class*="c-"] .nm,body[class*="c-"] .nm *{
+  background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+body.c-bw,body.c-bw main *,body.c-bw header.site,body.c-bw header.site *,body.c-bw footer,body.c-bw footer *,body.c-bw .topbar,body.c-bw .topbar *,body.c-bw section,body.c-bw .nm,body.c-bw .nm *{background-color:#fff!important;color:#000!important;border-color:#000!important}
+body.c-wb,body.c-wb main *,body.c-wb header.site,body.c-wb header.site *,body.c-wb footer,body.c-wb footer *,body.c-wb .topbar,body.c-wb .topbar *,body.c-wb section,body.c-wb .nm,body.c-wb .nm *{background-color:#000!important;color:#fff!important;border-color:#fff!important}
+body.c-yb,body.c-yb main *,body.c-yb header.site,body.c-yb header.site *,body.c-yb footer,body.c-yb footer *,body.c-yb .topbar,body.c-yb .topbar *,body.c-yb section,body.c-yb .nm,body.c-yb .nm *{background-color:#000!important;color:#ff0!important;border-color:#ff0!important}
+body[class*="c-"] .card,body[class*="c-"] .tile,body[class*="c-"] .fact,body[class*="c-"] .stat,body[class*="c-"] .chip,body[class*="c-"] .btn,body[class*="c-"] input,body[class*="c-"] select,body[class*="c-"] textarea{border:2px solid!important}
+body[class*="c-"] a{text-decoration:underline!important}
+body[class*="c-"] .hero{min-height:0!important;padding:40px 0 110px!important}
+body[class*="c-"] .tag{border:1px solid!important}
+body[class*="c-"] .hero::before,body[class*="c-"] .hero::after{display:none!important}
+body[class*="c-"] .hero .wrap{background:transparent!important}
+body.c-bw .emblem svg{stroke:#000}
+body.c-yb .emblem svg{stroke:#ff0}

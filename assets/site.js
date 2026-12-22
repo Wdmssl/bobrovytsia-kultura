@@ -1,8 +1,31 @@
   const burger=document.getElementById('burger'),nav=document.getElementById('nav');
   burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
-  const a11y=document.getElementById('a11y');
-  a11y.addEventListener('click',()=>{const on=document.body.classList.toggle('big');a11y.setAttribute('aria-pressed',on);a11y.textContent=on?'Звичайний шрифт':'Великий шрифт'});
+  // ---- версія для людей з порушенням зору: налаштування зберігаються між сторінками ----
+  (function(){
+    const btn=document.getElementById('a11y'),panel=document.getElementById('a11yPanel'),B=document.body;
+    const DEF={fs:'0',c:'',ls:'0',img:'0'};
+    let S=Object.assign({},DEF);
+    try{Object.assign(S,JSON.parse(localStorage.getItem('a11y')||'{}'))}catch(_){}
+    function apply(){
+      B.classList.remove('fs1','fs2','c-bw','c-wb','c-yb','ls1','noimg');
+      if(S.fs!=='0')B.classList.add('fs'+S.fs);
+      if(S.c)B.classList.add('c-'+S.c);
+      if(S.ls==='1')B.classList.add('ls1');
+      if(S.img==='1')B.classList.add('noimg');
+      panel.querySelectorAll('[data-a11y][data-v]').forEach(b=>b.setAttribute('aria-pressed',String(S[b.dataset.a11y]===b.dataset.v)));
+      try{localStorage.setItem('a11y',JSON.stringify(S))}catch(_){}
+    }
+    const isOn=()=>JSON.stringify(S)!==JSON.stringify(DEF);
+    btn.addEventListener('click',()=>{panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)panel.querySelector('button').focus()});
+    panel.addEventListener('click',e=>{
+      const b=e.target.closest('[data-a11y]');if(!b)return;
+      if(b.dataset.a11y==='reset'){S=Object.assign({},DEF);apply();panel.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus();return}
+      S[b.dataset.a11y]=b.dataset.v;apply();
+    });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}});
+    apply(); if(isOn()){panel.hidden=false;btn.setAttribute('aria-expanded','true')}
+  })();
   const $=id=>document.getElementById(id);
   // ---- старі посилання на розділи головної (#about, #novyna-… тощо) ведуть на окремі сторінки ----
   (function(){
@@ -130,7 +153,7 @@
     dots.innerHTML=sl.map((s,k)=>`<button aria-label="${s.dataset.cap}"${k?'':' class="on"'}></button>`).join('');
     const db=[...dots.children];
     function go(n){sl[i].classList.remove('on');db[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');db[i].classList.add('on');cap.textContent=sl[i].dataset.cap}
-    function start(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),6000)}
+    function start(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/\b(c-|fs|noimg)/.test(document.body.className))t=setInterval(()=>go(i+1),6000)}
     db.forEach((b,k)=>b.addEventListener('click',()=>{go(k);start()}));
     start();
   })();
