@@ -319,3 +319,5 @@ body.c-yb .emblem svg{stroke:#ff0}
 .fact-pic.two img{height:78px;border-radius:8px}
 .fact .credit{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
 @media (max-width:480px){.fact.has-img{grid-template-columns:92px 1fr}.fact-pic img{height:92px}.fact-pic.two img{height:64px}}
+.fact-pic.portrait img{height:150px;object-position:50% 20%}
+@media (max-width:480px){.fact-pic.portrait img{height:120px}}
