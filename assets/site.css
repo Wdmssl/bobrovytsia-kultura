@@ -321,3 +321,5 @@ body.c-yb .emblem svg{stroke:#ff0}
 @media (max-width:480px){.fact.has-img{grid-template-columns:92px 1fr}.fact-pic img{height:92px}.fact-pic.two img{height:64px}}
 .fact-pic.portrait img{height:150px;object-position:50% 20%}
 @media (max-width:480px){.fact-pic.portrait img{height:120px}}
+.fact-pic.two.portrait img{height:120px;object-position:50% 15%}
+@media (max-width:480px){.fact-pic.two.portrait img{height:96px}}
