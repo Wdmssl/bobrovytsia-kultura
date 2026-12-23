@@ -328,3 +328,4 @@ body.c-yb .emblem svg{stroke:#ff0}
 .family img{display:block;width:100%;height:280px;object-fit:cover;object-position:50% 25%}
 .family figcaption{padding:10px 12px;font-size:14.5px;color:var(--muted)}
 @media (max-width:900px){.family{grid-template-columns:1fr 1fr}.family .wide{grid-column:1/-1}.family img{height:240px}}
+.fact-pic.two a{display:block}
