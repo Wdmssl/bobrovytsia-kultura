@@ -1,6 +1,21 @@
 {
  "items": [
   {
+   "date": "2026-12-24",
+   "title": "Відео з життя громади",
+   "category": "Події",
+   "summary": "Дивіться відео у Facebook.",
+   "image": "uploads/fb/104678358326628-1660657426098593.jpg",
+   "body": "",
+   "link": "https://www.facebook.com/reel/1052104413846763/",
+   "source": "facebook",
+   "fb_id": "104678358326628_1660657426098593",
+   "video": true,
+   "media": 1,
+   "no_text": true,
+   "id": "fb1660657426098593"
+  },
+  {
    "date": "2026-12-23",
    "title": "Мистецтво єднає заради Перемоги!",
    "category": "Благодійність",
